@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_config_desc"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_express"
+    android:configure="com.sidutech.express.WidgetConfigActivity"
+    android:previewImage="@mipmap/ic_launcher"
+    android:resizeMode="vertical|horizontal"
+    android:widgetCategory="home_screen"
+    android:maxResizeWidth="400dp"
+    android:maxResizeHeight="200dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"/>

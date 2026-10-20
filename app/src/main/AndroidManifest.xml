@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="51" android:versionName="3.1.4" android:compileSdkVersion="34" android:compileSdkVersionCodename="14">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT" />
+    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
+    <queries>
+        <package android:name="com.android.mms" />
+        <package android:name="com.google.android.apps.messaging" />
+        <package android:name="com.huawei.message" />
+        <package android:name="com.hihonor.mms" />
+        <package android:name="com.miui.mms" />
+        <package android:name="com.coloros.mms" />
+        <package android:name="com.oneplus.mms" />
+        <package android:name="com.vivo.abe" />
+        <package android:name="com.tencent.mobileqq" />
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.meizu.flyme.mms" />
+        <package android:name="com.zte.mms" />
+        <package android:name="com.lenovo.mms" />
+        <package android:name="com.cmcc.mms" />
+        <package android:name="com.ctc.mms" />
+        <package android:name="com.taobao.taobao" />
+        <package android:name="com.cainiao.wireless" />
+        <package android:name="com.xunmeng.pinduoduo" />
+        <package android:name="com.jingdong.app.mall" />
+        <package android:name="com.xingin.xhs" />
+        <package android:name="com.ss.android.ugc.aweme" />
+        <package android:name="com.ss.android.ugc.aweme.lite" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+    <queries>
+        <package android:name="com.tencent.mm" />
+    </queries>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <permission android:name="com.sidutech.express.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature" />
+    <uses-permission android:name="com.sidutech.express.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="com.asus.msa.SupplementaryDID.ACCESS" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="com.sidutech.express.openadsdk.permission.TT_PANGOLIN" />
+    <permission android:name="com.sidutech.express.openadsdk.permission.TT_PANGOLIN" android:protectionLevel="signature" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <application android:theme="@style/Theme.MyApplication" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:name="com.sidutech.express.MyApplication" android:allowBackup="true" android:hardwareAccelerated="true" android:supportsRtl="true" android:extractNativeLibs="false" android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config" android:roundIcon="@mipmap/ic_launcher_round" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:forceDarkAllowed="false" android:requestLegacyExternalStorage="true">
+        <receiver android:name="com.sidutech.express.heart.AlarmReceiver" />
+        <receiver android:name="com.sidutech.express.heart.SmsReceiver" android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.sidutech.express.heart.BootReceiver" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+        <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.sidutech.express.fileprovider" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.SettingsMenuActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.CorrectionRulesActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.SortSettingsActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.AddressOrderActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.CustomizeButtonActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.VipActivity" android:exported="false" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.MeActivity" android:exported="false" android:launchMode="singleTask" />
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.sidutech.express.QuotaManageActivity" android:exported="false" />
+        <activity android:name="com.sidutech.express.SubscriptionActivity" android:exported="false" />
+        <activity android:name="com.sidutech.express.FeedbackActivity" android:exported="false" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.AlarmSettingActivity" android:exported="false" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.InviteActivity" android:exported="false" />
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.sidutech.express.PendingExpressActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.IdentityCodeActivity" android:exported="true" />
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.sidutech.express.WebViewActivity" />
+        <activity android:theme="@style/Theme.MyApplication.NoTitle" android:name="com.sidutech.express.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="um.68da194f8560e34872bc1f00" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.sidutech.express.AgreementActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <activity android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:name="com.sidutech.express.SplashActivity" />
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.sidutech.express.wxapi.WXEntryActivity" android:exported="true" android:taskAffinity="com.sidutech.rename" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="wx939f34b46ec3711d" />
+            </intent-filter>
+        </activity>
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.sidutech.express.wxapi.WXPayEntryActivity" android:exported="true" android:launchMode="singleTop" />
+        <activity android:theme="@style/Theme.WidgetConfig" android:name="com.sidutech.express.WidgetConfigActivity" android:exported="true" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <receiver android:label="@string/widget_title" android:icon="@mipmap/ic_launcher" android:name="com.sidutech.express.ExpressWidgetProvider" android:enabled="true" android:exported="true" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_ENABLED" />
+                <action android:name="android.appwidget.action.APPWIDGET_DISABLED" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+                <action android:name="com.sidutech.express.ACTION_EXPRESS_UPDATE" />
+                <action android:name="com.sidutech.express.ACTION_WIDGET_CHECK" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+        <receiver android:name="com.sidutech.express.WidgetAddedReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.sidutech.express.WIDGET_ADDED" />
+            </intent-filter>
+        </receiver>
+        </application>
+</manifest>

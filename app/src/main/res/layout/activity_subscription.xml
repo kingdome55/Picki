@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/layout_toolbar_back"/>
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="20dp"/>
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/subscription_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:textSize="16sp"
+            android:id="@+id/monthly_radio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="月度会员 ¥9.9"/>
+        <RadioButton
+            android:textSize="16sp"
+            android:id="@+id/quarterly_radio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="季度会员 ¥25.9"/>
+        <RadioButton
+            android:textSize="16sp"
+            android:id="@+id/yearly_radio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="年度会员 ¥69.9"/>
+    </RadioGroup>
+    <Button
+        android:id="@+id/pay_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="微信支付"
+        android:backgroundTint="#07c160"/>
+    <TextView
+        android:textSize="16sp"
+        android:id="@+id/member_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="当前状态: 非会员"/>
+    <TextView
+        android:textSize="16sp"
+        android:id="@+id/expiry_date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="到期时间: -"/>
+    <TextView
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:id="@+id/trial_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="30天免费试用"/>
+</LinearLayout>

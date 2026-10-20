@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="cache"
+        path="/"/>
+    <external-files-path
+        name="photos"
+        path="Pictures/"/>
+    <external-cache-path
+        name="share_images"
+        path="share_images/"/>
+</paths>

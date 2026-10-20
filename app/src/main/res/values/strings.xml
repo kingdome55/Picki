@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_config_desc">在桌面查看待取包裹</string>
+    <string name="shortcut_taobao_pending">淘宝待取快递</string>
+    <string name="shortcut_pdd_pending">拼多多待取快递</string>
+    <string name="shortcut_cainiao_identity">菜鸟出库码</string>
+    <string name="shortcut_taobao_identity">淘宝身份码</string>
+    <string name="shortcut_pdd_identity">拼多多身份码</string>
+    <string name="widget_add_shortcut_desc">添加取件提醒到桌面</string>
+    <string name="widget_add_shortcut">添加小部件</string>
+    <string name="unreceived_count">%d件</string>
+    <string name="select_items_to_sign">请选择要签收的快递</string>
+    <string name="confirm_sign_count">一键签收(%d)</string>
+    <string name="app_name">取件婆婆</string>
+    <string name="widget_title">取件提醒</string>
+    <string name="widget_add_to_desktop">添加到桌面</string>
+    <string name="widget_pending">待取件</string>
+    <string name="widget_style_sky">天青色</string>
+    <string name="widget_style_orange">落日橙</string>
+    <string name="widget_style_cyan">月白蓝</string>
+    <string name="widget_style_native">默认</string>
+    <string name="widget_style_title">选择模版</string>
+    <string name="widget_config_title">取件婆婆</string>
+    <string name="received_status">已取件</string>
+    <string name="receive_time">签收时间</string>
+    <string name="arrival_time">到达时间</string>
+    <string name="more_options">更多操作</string>
+</resources>

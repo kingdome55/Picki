@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:id="@+id/toolbar_back"
+    android:background="#f0f0f0"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:paddingStart="16dp">
+    <Button
+        android:textColor="@color/secondary_color"
+        android:id="@+id/btn_back"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:text="返回"
+        android:drawableLeft="@drawable/ic_toolbar_back"/>
+</LinearLayout>

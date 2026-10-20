@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="?attr/selectableItemBackground"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:paddingStart="40dp">
+    <CheckBox
+        android:id="@+id/rbExpress"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:buttonTint="#3f51b5"/>
+    <TextView
+        android:ellipsize="end"
+        android:id="@+id/tvAddress"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="菜鸟驿站3号楼"
+        android:maxLines="1"
+        android:layout_weight="4"/>
+    <TextView
+        android:textStyle="bold"
+        android:id="@+id/tvPickupCode"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="5-2-3046"
+        android:layout_weight="2"/>
+    <TextView
+        android:id="@+id/tvCompany"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="顺丰"
+        android:layout_weight="2"/>
+</LinearLayout>
