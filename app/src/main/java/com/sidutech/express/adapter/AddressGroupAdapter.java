@@ -25,7 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class AddressGroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
+public class AddressGroupAdapter extends RecyclerView.Adapter<AddressGroupAdapter.GroupViewHolder> {
     private final Context context;
     private final List<AddressGroup> groups;
     private final GroupSelectionListener selectionListener;
@@ -60,13 +60,13 @@ public class AddressGroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         holder.btnSelectAll.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.AddressGroupAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m332lambda$onBindViewHolder$0$comsidutechexpressadapterAddressGroupAdapter(addressGroup, view);
+                AddressGroupAdapter.this.m332lambda$onBindViewHolder$0$comsidutechexpressadapterAddressGroupAdapter(addressGroup, view);
             }
         });
         holder.btnCorrectAddress.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.AddressGroupAdapter$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m333lambda$onBindViewHolder$1$comsidutechexpressadapterAddressGroupAdapter(addressGroup, view);
+                AddressGroupAdapter.this.m333lambda$onBindViewHolder$1$comsidutechexpressadapterAddressGroupAdapter(addressGroup, view);
             }
         });
         setupItemsRecyclerView(holder.rvItems, addressGroup, position);
@@ -123,7 +123,7 @@ public class AddressGroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         builder.setPositiveButton("确定", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.adapter.AddressGroupAdapter$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m334lambda$showCorrectionDialog$3$comsidutechexpressadapterAddressGroupAdapter(context, editText, group, dialogInterface, i);
+                AddressGroupAdapter.this.m334lambda$showCorrectionDialog$3$comsidutechexpressadapterAddressGroupAdapter(context, editText, group, dialogInterface, i);
             }
         });
         builder.setNegativeButton("取消", (DialogInterface.OnClickListener) null);

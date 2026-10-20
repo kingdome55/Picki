@@ -44,25 +44,25 @@ public class AgreementActivity extends AppCompatActivity {
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m117lambda$showAgreementDialog$0$comsidutechexpressAgreementActivity(view);
+                AgreementActivity.this.m117lambda$showAgreementDialog$0$comsidutechexpressAgreementActivity(view);
             }
         });
         textView2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m118lambda$showAgreementDialog$1$comsidutechexpressAgreementActivity(view);
+                AgreementActivity.this.m118lambda$showAgreementDialog$1$comsidutechexpressAgreementActivity(view);
             }
         });
         button.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m119lambda$showAgreementDialog$2$comsidutechexpressAgreementActivity(checkBox, alertDialogCreate, view);
+                AgreementActivity.this.m119lambda$showAgreementDialog$2$comsidutechexpressAgreementActivity(checkBox, alertDialogCreate, view);
             }
         });
         ((Button) viewInflate.findViewById(R.id.btnDisagree)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m120lambda$showAgreementDialog$3$comsidutechexpressAgreementActivity(view);
+                AgreementActivity.this.m120lambda$showAgreementDialog$3$comsidutechexpressAgreementActivity(view);
             }
         });
         alertDialogCreate.show();

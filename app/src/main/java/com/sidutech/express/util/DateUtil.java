@@ -36,11 +36,11 @@ public class DateUtil {
         }
         try {
             return new Date(Long.parseLong(dateStr));
-        } catch (NumberFormatException unused) {
+        } catch (NumberFormatException e) {
             try {
                 return new SimpleDateFormat(WX_DATE_FORMAT, Locale.getDefault()).parse(dateStr);
-            } catch (ParseException e) {
-                Log.e(TAG, "日期解析失败: " + dateStr, e);
+            } catch (ParseException ex) {
+                Log.e(TAG, "日期解析失败: " + dateStr, ex);
                 return new Date();
             }
         }

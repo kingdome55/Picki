@@ -51,13 +51,13 @@ public class SortSettingsActivity extends AppCompatActivity {
         this.rgSortOrder.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() { // from class: com.sidutech.express.SortSettingsActivity$$ExternalSyntheticLambda0
             @Override // android.widget.RadioGroup.OnCheckedChangeListener
             public final void onCheckedChanged(RadioGroup radioGroup, int i2) {
-                this.f$0.m288lambda$onCreate$0$comsidutechexpressSortSettingsActivity(radioGroup, i2);
+                SortSettingsActivity.this.m288lambda$onCreate$0$comsidutechexpressSortSettingsActivity(radioGroup, i2);
             }
         });
         findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.SortSettingsActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m289lambda$onCreate$1$comsidutechexpressSortSettingsActivity(view);
+                SortSettingsActivity.this.m289lambda$onCreate$1$comsidutechexpressSortSettingsActivity(view);
             }
         });
     }

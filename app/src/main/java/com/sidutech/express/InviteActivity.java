@@ -49,7 +49,7 @@ public class InviteActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.InviteActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m146lambda$onCreate$0$comsidutechexpressInviteActivity(view);
+                InviteActivity.this.m146lambda$onCreate$0$comsidutechexpressInviteActivity(view);
             }
         });
     }
@@ -65,7 +65,7 @@ public class InviteActivity extends AppCompatActivity {
         button.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.InviteActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m145lambda$initViews$1$comsidutechexpressInviteActivity(view);
+                InviteActivity.this.m145lambda$initViews$1$comsidutechexpressInviteActivity(view);
             }
         });
     }
@@ -83,13 +83,13 @@ public class InviteActivity extends AppCompatActivity {
         this.btnSubmitInvite.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.InviteActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m143lambda$initInviteViews$2$comsidutechexpressInviteActivity(view);
+                InviteActivity.this.m143lambda$initInviteViews$2$comsidutechexpressInviteActivity(view);
             }
         });
         this.btnRefresh.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.InviteActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m144lambda$initInviteViews$3$comsidutechexpressInviteActivity(view);
+                InviteActivity.this.m144lambda$initInviteViews$3$comsidutechexpressInviteActivity(view);
             }
         });
     }
@@ -138,7 +138,7 @@ public class InviteActivity extends AppCompatActivity {
             InviteActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m147lambda$onFailure$0$comsidutechexpressInviteActivity$1();
+                    AnonymousClass1.this.m147lambda$onFailure$0$comsidutechexpressInviteActivity$1();
                 }
             });
         }
@@ -155,7 +155,7 @@ public class InviteActivity extends AppCompatActivity {
             InviteActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m148lambda$onResponse$1$comsidutechexpressInviteActivity$1(strString);
+                    AnonymousClass1.this.m148lambda$onResponse$1$comsidutechexpressInviteActivity$1(strString);
                 }
             });
         }
@@ -214,7 +214,7 @@ public class InviteActivity extends AppCompatActivity {
             InviteActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$2$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m149lambda$onFailure$0$comsidutechexpressInviteActivity$2();
+                    AnonymousClass2.this.m149lambda$onFailure$0$comsidutechexpressInviteActivity$2();
                 }
             });
         }
@@ -231,7 +231,7 @@ public class InviteActivity extends AppCompatActivity {
             InviteActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m150lambda$onResponse$1$comsidutechexpressInviteActivity$2(strString);
+                    AnonymousClass2.this.m150lambda$onResponse$1$comsidutechexpressInviteActivity$2(strString);
                 }
             });
         }
@@ -292,7 +292,7 @@ public class InviteActivity extends AppCompatActivity {
             InviteActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$3$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m151lambda$onFailure$0$comsidutechexpressInviteActivity$3();
+                    AnonymousClass3.this.m151lambda$onFailure$0$comsidutechexpressInviteActivity$3();
                 }
             });
         }
@@ -312,7 +312,7 @@ public class InviteActivity extends AppCompatActivity {
             inviteActivity.runOnUiThread(new Runnable() { // from class: com.sidutech.express.InviteActivity$3$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m152lambda$onResponse$1$comsidutechexpressInviteActivity$3(strString, sharedPreferences);
+                    AnonymousClass3.this.m152lambda$onResponse$1$comsidutechexpressInviteActivity$3(strString, sharedPreferences);
                 }
             });
         }

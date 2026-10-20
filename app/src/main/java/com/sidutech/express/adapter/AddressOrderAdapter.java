@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class AddressOrderAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class AddressOrderAdapter extends RecyclerView.Adapter<AddressOrderAdapter.ViewHolder> {
     private List<String> addresses;
     private OnItemMoveListener onItemMoveListener;
 

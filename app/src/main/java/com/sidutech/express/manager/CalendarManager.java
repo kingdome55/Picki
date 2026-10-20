@@ -126,13 +126,13 @@ public class CalendarManager {
             imageButton.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda4
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m362lambda$initCalendarViews$0$comsidutechexpressmanagerCalendarManager(view);
+                    CalendarManager.this.m362lambda$initCalendarViews$0$comsidutechexpressmanagerCalendarManager(view);
                 }
             });
             imageButton2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda5
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m363lambda$initCalendarViews$1$comsidutechexpressmanagerCalendarManager(view);
+                    CalendarManager.this.m363lambda$initCalendarViews$1$comsidutechexpressmanagerCalendarManager(view);
                 }
             });
         }
@@ -141,7 +141,7 @@ public class CalendarManager {
             gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda6
                 @Override // android.widget.AdapterView.OnItemClickListener
                 public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                    this.f$0.m364lambda$initCalendarViews$2$comsidutechexpressmanagerCalendarManager(adapterView, view, i, j);
+                    CalendarManager.this.m364lambda$initCalendarViews$2$comsidutechexpressmanagerCalendarManager(adapterView, view, i, j);
                 }
             });
         }
@@ -170,7 +170,7 @@ public class CalendarManager {
         new Thread(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda9
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m365lambda$loadCalendarData$3$comsidutechexpressmanagerCalendarManager();
+                CalendarManager.this.m365lambda$loadCalendarData$3$comsidutechexpressmanagerCalendarManager();
             }
         }).start();
     }
@@ -183,7 +183,7 @@ public class CalendarManager {
             ((MainActivity) context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda8
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.setupCalendar();
+                    CalendarManager.this.setupCalendar();
                 }
             });
         }
@@ -203,13 +203,13 @@ public class CalendarManager {
             this.gvCalendar.post(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda10
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m366lambda$setupCalendar$4$comsidutechexpressmanagerCalendarManager(listGenerateCalendarDays);
+                    CalendarManager.this.m366lambda$setupCalendar$4$comsidutechexpressmanagerCalendarManager(listGenerateCalendarDays);
                 }
             });
             this.gvCalendar.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda1
                 @Override // android.widget.AdapterView.OnItemClickListener
                 public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                    this.f$0.m368lambda$setupCalendar$6$comsidutechexpressmanagerCalendarManager(calendarAdapter, adapterView, view, i, j);
+                    CalendarManager.this.m368lambda$setupCalendar$6$comsidutechexpressmanagerCalendarManager(calendarAdapter, adapterView, view, i, j);
                 }
             });
         }
@@ -238,7 +238,7 @@ public class CalendarManager {
         nestedScrollView.post(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m367lambda$setupCalendar$5$comsidutechexpressmanagerCalendarManager(nestedScrollView);
+                CalendarManager.this.m367lambda$setupCalendar$5$comsidutechexpressmanagerCalendarManager(nestedScrollView);
             }
         });
     }
@@ -416,7 +416,7 @@ public class CalendarManager {
         nestedScrollView.post(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m369lambda$showDeliveryContent$7$comsidutechexpressmanagerCalendarManager(nestedScrollView);
+                CalendarManager.this.m369lambda$showDeliveryContent$7$comsidutechexpressmanagerCalendarManager(nestedScrollView);
             }
         });
     }
@@ -539,7 +539,7 @@ public class CalendarManager {
                 ((MainActivity) context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda3
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m360lambda$checkDailySignLimit$8$comsidutechexpressmanagerCalendarManager(msg, todaySignedCount);
+                        CalendarManager.this.m360lambda$checkDailySignLimit$8$comsidutechexpressmanagerCalendarManager(msg, todaySignedCount);
                     }
                 });
             }
@@ -561,7 +561,7 @@ public class CalendarManager {
                 ((MainActivity) context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.CalendarManager$$ExternalSyntheticLambda2
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m361lambda$checkTotalSignLimit$9$comsidutechexpressmanagerCalendarManager();
+                        CalendarManager.this.m361lambda$checkTotalSignLimit$9$comsidutechexpressmanagerCalendarManager();
                     }
                 });
             }

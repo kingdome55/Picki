@@ -125,20 +125,20 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         findViewById(R.id.item_local_mode).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda14
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m228lambda$initViews$0$comsidutechexpressMeActivity(switchCompat, view);
+                MeActivity.this.m228lambda$initViews$0$comsidutechexpressMeActivity(switchCompat, view);
             }
         });
         final boolean[] zArr = {false};
         switchCompat.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda24
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m239lambda$initViews$2$comsidutechexpressMeActivity(zArr, switchCompat, compoundButton, z);
+                MeActivity.this.m239lambda$initViews$2$comsidutechexpressMeActivity(zArr, switchCompat, compoundButton, z);
             }
         });
         LocalModeManager.OnLocalModeListener onLocalModeListener = new LocalModeManager.OnLocalModeListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda25
             @Override // com.sidutech.express.util.LocalModeManager.OnLocalModeListener
             public final void onLocalModeBlocked() {
-                this.f$0.m241lambda$initViews$4$comsidutechexpressMeActivity();
+                MeActivity.this.m241lambda$initViews$4$comsidutechexpressMeActivity();
             }
         };
         this.localModeListener = onLocalModeListener;
@@ -146,86 +146,86 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         ((LinearLayout) findViewById(R.id.settings_header)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda26
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m242lambda$initViews$5$comsidutechexpressMeActivity(view);
+                MeActivity.this.m242lambda$initViews$5$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.item_alarm).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda27
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m243lambda$initViews$6$comsidutechexpressMeActivity(view);
+                MeActivity.this.m243lambda$initViews$6$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.item_correction).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda28
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m244lambda$initViews$7$comsidutechexpressMeActivity(view);
+                MeActivity.this.m244lambda$initViews$7$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.item_address_order).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda29
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m245lambda$initViews$8$comsidutechexpressMeActivity(view);
+                MeActivity.this.m245lambda$initViews$8$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.item_customize).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda30
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m246lambda$initViews$9$comsidutechexpressMeActivity(view);
+                MeActivity.this.m246lambda$initViews$9$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.item_sort).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda31
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m229lambda$initViews$10$comsidutechexpressMeActivity(view);
+                MeActivity.this.m229lambda$initViews$10$comsidutechexpressMeActivity(view);
             }
         });
         this.settingsContent.post(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda32
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m230lambda$initViews$11$comsidutechexpressMeActivity();
+                MeActivity.this.m230lambda$initViews$11$comsidutechexpressMeActivity();
             }
         });
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda15
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m231lambda$initViews$12$comsidutechexpressMeActivity(view);
+                MeActivity.this.m231lambda$initViews$12$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.userInfoSection).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda16
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m232lambda$initViews$13$comsidutechexpressMeActivity(view);
+                MeActivity.this.m232lambda$initViews$13$comsidutechexpressMeActivity(view);
             }
         });
         this.btnBecomeSVip.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda17
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m233lambda$initViews$14$comsidutechexpressMeActivity(view);
+                MeActivity.this.m233lambda$initViews$14$comsidutechexpressMeActivity(view);
             }
         });
         this.btnLogout.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda18
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m234lambda$initViews$15$comsidutechexpressMeActivity(view);
+                MeActivity.this.m234lambda$initViews$15$comsidutechexpressMeActivity(view);
             }
         });
         ((TextView) findViewById(R.id.tvVersion)).setText(getVersionName());
         findViewById(R.id.tvCheckUpdate).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda19
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m235lambda$initViews$16$comsidutechexpressMeActivity(view);
+                MeActivity.this.m235lambda$initViews$16$comsidutechexpressMeActivity(view);
             }
         });
         ((LinearLayout) findViewById(R.id.widget_item)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda20
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m236lambda$initViews$17$comsidutechexpressMeActivity(view);
+                MeActivity.this.m236lambda$initViews$17$comsidutechexpressMeActivity(view);
             }
         });
         ((LinearLayout) findViewById(R.id.tvMemberBenefits)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda21
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m237lambda$initViews$18$comsidutechexpressMeActivity(view);
+                MeActivity.this.m237lambda$initViews$18$comsidutechexpressMeActivity(view);
             }
         });
         LinearLayout linearLayout = (LinearLayout) findViewById(R.id.quota_manage_item);
@@ -233,7 +233,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             linearLayout.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda23
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m238lambda$initViews$19$comsidutechexpressMeActivity(view);
+                    MeActivity.this.m238lambda$initViews$19$comsidutechexpressMeActivity(view);
                 }
             });
         }
@@ -284,7 +284,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda11
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m240lambda$initViews$3$comsidutechexpressMeActivity();
+                MeActivity.this.m240lambda$initViews$3$comsidutechexpressMeActivity();
             }
         });
     }
@@ -424,7 +424,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         valueAnimatorOfInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda38
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.m227lambda$expandSettings$20$comsidutechexpressMeActivity(layoutParams, valueAnimator);
+                MeActivity.this.m227lambda$expandSettings$20$comsidutechexpressMeActivity(layoutParams, valueAnimator);
             }
         });
         valueAnimatorOfInt.addListener(new AnimatorListenerAdapter() { // from class: com.sidutech.express.MeActivity.1
@@ -453,7 +453,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         valueAnimatorOfInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda13
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.m221lambda$collapseSettings$21$comsidutechexpressMeActivity(layoutParams, valueAnimator);
+                MeActivity.this.m221lambda$collapseSettings$21$comsidutechexpressMeActivity(layoutParams, valueAnimator);
             }
         });
         valueAnimatorOfInt.addListener(new AnimatorListenerAdapter() { // from class: com.sidutech.express.MeActivity.2
@@ -482,7 +482,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m222lambda$copyXiaohongshuAccount$22$comsidutechexpressMeActivity(str);
+                MeActivity.this.m222lambda$copyXiaohongshuAccount$22$comsidutechexpressMeActivity(str);
             }
         }, 500L);
     }
@@ -496,49 +496,49 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         findViewById(R.id.tvShareApp).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m250lambda$setClickListeners$23$comsidutechexpressMeActivity(view);
+                MeActivity.this.m250lambda$setClickListeners$23$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.tvPrivacyPolicy).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m251lambda$setClickListeners$24$comsidutechexpressMeActivity(view);
+                MeActivity.this.m251lambda$setClickListeners$24$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.xiaohongshu_member_item).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m252lambda$setClickListeners$25$comsidutechexpressMeActivity(view);
+                MeActivity.this.m252lambda$setClickListeners$25$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.tvUserAgreement).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda7
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m253lambda$setClickListeners$26$comsidutechexpressMeActivity(view);
+                MeActivity.this.m253lambda$setClickListeners$26$comsidutechexpressMeActivity(view);
             }
         });
         ((LinearLayout) findViewById(R.id.invite_member_item)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda8
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m254lambda$setClickListeners$27$comsidutechexpressMeActivity(view);
+                MeActivity.this.m254lambda$setClickListeners$27$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.faq_item).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m255lambda$setClickListeners$28$comsidutechexpressMeActivity(view);
+                MeActivity.this.m255lambda$setClickListeners$28$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.tvDeleteAccount).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda10
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m257lambda$setClickListeners$30$comsidutechexpressMeActivity(view);
+                MeActivity.this.m257lambda$setClickListeners$30$comsidutechexpressMeActivity(view);
             }
         });
         findViewById(R.id.tvFeedback).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda12
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m258lambda$setClickListeners$31$comsidutechexpressMeActivity(view);
+                MeActivity.this.m258lambda$setClickListeners$31$comsidutechexpressMeActivity(view);
             }
         });
     }
@@ -597,7 +597,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             new AlertDialog.Builder(this).setTitle("确认注销账户").setMessage("确定要注销账户吗？此操作不可撤销，所有数据将被删除。").setPositiveButton("确定", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda3
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m256lambda$setClickListeners$29$comsidutechexpressMeActivity(sharedPreferences, dialogInterface, i);
+                    MeActivity.this.m256lambda$setClickListeners$29$comsidutechexpressMeActivity(sharedPreferences, dialogInterface, i);
                 }
             }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
         }
@@ -623,7 +623,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             MeActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$3$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m263lambda$onFailure$0$comsidutechexpressMeActivity$3(e);
+                    AnonymousClass3.this.m263lambda$onFailure$0$comsidutechexpressMeActivity$3(e);
                 }
             });
         }
@@ -642,7 +642,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
                 MeActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$3$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m264lambda$onResponse$1$comsidutechexpressMeActivity$3(closeAccountRes);
+                        AnonymousClass3.this.m264lambda$onResponse$1$comsidutechexpressMeActivity$3(closeAccountRes);
                     }
                 });
             }
@@ -767,7 +767,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             MeActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$4$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m265lambda$onFailure$0$comsidutechexpressMeActivity$4(e);
+                    AnonymousClass4.this.m265lambda$onFailure$0$comsidutechexpressMeActivity$4(e);
                 }
             });
         }
@@ -778,7 +778,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             MeActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$4$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m266lambda$onResponse$1$comsidutechexpressMeActivity$4(strString);
+                    AnonymousClass4.this.m266lambda$onResponse$1$comsidutechexpressMeActivity$4(strString);
                 }
             });
         }
@@ -831,7 +831,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         cancelable.setPositiveButton("立即更新", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda44
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m262lambda$showUpdateDialog$32$comsidutechexpressMeActivity(downloadUrl, dialogInterface, i);
+                MeActivity.this.m262lambda$showUpdateDialog$32$comsidutechexpressMeActivity(downloadUrl, dialogInterface, i);
             }
         });
         if (!forceUpdate) {
@@ -884,7 +884,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         new Thread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda40
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m226lambda$downloadAndInstallApk$37$comsidutechexpressMeActivity(downloadUrl, progressBar);
+                MeActivity.this.m226lambda$downloadAndInstallApk$37$comsidutechexpressMeActivity(downloadUrl, progressBar);
             }
         }).start();
     }
@@ -896,7 +896,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             if (!responseExecute.isSuccessful() || responseExecute.body() == null) {
                 throw new IOException("下载失败: " + responseExecute.code());
             }
-            long contentLength = responseExecute.body().getContentLength();
+            long contentLength = responseExecute.body().contentLength();
             InputStream inputStreamByteStream = responseExecute.body().byteStream();
             final File file = new File(getExternalFilesDir(null), "express_update_" + System.currentTimeMillis() + ".apk");
             FileOutputStream fileOutputStream = new FileOutputStream(file);
@@ -914,7 +914,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
                         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda41
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m223lambda$downloadAndInstallApk$34$comsidutechexpressMeActivity(progressBar, i2);
+                                MeActivity.this.m223lambda$downloadAndInstallApk$34$comsidutechexpressMeActivity(progressBar, i2);
                             }
                         });
                         j2 = jCurrentTimeMillis;
@@ -926,7 +926,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
                     runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda42
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.m224lambda$downloadAndInstallApk$35$comsidutechexpressMeActivity(file);
+                            MeActivity.this.m224lambda$downloadAndInstallApk$35$comsidutechexpressMeActivity(file);
                         }
                     });
                     return;
@@ -938,7 +938,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda43
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m225lambda$downloadAndInstallApk$36$comsidutechexpressMeActivity(message);
+                    MeActivity.this.m225lambda$downloadAndInstallApk$36$comsidutechexpressMeActivity(message);
                 }
             });
         }
@@ -998,13 +998,13 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda34
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m259lambda$showLoginDialog$38$comsidutechexpressMeActivity(view);
+                MeActivity.this.m259lambda$showLoginDialog$38$comsidutechexpressMeActivity(view);
             }
         });
         textView2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda35
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m260lambda$showLoginDialog$39$comsidutechexpressMeActivity(view);
+                MeActivity.this.m260lambda$showLoginDialog$39$comsidutechexpressMeActivity(view);
             }
         });
         Button button = (Button) viewInflate.findViewById(R.id.btnWechatLogin);
@@ -1014,7 +1014,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         button.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda36
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m261lambda$showLoginDialog$40$comsidutechexpressMeActivity(checkBox, bottomSheetDialog, textView3, view);
+                MeActivity.this.m261lambda$showLoginDialog$40$comsidutechexpressMeActivity(checkBox, bottomSheetDialog, textView3, view);
             }
         });
         button2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda37
@@ -1078,7 +1078,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda39
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m249lambda$onLoginSuccess$43$comsidutechexpressMeActivity(res);
+                MeActivity.this.m249lambda$onLoginSuccess$43$comsidutechexpressMeActivity(res);
             }
         });
     }
@@ -1092,7 +1092,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         new Thread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m248lambda$onLoginSuccess$42$comsidutechexpressMeActivity(avatar);
+                MeActivity.this.m248lambda$onLoginSuccess$42$comsidutechexpressMeActivity(avatar);
             }
         }).start();
         Glide.with((FragmentActivity) this).load(avatar).circleCrop().into(this.iv_login);
@@ -1223,7 +1223,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda22
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m247lambda$onLoginFailure$44$comsidutechexpressMeActivity(errorMessage);
+                MeActivity.this.m247lambda$onLoginFailure$44$comsidutechexpressMeActivity(errorMessage);
             }
         });
     }
@@ -1283,7 +1283,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
                         MeActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MeActivity$5$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m267lambda$onResponse$0$comsidutechexpressMeActivity$5(getAccountRes);
+                                AnonymousClass5.this.m267lambda$onResponse$0$comsidutechexpressMeActivity$5(getAccountRes);
                             }
                         });
                     }

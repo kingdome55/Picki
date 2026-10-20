@@ -37,7 +37,7 @@ public class WebViewActivity extends AppCompatActivity {
         this.btnBack.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WebViewActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m312lambda$onCreate$0$comsidutechexpressWebViewActivity(view);
+                WebViewActivity.this.m312lambda$onCreate$0$comsidutechexpressWebViewActivity(view);
             }
         });
         if (getIntent().getBooleanExtra("show_claim_button", false)) {
@@ -45,7 +45,7 @@ public class WebViewActivity extends AppCompatActivity {
             findViewById(R.id.btnClaim).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WebViewActivity$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m313lambda$onCreate$1$comsidutechexpressWebViewActivity(view);
+                    WebViewActivity.this.m313lambda$onCreate$1$comsidutechexpressWebViewActivity(view);
                 }
             });
         }

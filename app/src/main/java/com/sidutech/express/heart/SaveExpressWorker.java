@@ -24,7 +24,7 @@ public class SaveExpressWorker extends Worker {
     }
 
     @Override // androidx.work.Worker
-    public ListenableWorker.Result doWork() throws Throwable {
+    public ListenableWorker.Result doWork() {
         Log.d(TAG, "Work started at: " + new Date());
         Data inputData = getInputData();
         String string = inputData.getString(ExpressDbHelper.COLUMN_ADDRESS);
@@ -46,7 +46,7 @@ public class SaveExpressWorker extends Worker {
             LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(new Intent("ACTION_EXPRESS_UPDATE"));
             applicationContext.sendBroadcast(new Intent(ExpressWidgetProvider.ACTION_EXPRESS_UPDATE));
             return ListenableWorker.Result.success();
-        } catch (Exception e) {
+        } catch (Throwable e) {
             Log.e(TAG, "Database error: " + e.getMessage());
             return ListenableWorker.Result.failure();
         }

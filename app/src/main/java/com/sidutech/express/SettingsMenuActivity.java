@@ -28,7 +28,7 @@ public class SettingsMenuActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.SettingsMenuActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m286lambda$onCreate$0$comsidutechexpressSettingsMenuActivity(view);
+                SettingsMenuActivity.this.m286lambda$onCreate$0$comsidutechexpressSettingsMenuActivity(view);
             }
         });
         ListView listView = (ListView) findViewById(R.id.lv_settings);
@@ -36,7 +36,7 @@ public class SettingsMenuActivity extends AppCompatActivity {
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.SettingsMenuActivity$$ExternalSyntheticLambda1
             @Override // android.widget.AdapterView.OnItemClickListener
             public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                this.f$0.m287lambda$onCreate$1$comsidutechexpressSettingsMenuActivity(adapterView, view, i, j);
+                SettingsMenuActivity.this.m287lambda$onCreate$1$comsidutechexpressSettingsMenuActivity(adapterView, view, i, j);
             }
         });
     }

@@ -46,7 +46,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
     /* JADX WARN: Code duplicated, block: B:17:0x0095  */
     @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
     protected void onCreate(Bundle savedInstanceState) {
-        boolean z;
+        boolean z = false;
         super.onCreate(savedInstanceState);
         setResult(0);
         setContentView(R.layout.activity_widget_config);
@@ -107,37 +107,37 @@ public class WidgetConfigActivity extends AppCompatActivity {
         imageView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m318lambda$initViews$0$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m318lambda$initViews$0$comsidutechexpressWidgetConfigActivity(view);
             }
         });
         imageView2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m319lambda$initViews$1$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m319lambda$initViews$1$comsidutechexpressWidgetConfigActivity(view);
             }
         });
         imageView3.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m320lambda$initViews$2$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m320lambda$initViews$2$comsidutechexpressWidgetConfigActivity(view);
             }
         });
         imageView4.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m321lambda$initViews$3$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m321lambda$initViews$3$comsidutechexpressWidgetConfigActivity(view);
             }
         });
         ((Button) findViewById(R.id.btn_add_to_desktop)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m322lambda$initViews$4$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m322lambda$initViews$4$comsidutechexpressWidgetConfigActivity(view);
             }
         });
         ((ImageView) findViewById(R.id.btn_back)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda7
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m323lambda$initViews$5$comsidutechexpressWidgetConfigActivity(view);
+                WidgetConfigActivity.this.m323lambda$initViews$5$comsidutechexpressWidgetConfigActivity(view);
             }
         });
     }
@@ -221,7 +221,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m331lambda$updatePendingCount$7$comsidutechexpressWidgetConfigActivity();
+                WidgetConfigActivity.this.m331lambda$updatePendingCount$7$comsidutechexpressWidgetConfigActivity();
             }
         }).start();
     }
@@ -232,7 +232,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m330lambda$updatePendingCount$6$comsidutechexpressWidgetConfigActivity(allUnreceived);
+                WidgetConfigActivity.this.m330lambda$updatePendingCount$6$comsidutechexpressWidgetConfigActivity(allUnreceived);
             }
         });
     }
@@ -330,7 +330,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
             new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda10
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m316lambda$addWidgetByPin$8$comsidutechexpressWidgetConfigActivity();
+                    WidgetConfigActivity.this.m316lambda$addWidgetByPin$8$comsidutechexpressWidgetConfigActivity();
                 }
             }, 1000L);
             return;
@@ -347,7 +347,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda11
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m315lambda$addWidgetByPin$11$comsidutechexpressWidgetConfigActivity(jArr2, appWidgetManager, componentName, z4, z5);
+                WidgetConfigActivity.this.m315lambda$addWidgetByPin$11$comsidutechexpressWidgetConfigActivity(jArr2, appWidgetManager, componentName, z4, z5);
             }
         }, "WidgetCheckThread").start();
     }
@@ -373,7 +373,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
                     runOnUiThread(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda17
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.m317lambda$addWidgetByPin$9$comsidutechexpressWidgetConfigActivity();
+                            WidgetConfigActivity.this.m317lambda$addWidgetByPin$9$comsidutechexpressWidgetConfigActivity();
                         }
                     });
                     return;
@@ -387,7 +387,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m314lambda$addWidgetByPin$10$comsidutechexpressWidgetConfigActivity(z, z2, componentName);
+                WidgetConfigActivity.this.m314lambda$addWidgetByPin$10$comsidutechexpressWidgetConfigActivity(z, z2, componentName);
             }
         });
     }
@@ -471,7 +471,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("会员专享风格").setMessage("开通会员可以使用此风格").setPositiveButton("去开通", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda9
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m329lambda$showVipRequiredDialog$12$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
+                WidgetConfigActivity.this.m329lambda$showVipRequiredDialog$12$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).setCancelable(true).show();
     }
@@ -498,12 +498,12 @@ public class WidgetConfigActivity extends AppCompatActivity {
             new AlertDialog.Builder(this).setTitle("添加到桌面").setMessage(z2 ? "ColorOS限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取件婆婆" : "系统限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取件婆婆").setPositiveButton("去添加", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda12
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m324lambda$showPermissionGuide$13$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
+                    WidgetConfigActivity.this.m324lambda$showPermissionGuide$13$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
                 }
             }).setNegativeButton("取消", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda13
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m325lambda$showPermissionGuide$14$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
+                    WidgetConfigActivity.this.m325lambda$showPermissionGuide$14$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
                 }
             }).setCancelable(true).show();
             return;
@@ -518,17 +518,17 @@ public class WidgetConfigActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle(str).setMessage(str2).setCancelable(true).setPositiveButton(z ? "去授权" : "去设置", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda14
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m326lambda$showPermissionGuide$15$comsidutechexpressWidgetConfigActivity(z, dialogInterface, i);
+                WidgetConfigActivity.this.m326lambda$showPermissionGuide$15$comsidutechexpressWidgetConfigActivity(z, dialogInterface, i);
             }
         }).setNegativeButton("手动添加", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda15
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m327lambda$showPermissionGuide$16$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
+                WidgetConfigActivity.this.m327lambda$showPermissionGuide$16$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
             }
         }).setNeutralButton("取消", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda16
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m328lambda$showPermissionGuide$17$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
+                WidgetConfigActivity.this.m328lambda$showPermissionGuide$17$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
             }
         }).show();
     }

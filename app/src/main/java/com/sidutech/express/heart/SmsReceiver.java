@@ -37,7 +37,7 @@ public class SmsReceiver extends BroadcastReceiver {
         new Thread(new Runnable() { // from class: com.sidutech.express.heart.SmsReceiver$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m359lambda$onReceive$0$comsidutechexpressheartSmsReceiver(context, intent, pendingResultGoAsync);
+                SmsReceiver.this.m359lambda$onReceive$0$comsidutechexpressheartSmsReceiver(context, intent, pendingResultGoAsync);
             }
         }, "SmsReceiver-worker").start();
     }
@@ -46,7 +46,7 @@ public class SmsReceiver extends BroadcastReceiver {
     /* synthetic */ void m359lambda$onReceive$0$comsidutechexpressheartSmsReceiver(Context context, Intent intent, BroadcastReceiver.PendingResult pendingResult) {
         try {
             processSms(context, intent);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             OutPutUtil.writeLogToFile(context, "[SmsReceiver] 异常: " + e.getMessage());
         } finally {
             if (pendingResult != null) {

@@ -54,31 +54,31 @@ public class SubscriptionActivity extends AppCompatActivity {
         findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.SubscriptionActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m291lambda$onCreate$0$comsidutechexpressSubscriptionActivity(view);
+                SubscriptionActivity.this.m291lambda$onCreate$0$comsidutechexpressSubscriptionActivity(view);
             }
         });
         this.monthlyRadio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.SubscriptionActivity$$ExternalSyntheticLambda1
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m292lambda$onCreate$1$comsidutechexpressSubscriptionActivity(compoundButton, z);
+                SubscriptionActivity.this.m292lambda$onCreate$1$comsidutechexpressSubscriptionActivity(compoundButton, z);
             }
         });
         this.quarterlyRadio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.SubscriptionActivity$$ExternalSyntheticLambda2
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m293lambda$onCreate$2$comsidutechexpressSubscriptionActivity(compoundButton, z);
+                SubscriptionActivity.this.m293lambda$onCreate$2$comsidutechexpressSubscriptionActivity(compoundButton, z);
             }
         });
         this.yearlyRadio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.SubscriptionActivity$$ExternalSyntheticLambda3
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m294lambda$onCreate$3$comsidutechexpressSubscriptionActivity(compoundButton, z);
+                SubscriptionActivity.this.m294lambda$onCreate$3$comsidutechexpressSubscriptionActivity(compoundButton, z);
             }
         });
         this.payButton.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.SubscriptionActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m295lambda$onCreate$4$comsidutechexpressSubscriptionActivity(view);
+                SubscriptionActivity.this.m295lambda$onCreate$4$comsidutechexpressSubscriptionActivity(view);
             }
         });
         loadMemberStatus();
@@ -140,7 +140,7 @@ public class SubscriptionActivity extends AppCompatActivity {
             SubscriptionActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.SubscriptionActivity$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m296lambda$onFailure$0$comsidutechexpressSubscriptionActivity$1();
+                    AnonymousClass1.this.m296lambda$onFailure$0$comsidutechexpressSubscriptionActivity$1();
                 }
             });
         }
@@ -160,7 +160,7 @@ public class SubscriptionActivity extends AppCompatActivity {
                         SubscriptionActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.SubscriptionActivity$1$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m297lambda$onResponse$1$comsidutechexpressSubscriptionActivity$1(jSONObject2);
+                                AnonymousClass1.this.m297lambda$onResponse$1$comsidutechexpressSubscriptionActivity$1(jSONObject2);
                             }
                         });
                     }
@@ -216,7 +216,7 @@ public class SubscriptionActivity extends AppCompatActivity {
                         SubscriptionActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.SubscriptionActivity$2$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m298lambda$onResponse$0$comsidutechexpressSubscriptionActivity$2(jSONObject2);
+                                AnonymousClass2.this.m298lambda$onResponse$0$comsidutechexpressSubscriptionActivity$2(jSONObject2);
                             }
                         });
                     }

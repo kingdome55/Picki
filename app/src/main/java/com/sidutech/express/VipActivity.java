@@ -74,7 +74,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         this.listView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda2
             @Override // android.widget.AdapterView.OnItemClickListener
             public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                this.f$0.m302lambda$onCreate$0$comsidutechexpressVipActivity(adapterView, view, i, j);
+                VipActivity.this.m302lambda$onCreate$0$comsidutechexpressVipActivity(adapterView, view, i, j);
             }
         });
         this.adapter.setSelectedPosition(0);
@@ -88,13 +88,13 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         ((TextView) findViewById(R.id.tvAgreement)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m303lambda$onCreate$1$comsidutechexpressVipActivity(view);
+                VipActivity.this.m303lambda$onCreate$1$comsidutechexpressVipActivity(view);
             }
         });
         this.btnPurchase.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m304lambda$onCreate$2$comsidutechexpressVipActivity(view);
+                VipActivity.this.m304lambda$onCreate$2$comsidutechexpressVipActivity(view);
             }
         });
         loadPriceData();
@@ -131,12 +131,12 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         new AlertDialog.Builder(this).setTitle("会员服务协议").setMessage("请先阅读并同意《会员服务协议》").setPositiveButton("同意", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda6
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m307lambda$showAgreementDialog$3$comsidutechexpressVipActivity(selectedPosition, dialogInterface, i);
+                VipActivity.this.m307lambda$showAgreementDialog$3$comsidutechexpressVipActivity(selectedPosition, dialogInterface, i);
             }
         }).setNegativeButton("取消", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda7
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m308lambda$showAgreementDialog$4$comsidutechexpressVipActivity(dialogInterface, i);
+                VipActivity.this.m308lambda$showAgreementDialog$4$comsidutechexpressVipActivity(dialogInterface, i);
             }
         }).setCancelable(false).create().show();
     }
@@ -172,7 +172,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
             VipActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.VipActivity$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m309lambda$onFailure$0$comsidutechexpressVipActivity$2(e);
+                    AnonymousClass2.this.m309lambda$onFailure$0$comsidutechexpressVipActivity$2(e);
                 }
             });
         }
@@ -193,7 +193,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
                     VipActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.VipActivity$2$$ExternalSyntheticLambda1
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.m310lambda$onResponse$1$comsidutechexpressVipActivity$2();
+                            AnonymousClass2.this.m310lambda$onResponse$1$comsidutechexpressVipActivity$2();
                         }
                     });
                     return;
@@ -202,7 +202,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
             VipActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.VipActivity$2$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m311lambda$onResponse$2$comsidutechexpressVipActivity$2(response);
+                    AnonymousClass2.this.m311lambda$onResponse$2$comsidutechexpressVipActivity$2(response);
                 }
             });
         }
@@ -261,7 +261,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m306lambda$onSuccess$5$comsidutechexpressVipActivity(response);
+                VipActivity.this.m306lambda$onSuccess$5$comsidutechexpressVipActivity(response);
             }
         });
     }
@@ -281,7 +281,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m305lambda$onFailure$6$comsidutechexpressVipActivity(error);
+                VipActivity.this.m305lambda$onFailure$6$comsidutechexpressVipActivity(error);
             }
         });
     }
@@ -367,7 +367,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         this.webViewBenefits.postDelayed(new Runnable() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda9
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m299lambda$adjustWebViewForCompleteDisplay$7$comsidutechexpressVipActivity();
+                VipActivity.this.m299lambda$adjustWebViewForCompleteDisplay$7$comsidutechexpressVipActivity();
             }
         }, 1500L);
     }
@@ -382,7 +382,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         this.webViewBenefits.postDelayed(new Runnable() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m301lambda$adjustWebViewHeight$9$comsidutechexpressVipActivity();
+                VipActivity.this.m301lambda$adjustWebViewHeight$9$comsidutechexpressVipActivity();
             }
         }, 800L);
     }
@@ -392,7 +392,7 @@ public class VipActivity extends AppCompatActivity implements PriceApi.PriceCall
         this.webViewBenefits.evaluateJavascript("(function() { var body = document.body, html = document.documentElement; var height = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight); return height; })();", new ValueCallback() { // from class: com.sidutech.express.VipActivity$$ExternalSyntheticLambda5
             @Override // android.webkit.ValueCallback
             public final void onReceiveValue(Object obj) {
-                this.f$0.m300lambda$adjustWebViewHeight$8$comsidutechexpressVipActivity((String) obj);
+                VipActivity.this.m300lambda$adjustWebViewHeight$8$comsidutechexpressVipActivity((String) obj);
             }
         });
     }

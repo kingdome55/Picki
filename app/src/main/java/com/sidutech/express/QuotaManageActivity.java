@@ -42,7 +42,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m280lambda$onReceive$0$comsidutechexpressQuotaManageActivity$1();
+                    AnonymousClass1.this.m280lambda$onReceive$0$comsidutechexpressQuotaManageActivity$1();
                 }
             });
         }
@@ -67,7 +67,7 @@ public class QuotaManageActivity extends AppCompatActivity {
         ((ImageButton) findViewById(R.id.btnBack)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.QuotaManageActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m276lambda$initViews$0$comsidutechexpressQuotaManageActivity(view);
+                QuotaManageActivity.this.m276lambda$initViews$0$comsidutechexpressQuotaManageActivity(view);
             }
         });
         this.tvBigQuotaNumber = (TextView) findViewById(R.id.tvBigQuotaNumber);
@@ -87,7 +87,7 @@ public class QuotaManageActivity extends AppCompatActivity {
         this.btnUpgradeQuota.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.QuotaManageActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m277lambda$setupListeners$1$comsidutechexpressQuotaManageActivity(view);
+                QuotaManageActivity.this.m277lambda$setupListeners$1$comsidutechexpressQuotaManageActivity(view);
             }
         });
     }
@@ -118,7 +118,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$2$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m282lambda$onAdLoaded$0$comsidutechexpressQuotaManageActivity$2();
+                    AnonymousClass2.this.m282lambda$onAdLoaded$0$comsidutechexpressQuotaManageActivity$2();
                 }
             });
         }
@@ -135,7 +135,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m283lambda$onDailyLimitReached$1$comsidutechexpressQuotaManageActivity$2(limit);
+                    AnonymousClass2.this.m283lambda$onDailyLimitReached$1$comsidutechexpressQuotaManageActivity$2(limit);
                 }
             });
         }
@@ -150,7 +150,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$2$$ExternalSyntheticLambda4
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m281lambda$onAdLoadFailed$2$comsidutechexpressQuotaManageActivity$2(errorMsg);
+                    AnonymousClass2.this.m281lambda$onAdLoadFailed$2$comsidutechexpressQuotaManageActivity$2(errorMsg);
                 }
             });
         }
@@ -183,7 +183,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$2$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m285lambda$onRewardSuccess$3$comsidutechexpressQuotaManageActivity$2(rewardCount);
+                    AnonymousClass2.this.m285lambda$onRewardSuccess$3$comsidutechexpressQuotaManageActivity$2(rewardCount);
                 }
             });
         }
@@ -199,7 +199,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             QuotaManageActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$2$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m284lambda$onRewardFailed$4$comsidutechexpressQuotaManageActivity$2(reason);
+                    AnonymousClass2.this.m284lambda$onRewardFailed$4$comsidutechexpressQuotaManageActivity$2(reason);
                 }
             });
         }
@@ -239,7 +239,7 @@ public class QuotaManageActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m279lambda$updateQuotaInfo$3$comsidutechexpressQuotaManageActivity();
+                QuotaManageActivity.this.m279lambda$updateQuotaInfo$3$comsidutechexpressQuotaManageActivity();
             }
         }).start();
     }
@@ -254,7 +254,7 @@ public class QuotaManageActivity extends AppCompatActivity {
             runOnUiThread(new Runnable() { // from class: com.sidutech.express.QuotaManageActivity$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m278lambda$updateQuotaInfo$2$comsidutechexpressQuotaManageActivity(remainingQuota, currentMonthSignedCount, totalQuota);
+                    QuotaManageActivity.this.m278lambda$updateQuotaInfo$2$comsidutechexpressQuotaManageActivity(remainingQuota, currentMonthSignedCount, totalQuota);
                 }
             });
         } catch (Exception e) {

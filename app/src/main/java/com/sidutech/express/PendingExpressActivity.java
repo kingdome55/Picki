@@ -36,7 +36,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m275lambda$setupRecyclerView$1$comsidutechexpressPendingExpressActivity();
+                PendingExpressActivity.this.m275lambda$setupRecyclerView$1$comsidutechexpressPendingExpressActivity();
             }
         }).start();
     }
@@ -47,7 +47,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m274lambda$setupRecyclerView$0$comsidutechexpressPendingExpressActivity(allUnreceived);
+                PendingExpressActivity.this.m274lambda$setupRecyclerView$0$comsidutechexpressPendingExpressActivity(allUnreceived);
             }
         });
     }
@@ -67,7 +67,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         this.btnConfirm.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m273lambda$setupButton$4$comsidutechexpressPendingExpressActivity(view);
+                PendingExpressActivity.this.m273lambda$setupButton$4$comsidutechexpressPendingExpressActivity(view);
             }
         });
     }
@@ -79,7 +79,7 @@ public class PendingExpressActivity extends AppCompatActivity {
             new Thread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda4
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m272lambda$setupButton$3$comsidutechexpressPendingExpressActivity(selectedIds);
+                    PendingExpressActivity.this.m272lambda$setupButton$3$comsidutechexpressPendingExpressActivity(selectedIds);
                 }
             }).start();
         } else {
@@ -94,7 +94,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m271lambda$setupButton$2$comsidutechexpressPendingExpressActivity(list);
+                PendingExpressActivity.this.m271lambda$setupButton$2$comsidutechexpressPendingExpressActivity(list);
             }
         });
     }
@@ -109,7 +109,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m270lambda$reloadData$6$comsidutechexpressPendingExpressActivity();
+                PendingExpressActivity.this.m270lambda$reloadData$6$comsidutechexpressPendingExpressActivity();
             }
         }).start();
     }
@@ -120,7 +120,7 @@ public class PendingExpressActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.PendingExpressActivity$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m269lambda$reloadData$5$comsidutechexpressPendingExpressActivity(allUnreceived);
+                PendingExpressActivity.this.m269lambda$reloadData$5$comsidutechexpressPendingExpressActivity(allUnreceived);
             }
         });
     }

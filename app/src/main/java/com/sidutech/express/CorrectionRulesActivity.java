@@ -53,13 +53,13 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         this.btnDeleteAddressRule.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m127lambda$onCreate$0$comsidutechexpressCorrectionRulesActivity(view);
+                CorrectionRulesActivity.this.m127lambda$onCreate$0$comsidutechexpressCorrectionRulesActivity(view);
             }
         });
         this.btnDeleteCompanyRule.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m128lambda$onCreate$1$comsidutechexpressCorrectionRulesActivity(view);
+                CorrectionRulesActivity.this.m128lambda$onCreate$1$comsidutechexpressCorrectionRulesActivity(view);
             }
         });
         loadRules();
@@ -67,7 +67,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m129lambda$onCreate$2$comsidutechexpressCorrectionRulesActivity(view);
+                CorrectionRulesActivity.this.m129lambda$onCreate$2$comsidutechexpressCorrectionRulesActivity(view);
             }
         });
     }
@@ -112,7 +112,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
             CorrectionRulesActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.CorrectionRulesActivity$1$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m135lambda$onAdLoaded$0$comsidutechexpressCorrectionRulesActivity$1(adView);
+                    AnonymousClass1.this.m135lambda$onAdLoaded$0$comsidutechexpressCorrectionRulesActivity$1(adView);
                 }
             });
         }
@@ -134,7 +134,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
             CorrectionRulesActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.CorrectionRulesActivity$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m134lambda$onAdLoadFailed$1$comsidutechexpressCorrectionRulesActivity$1();
+                    AnonymousClass1.this.m134lambda$onAdLoadFailed$1$comsidutechexpressCorrectionRulesActivity$1();
                 }
             });
         }
@@ -149,7 +149,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
             CorrectionRulesActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.CorrectionRulesActivity$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m133lambda$onAdClosed$2$comsidutechexpressCorrectionRulesActivity$1();
+                    AnonymousClass1.this.m133lambda$onAdClosed$2$comsidutechexpressCorrectionRulesActivity$1();
                 }
             });
         }
@@ -183,7 +183,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("删除规则").setMessage("确定要删除此规则吗？").setPositiveButton("删除", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda4
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m126lambda$confirmAndDeleteRule$3$comsidutechexpressCorrectionRulesActivity(ruleType, dialogInterface, i);
+                CorrectionRulesActivity.this.m126lambda$confirmAndDeleteRule$3$comsidutechexpressCorrectionRulesActivity(ruleType, dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }
@@ -219,13 +219,13 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         this.lvAddressRules.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda5
             @Override // android.widget.AdapterView.OnItemClickListener
             public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                this.f$0.m130lambda$setupListSelection$4$comsidutechexpressCorrectionRulesActivity(adapterView, view, i, j);
+                CorrectionRulesActivity.this.m130lambda$setupListSelection$4$comsidutechexpressCorrectionRulesActivity(adapterView, view, i, j);
             }
         });
         this.lvCompanyRules.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda6
             @Override // android.widget.AdapterView.OnItemClickListener
             public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                this.f$0.m131lambda$setupListSelection$5$comsidutechexpressCorrectionRulesActivity(adapterView, view, i, j);
+                CorrectionRulesActivity.this.m131lambda$setupListSelection$5$comsidutechexpressCorrectionRulesActivity(adapterView, view, i, j);
             }
         });
     }
@@ -267,7 +267,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         builder.setPositiveButton("保存", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m132lambda$showAddRuleDialog$6$comsidutechexpressCorrectionRulesActivity(editText, isAddressRule, dialogInterface, i);
+                CorrectionRulesActivity.this.m132lambda$showAddRuleDialog$6$comsidutechexpressCorrectionRulesActivity(editText, isAddressRule, dialogInterface, i);
             }
         });
         builder.setNegativeButton("取消", (DialogInterface.OnClickListener) null);

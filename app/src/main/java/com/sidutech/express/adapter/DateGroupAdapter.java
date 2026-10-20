@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class DateGroupAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class DateGroupAdapter extends RecyclerView.Adapter<DateGroupAdapter.ViewHolder> {
     private List<DateGroup> groups;
     private OnGroupClickListener onGroupClickListener;
 
@@ -60,7 +60,7 @@ public class DateGroupAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.rbDate.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.adapter.DateGroupAdapter$$ExternalSyntheticLambda2
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z3) {
-                this.f$0.m336lambda$onBindViewHolder$1$comsidutechexpressadapterDateGroupAdapter(z2, dateGroup, position, expressItems, holder, compoundButton, z3);
+                DateGroupAdapter.this.m336lambda$onBindViewHolder$1$comsidutechexpressadapterDateGroupAdapter(z2, dateGroup, position, expressItems, holder, compoundButton, z3);
             }
         });
         if (z) {
@@ -82,7 +82,7 @@ public class DateGroupAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.DateGroupAdapter$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m337lambda$onBindViewHolder$2$comsidutechexpressadapterDateGroupAdapter(holder, dateGroup, position, view);
+                DateGroupAdapter.this.m337lambda$onBindViewHolder$2$comsidutechexpressadapterDateGroupAdapter(holder, dateGroup, position, view);
             }
         });
         if (dateGroup.isExpanded()) {
@@ -160,7 +160,7 @@ public class DateGroupAdapter extends RecyclerView.Adapter<ViewHolder> {
         expressAdapter.setOnCheckChangeListener(new ExpressAdapter.OnCheckChangeListener() { // from class: com.sidutech.express.adapter.DateGroupAdapter$$ExternalSyntheticLambda1
             @Override // com.sidutech.express.adapter.ExpressAdapter.OnCheckChangeListener
             public final void onCheckChanged() {
-                this.f$0.m335lambda$initExpressAdapter$3$comsidutechexpressadapterDateGroupAdapter(groupPosition);
+                DateGroupAdapter.this.m335lambda$initExpressAdapter$3$comsidutechexpressadapterDateGroupAdapter(groupPosition);
             }
         });
         rv.setLayoutManager(new LinearLayoutManager(rv.getContext()));

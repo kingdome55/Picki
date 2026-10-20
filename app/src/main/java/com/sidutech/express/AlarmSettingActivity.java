@@ -60,7 +60,7 @@ public class AlarmSettingActivity extends AppCompatActivity {
         checkBatteryOptimization(new Runnable() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m123lambda$onCreate$0$comsidutechexpressAlarmSettingActivity();
+                AlarmSettingActivity.this.m123lambda$onCreate$0$comsidutechexpressAlarmSettingActivity();
             }
         });
         RecyclerView recyclerView = (RecyclerView) findViewById(R.id.rv_alarm_settings);
@@ -79,7 +79,7 @@ public class AlarmSettingActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m124lambda$onCreate$1$comsidutechexpressAlarmSettingActivity(view);
+                AlarmSettingActivity.this.m124lambda$onCreate$1$comsidutechexpressAlarmSettingActivity(view);
             }
         });
     }
@@ -113,7 +113,7 @@ public class AlarmSettingActivity extends AppCompatActivity {
         button2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m125lambda$showTimePickerDialog$3$comsidutechexpressAlarmSettingActivity(editText, editText2, setting, position, alertDialogCreate, view);
+                AlarmSettingActivity.this.m125lambda$showTimePickerDialog$3$comsidutechexpressAlarmSettingActivity(editText, editText2, setting, position, alertDialogCreate, view);
             }
         });
         alertDialogCreate.show();
@@ -251,7 +251,7 @@ public class AlarmSettingActivity extends AppCompatActivity {
             AlertDialog alertDialogCreate = new AlertDialog.Builder(this).setTitle("电池优化设置").setMessage("为保障快递提醒正常工作，请允许应用忽略电池优化").setPositiveButton("去设置", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda3
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m121lambda$checkBatteryOptimization$4$comsidutechexpressAlarmSettingActivity(dialogInterface, i);
+                    AlarmSettingActivity.this.m121lambda$checkBatteryOptimization$4$comsidutechexpressAlarmSettingActivity(dialogInterface, i);
                 }
             }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).create();
             alertDialogCreate.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda4
@@ -294,7 +294,7 @@ public class AlarmSettingActivity extends AppCompatActivity {
             new AlertDialog.Builder(this).setTitle("需要精确闹钟权限").setMessage("请允许使用精确闹钟功能，以确保快递提醒准时送达").setPositiveButton("去设置", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.AlarmSettingActivity$$ExternalSyntheticLambda2
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.m122lambda$checkExactAlarmPermission$6$comsidutechexpressAlarmSettingActivity(dialogInterface, i);
+                    AlarmSettingActivity.this.m122lambda$checkExactAlarmPermission$6$comsidutechexpressAlarmSettingActivity(dialogInterface, i);
                 }
             }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
         }

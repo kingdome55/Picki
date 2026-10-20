@@ -13,7 +13,7 @@ import com.sidutech.express.enity.ExpressItem;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class ExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class ExpressAdapter extends RecyclerView.Adapter<ExpressAdapter.ViewHolder> {
     private OnCheckChangeListener checkChangeListener;
     private List<ExpressItem> items;
 
@@ -44,13 +44,13 @@ public class ExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.rbExpress.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.adapter.ExpressAdapter$$ExternalSyntheticLambda0
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m340lambda$onBindViewHolder$0$comsidutechexpressadapterExpressAdapter(expressItem, compoundButton, z);
+                ExpressAdapter.this.m340lambda$onBindViewHolder$0$comsidutechexpressadapterExpressAdapter(expressItem, compoundButton, z);
             }
         });
         holder.rbExpress.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.adapter.ExpressAdapter$$ExternalSyntheticLambda1
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m341lambda$onBindViewHolder$2$comsidutechexpressadapterExpressAdapter(expressItem, holder, compoundButton, z);
+                ExpressAdapter.this.m341lambda$onBindViewHolder$2$comsidutechexpressadapterExpressAdapter(expressItem, holder, compoundButton, z);
             }
         });
     }

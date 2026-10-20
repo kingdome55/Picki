@@ -24,63 +24,42 @@ public class ExpressUtil {
     }
 
     public static String extractCompany(Context context, String message, String sender) {
-        CharSequence charSequence;
         try {
             if (isVerificationMessage(message)) {
                 return null;
             }
-            for (String str : SharedPreferencesUtil.getCompanyRules(context)) {
-                CharSequence charSequence2 = charSequence;
-                charSequence = (!message.contains(str) && (sender == null || !sender.contains(str))) ? charSequence2 : "YZ";
-                return str;
+            // 1) 服务端下发的自定义公司规则优先
+            for (String rule : SharedPreferencesUtil.getCompanyRules(context)) {
+                if (message.contains(rule) || (sender != null && sender.contains(rule))) {
+                    return rule;
+                }
             }
-            CharSequence charSequence3 = charSequence;
+            // 2) 必须命中"快递/包裹/取件"之一，避免误判普通短信
             if (!isValidExpress(message)) {
                 return null;
             }
-            if (!message.contains("顺丰") && !sender.contains("SF") && !message.contains("SF")) {
-                if (!message.contains("中通") && !sender.contains("ZT") && !message.contains("ZT")) {
-                    if (!message.contains("圆通") && !sender.contains("YT") && !message.contains("YT")) {
-                        if (!message.contains("申通") && !sender.contains("ST") && !message.contains("ST")) {
-                            if (!message.contains("京东") && !sender.contains("JD") && !message.contains("JD")) {
-                                if (!message.contains("极兔") && !sender.contains("JT") && !message.contains("JT")) {
-                                    if (!message.contains("邮政") && !sender.contains(charSequence3) && !message.contains(charSequence3)) {
-                                        String str2 = "丰巢";
-                                        if (!message.contains(str2) && !sender.contains("FC") && !message.contains("FC")) {
-                                            str2 = "韵达";
-                                            if (!message.contains(str2) && !sender.contains("YD") && !message.contains("YD")) {
-                                                if (message.contains("兔喜")) {
-                                                    return "兔喜";
-                                                }
-                                                str2 = "快递柜";
-                                                if (!message.contains(str2) && !message.contains("自提柜")) {
-                                                    str2 = "代收点";
-                                                    if (!message.contains(str2) && !message.contains("服务站")) {
-                                                        if (message.contains("菜鸟") || sender.contains("CN") || message.contains("菜鸟驿站")) {
-                                                            return "菜鸟";
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        return str2;
-                                    }
-                                    return "邮政";
-                                }
-                                return "极兔";
-                            }
-                            return "京东";
-                        }
-                        return "申通";
-                    }
-                    return "圆通";
-                }
-                return "中通";
-            }
-            return "顺丰";
+            // 3) 硬编码公司关键词（原文为嵌套三元，等价改写为可读的短路判断）
+            if (containsAny(message, sender, "顺丰", "SF")) return "顺丰";
+            if (containsAny(message, sender, "中通", "ZT")) return "中通";
+            if (containsAny(message, sender, "圆通", "YT")) return "圆通";
+            if (containsAny(message, sender, "申通", "ST")) return "申通";
+            if (containsAny(message, sender, "京东", "JD")) return "京东";
+            if (containsAny(message, sender, "极兔", "JT")) return "极兔";
+            if (message.contains("邮政")) return "邮政";
+            if (containsAny(message, sender, "丰巢", "FC")) return "丰巢";
+            if (containsAny(message, sender, "韵达", "YD")) return "韵达";
+            if (message.contains("兔喜")) return "兔喜";
+            if (message.contains("快递柜") || message.contains("自提柜")) return "快递柜";
+            if (message.contains("代收点") || message.contains("服务站")) return "代收点";
+            if (message.contains("菜鸟") || (sender != null && sender.contains("CN"))) return "菜鸟";
         } catch (Exception unused) {
+            // 解析异常按"非快递短信"处理
         }
         return null;
+    }
+
+    private static boolean containsAny(String message, String sender, String cn, String en) {
+        return message.contains(cn) || message.contains(en) || (sender != null && sender.contains(en));
     }
 
     private static boolean isValidExpress(String msg) {
@@ -223,7 +202,7 @@ public class ExpressUtil {
     }
 
     private static String extractByKeywords(String message) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<>();
         linkedHashMap.put("菜鸟驿站", 10);
         linkedHashMap.put("妈妈驿站", 9);
         linkedHashMap.put("丰巢", 8);
@@ -236,9 +215,9 @@ public class ExpressUtil {
         linkedHashMap.put("区", 1);
         String str = null;
         int i = 0;
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            String str2 = (String) entry.getKey();
-            int iIntValue = ((Integer) entry.getValue()).intValue();
+        for (Map.Entry<String, Integer> entry : linkedHashMap.entrySet()) {
+            String str2 = entry.getKey();
+            int iIntValue = entry.getValue().intValue();
             if (message.contains(str2) && iIntValue > i) {
                 i = iIntValue;
                 str = str2;

@@ -36,7 +36,7 @@ public class FeedbackActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.FeedbackActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m138lambda$onCreate$0$comsidutechexpressFeedbackActivity(view);
+                FeedbackActivity.this.m138lambda$onCreate$0$comsidutechexpressFeedbackActivity(view);
             }
         });
         this.etFeedbackContent = (EditText) findViewById(R.id.et_feedback_content);
@@ -98,7 +98,7 @@ public class FeedbackActivity extends AppCompatActivity {
                     FeedbackActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.FeedbackActivity$2$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.m139lambda$onResponse$0$comsidutechexpressFeedbackActivity$2();
+                            AnonymousClass2.this.m139lambda$onResponse$0$comsidutechexpressFeedbackActivity$2();
                         }
                     });
                     FeedbackActivity.this.etFeedbackContent.setText("");
@@ -109,7 +109,7 @@ public class FeedbackActivity extends AppCompatActivity {
                 FeedbackActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.FeedbackActivity$2$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m140lambda$onResponse$1$comsidutechexpressFeedbackActivity$2(feedbackRes);
+                        AnonymousClass2.this.m140lambda$onResponse$1$comsidutechexpressFeedbackActivity$2(feedbackRes);
                     }
                 });
             }

@@ -173,20 +173,20 @@ public class ReceivedGroupedAdapter extends RecyclerView.Adapter<RecyclerView.Vi
                 linearLayout.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ReceivedGroupedAdapter$StatisticsViewHolder$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        this.f$0.m355lambda$new$0$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
+                        StatisticsViewHolder.this.m355lambda$new$0$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
                     }
                 });
             } else {
                 this.tvVipHint.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ReceivedGroupedAdapter$StatisticsViewHolder$$ExternalSyntheticLambda1
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        this.f$0.m356lambda$new$1$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
+                        StatisticsViewHolder.this.m356lambda$new$1$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
                     }
                 });
                 this.ivVipLock.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ReceivedGroupedAdapter$StatisticsViewHolder$$ExternalSyntheticLambda2
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        this.f$0.m357lambda$new$2$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
+                        StatisticsViewHolder.this.m357lambda$new$2$comsidutechexpressadapterReceivedGroupedAdapter$StatisticsViewHolder(view);
                     }
                 });
             }

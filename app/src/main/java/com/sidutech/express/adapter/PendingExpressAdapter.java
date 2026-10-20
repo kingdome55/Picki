@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class PendingExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class PendingExpressAdapter extends RecyclerView.Adapter<PendingExpressAdapter.ViewHolder> {
     private final List<ExpressItem> items;
     private final HashMap<Long, Boolean> selectedItems = new HashMap<>();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
@@ -49,14 +49,14 @@ public class PendingExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.btnMore.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.PendingExpressAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m349lambda$onBindViewHolder$0$comsidutechexpressadapterPendingExpressAdapter(holder, expressItem, view);
+                PendingExpressAdapter.this.m349lambda$onBindViewHolder$0$comsidutechexpressadapterPendingExpressAdapter(holder, expressItem, view);
             }
         });
         holder.checkBox.setChecked(this.selectedItems.containsKey(Long.valueOf(expressItem.getId())) && this.selectedItems.get(Long.valueOf(expressItem.getId())).booleanValue());
         holder.checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.adapter.PendingExpressAdapter$$ExternalSyntheticLambda1
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m350lambda$onBindViewHolder$1$comsidutechexpressadapterPendingExpressAdapter(expressItem, compoundButton, z);
+                PendingExpressAdapter.this.m350lambda$onBindViewHolder$1$comsidutechexpressadapterPendingExpressAdapter(expressItem, compoundButton, z);
             }
         });
     }
@@ -78,7 +78,7 @@ public class PendingExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: com.sidutech.express.adapter.PendingExpressAdapter$$ExternalSyntheticLambda2
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return this.f$0.m352lambda$showPopupMenu$2$comsidutechexpressadapterPendingExpressAdapter(context, item, menuItem);
+                return PendingExpressAdapter.this.m352lambda$showPopupMenu$2$comsidutechexpressadapterPendingExpressAdapter(context, item, menuItem);
             }
         });
         popupMenu.show();
@@ -105,7 +105,7 @@ public class PendingExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         builder.setPositiveButton("确定", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.adapter.PendingExpressAdapter$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m351lambda$showCompanyDialog$3$comsidutechexpressadapterPendingExpressAdapter(editText, context, dialogInterface, i);
+                PendingExpressAdapter.this.m351lambda$showCompanyDialog$3$comsidutechexpressadapterPendingExpressAdapter(editText, context, dialogInterface, i);
             }
         });
         builder.setNegativeButton("取消", (DialogInterface.OnClickListener) null);

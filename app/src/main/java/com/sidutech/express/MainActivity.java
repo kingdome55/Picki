@@ -171,19 +171,19 @@ public class MainActivity extends AppCompatActivity {
         textViewCreateScanOption.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda44
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m202lambda$showScanOptionsPopup$0$comsidutechexpressMainActivity(view);
+                MainActivity.this.m202lambda$showScanOptionsPopup$0$comsidutechexpressMainActivity(view);
             }
         });
         textViewCreateScanOption2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda55
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m203lambda$showScanOptionsPopup$1$comsidutechexpressMainActivity(view);
+                MainActivity.this.m203lambda$showScanOptionsPopup$1$comsidutechexpressMainActivity(view);
             }
         });
         textViewCreateScanOption3.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda62
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m204lambda$showScanOptionsPopup$2$comsidutechexpressMainActivity(view);
+                MainActivity.this.m204lambda$showScanOptionsPopup$2$comsidutechexpressMainActivity(view);
             }
         });
         linearLayout.addView(textViewCreateScanOption);
@@ -246,7 +246,7 @@ public class MainActivity extends AppCompatActivity {
         ((ImageButton) findViewById(R.id.btn_scan)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda37
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m188lambda$setupScanButton$3$comsidutechexpressMainActivity(view);
+                MainActivity.this.m188lambda$setupScanButton$3$comsidutechexpressMainActivity(view);
             }
         });
     }
@@ -289,32 +289,32 @@ public class MainActivity extends AppCompatActivity {
         button.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda39
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m172lambda$onCreate$4$comsidutechexpressMainActivity(view);
+                MainActivity.this.m172lambda$onCreate$4$comsidutechexpressMainActivity(view);
             }
         });
         this.cbSelectAll.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda40
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m173lambda$onCreate$5$comsidutechexpressMainActivity(compoundButton, z);
+                MainActivity.this.m173lambda$onCreate$5$comsidutechexpressMainActivity(compoundButton, z);
             }
         });
         restoreButtonState();
         this.btnPending.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda41
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m175lambda$onCreate$7$comsidutechexpressMainActivity(view);
+                MainActivity.this.m175lambda$onCreate$7$comsidutechexpressMainActivity(view);
             }
         });
         this.btnReceived.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda42
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m177lambda$onCreate$9$comsidutechexpressMainActivity(view);
+                MainActivity.this.m177lambda$onCreate$9$comsidutechexpressMainActivity(view);
             }
         });
         this.btnCalendar.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda43
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m170lambda$onCreate$11$comsidutechexpressMainActivity(view);
+                MainActivity.this.m170lambda$onCreate$11$comsidutechexpressMainActivity(view);
             }
         });
         this.calendarManager = new CalendarManager(this, this.expressItemDao, new CalendarManager.CalendarListener() { // from class: com.sidutech.express.MainActivity.1
@@ -344,7 +344,7 @@ public class MainActivity extends AppCompatActivity {
         imageButton.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda45
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m171lambda$onCreate$12$comsidutechexpressMainActivity(view);
+                MainActivity.this.m171lambda$onCreate$12$comsidutechexpressMainActivity(view);
             }
         });
         this.shareHelper = new ShareHelper(this);
@@ -365,7 +365,7 @@ public class MainActivity extends AppCompatActivity {
         view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(100L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda56
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m174lambda$onCreate$6$comsidutechexpressMainActivity();
+                MainActivity.this.m174lambda$onCreate$6$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -384,7 +384,7 @@ public class MainActivity extends AppCompatActivity {
         view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(100L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda53
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m176lambda$onCreate$8$comsidutechexpressMainActivity();
+                MainActivity.this.m176lambda$onCreate$8$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -403,7 +403,7 @@ public class MainActivity extends AppCompatActivity {
         view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(100L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda10
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m169lambda$onCreate$10$comsidutechexpressMainActivity();
+                MainActivity.this.m169lambda$onCreate$10$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -484,7 +484,7 @@ public class MainActivity extends AppCompatActivity {
                 new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.MainActivity$3$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m215lambda$onAdLoadFailed$0$comsidutechexpressMainActivity$3();
+                        AnonymousClass3.this.m215lambda$onAdLoadFailed$0$comsidutechexpressMainActivity$3();
                     }
                 }, 3000);
             }
@@ -673,7 +673,7 @@ public class MainActivity extends AppCompatActivity {
         ((ImageButton) this.bottomActionBar.findViewById(R.id.btn_share)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda12
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m189lambda$setupShareButton$14$comsidutechexpressMainActivity(view);
+                MainActivity.this.m189lambda$setupShareButton$14$comsidutechexpressMainActivity(view);
             }
         });
     }
@@ -718,7 +718,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$5$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m216lambda$onError$1$comsidutechexpressMainActivity$5(message);
+                    AnonymousClass5.this.m216lambda$onError$1$comsidutechexpressMainActivity$5(message);
                 }
             });
         }
@@ -747,7 +747,7 @@ public class MainActivity extends AppCompatActivity {
         this.cbSelectAll.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda13
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m210lambda$updateSelectAllState$15$comsidutechexpressMainActivity(compoundButton, z);
+                MainActivity.this.m210lambda$updateSelectAllState$15$comsidutechexpressMainActivity(compoundButton, z);
             }
         });
         this.btnConfirmSign.setText(getString(R.string.confirm_sign_count, new Object[]{Integer.valueOf(i)}));
@@ -815,7 +815,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$6$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m220lambda$onSuccess$0$comsidutechexpressMainActivity$6();
+                    AnonymousClass6.this.m220lambda$onSuccess$0$comsidutechexpressMainActivity$6();
                 }
             });
         }
@@ -840,7 +840,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$6$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m218lambda$onNotLoggedIn$1$comsidutechexpressMainActivity$6();
+                    AnonymousClass6.this.m218lambda$onNotLoggedIn$1$comsidutechexpressMainActivity$6();
                 }
             });
         }
@@ -850,7 +850,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$6$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m219lambda$onQuotaInsufficient$2$comsidutechexpressMainActivity$6();
+                    AnonymousClass6.this.m219lambda$onQuotaInsufficient$2$comsidutechexpressMainActivity$6();
                 }
             });
         }
@@ -870,7 +870,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$6$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m217lambda$onError$3$comsidutechexpressMainActivity$6(message);
+                    AnonymousClass6.this.m217lambda$onError$3$comsidutechexpressMainActivity$6(message);
                 }
             });
         }
@@ -881,7 +881,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("额度不足").setMessage("本月免费额度剩余" + remaining + "条，不足以完成本次签收。\n\n可通过以下方式获取额外额度：\n1. 通过观看激励视频免费获取额度\n2. 开通会员享受无限额度").setPositiveButton("去免费获取额度", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda7
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m201lambda$showQuotaInsufficientDialog$16$comsidutechexpressMainActivity(dialogInterface, i);
+                MainActivity.this.m201lambda$showQuotaInsufficientDialog$16$comsidutechexpressMainActivity(dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).setCancelable(false).show();
     }
@@ -934,7 +934,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda16
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m162lambda$loadAddressGroupData$22$comsidutechexpressMainActivity();
+                MainActivity.this.m162lambda$loadAddressGroupData$22$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -952,7 +952,8 @@ public class MainActivity extends AppCompatActivity {
             })).add(expressItem);
         }
         this.addressGroups.clear();
-        for (Map.Entry entry : map.entrySet()) {
+        for (Object o : map.entrySet()) {
+            Map.Entry entry = (Map.Entry) o;
             this.addressGroups.add(new AddressGroup((String) entry.getKey(), (List) entry.getValue()));
         }
         boolean z = UserInfoUtil.isValidVip(this) || UserInfoUtil.isValidUltra(this);
@@ -1000,7 +1001,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda61
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m161lambda$loadAddressGroupData$21$comsidutechexpressMainActivity(allUnreceived);
+                MainActivity.this.m161lambda$loadAddressGroupData$21$comsidutechexpressMainActivity(allUnreceived);
             }
         });
     }
@@ -1019,7 +1020,7 @@ public class MainActivity extends AppCompatActivity {
             AddressGroupAdapter addressGroupAdapter2 = new AddressGroupAdapter(this, this.addressGroups, new AddressGroupAdapter.GroupSelectionListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda50
                 @Override // com.sidutech.express.adapter.AddressGroupAdapter.GroupSelectionListener
                 public final void onSelectionChanged(int i, int i2) {
-                    this.f$0.m160lambda$loadAddressGroupData$20$comsidutechexpressMainActivity(i, i2);
+                    MainActivity.this.m160lambda$loadAddressGroupData$20$comsidutechexpressMainActivity(i, i2);
                 }
             });
             this.addressGroupAdapter = addressGroupAdapter2;
@@ -1060,7 +1061,7 @@ public class MainActivity extends AppCompatActivity {
             this.cbSelectAll.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda35
                 @Override // android.widget.CompoundButton.OnCheckedChangeListener
                 public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                    this.f$0.m209lambda$updateBottomActionBar$23$comsidutechexpressMainActivity(compoundButton, z);
+                    MainActivity.this.m209lambda$updateBottomActionBar$23$comsidutechexpressMainActivity(compoundButton, z);
                 }
             });
         }
@@ -1123,25 +1124,25 @@ public class MainActivity extends AppCompatActivity {
         this.btnReceived.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda25
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m181lambda$setUpClick$24$comsidutechexpressMainActivity(view);
+                MainActivity.this.m181lambda$setUpClick$24$comsidutechexpressMainActivity(view);
             }
         });
         findViewById(R.id.btn_me).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda26
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m182lambda$setUpClick$25$comsidutechexpressMainActivity(view);
+                MainActivity.this.m182lambda$setUpClick$25$comsidutechexpressMainActivity(view);
             }
         });
         this.btnImport.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda27
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m184lambda$setUpClick$27$comsidutechexpressMainActivity(view);
+                MainActivity.this.m184lambda$setUpClick$27$comsidutechexpressMainActivity(view);
             }
         });
         this.btnFaq.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda28
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m185lambda$setUpClick$28$comsidutechexpressMainActivity(view);
+                MainActivity.this.m185lambda$setUpClick$28$comsidutechexpressMainActivity(view);
             }
         });
     }
@@ -1161,7 +1162,7 @@ public class MainActivity extends AppCompatActivity {
         view.animate().scaleX(0.95f).scaleY(0.95f).setDuration(100L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda49
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m183lambda$setUpClick$26$comsidutechexpressMainActivity(view);
+                MainActivity.this.m183lambda$setUpClick$26$comsidutechexpressMainActivity(view);
             }
         }).start();
     }
@@ -1247,7 +1248,7 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda38
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m178lambda$onRequestPermissionsResult$29$comsidutechexpressMainActivity();
+                        MainActivity.this.m178lambda$onRequestPermissionsResult$29$comsidutechexpressMainActivity();
                     }
                 });
             }
@@ -1264,7 +1265,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$10$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m211lambda$onAllPermissionsGranted$0$comsidutechexpressMainActivity$10();
+                    AnonymousClass10.this.m211lambda$onAllPermissionsGranted$0$comsidutechexpressMainActivity$10();
                 }
             });
         }
@@ -1281,7 +1282,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$10$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m212lambda$onPermissionDenied$1$comsidutechexpressMainActivity$10();
+                    AnonymousClass10.this.m212lambda$onPermissionDenied$1$comsidutechexpressMainActivity$10();
                 }
             });
         }
@@ -1317,7 +1318,7 @@ public class MainActivity extends AppCompatActivity {
             @Override // com.sidutech.express.adapter.ReceivedGroupedAdapter.OnItemActionListener
             public void onMarkUnreceived(ExpressItem item) {
                 SignHelper.unsignExpress(MainActivity.this, item.getId());
-                MainActivity.this.m154lambda$importExpressFromSMS$37$comsidutechexpressMainActivity();
+                // 原实现的刷新回调在反编译产物中缺失，取消签收后由 SignHelper 内部刷新卡片
             }
         }));
         linearLayout.addView(this.rvReceived);
@@ -1455,7 +1456,7 @@ public class MainActivity extends AppCompatActivity {
         cardView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda8
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m153lambda$createIdentityCard$30$comsidutechexpressMainActivity(d, view);
+                MainActivity.this.m153lambda$createIdentityCard$30$comsidutechexpressMainActivity(d, view);
             }
         });
         return cardView;
@@ -1563,7 +1564,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda29
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m168lambda$loadReceivedGroupedData$32$comsidutechexpressMainActivity();
+                MainActivity.this.m168lambda$loadReceivedGroupedData$32$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -1575,7 +1576,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda36
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m167lambda$loadReceivedGroupedData$31$comsidutechexpressMainActivity(receivedGroupedByReceivedDate, statisticsData);
+                MainActivity.this.m167lambda$loadReceivedGroupedData$31$comsidutechexpressMainActivity(receivedGroupedByReceivedDate, statisticsData);
             }
         });
     }
@@ -1592,7 +1593,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda14
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m166lambda$loadPendingData$34$comsidutechexpressMainActivity();
+                MainActivity.this.m166lambda$loadPendingData$34$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -1603,7 +1604,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda52
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m165lambda$loadPendingData$33$comsidutechexpressMainActivity(allUnreceived);
+                MainActivity.this.m165lambda$loadPendingData$33$comsidutechexpressMainActivity(allUnreceived);
             }
         });
     }
@@ -1636,7 +1637,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m164lambda$loadDataFromDb$36$comsidutechexpressMainActivity();
+                MainActivity.this.m164lambda$loadDataFromDb$36$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -1647,7 +1648,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda63
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m163lambda$loadDataFromDb$35$comsidutechexpressMainActivity(all);
+                MainActivity.this.m163lambda$loadDataFromDb$35$comsidutechexpressMainActivity(all);
             }
         });
     }
@@ -1668,9 +1669,13 @@ public class MainActivity extends AppCompatActivity {
         UserIdUtil.getOpenId(getApplicationContext());
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda19
             @Override // java.lang.Runnable
-            public final void run() throws Throwable {
-                this.f$0.m157lambda$importExpressFromSMS$40$comsidutechexpressMainActivity(isBtn);
-            }
+            public final void run() {
+                try {
+                    MainActivity.this.m157lambda$importExpressFromSMS$40$comsidutechexpressMainActivity(isBtn);
+                } catch (Throwable t) {
+                    Log.e("MainActivity", "后台任务异常", t);
+                }
+        }
         }).start();
     }
 
@@ -1685,9 +1690,9 @@ public class MainActivity extends AppCompatActivity {
     /* JADX WARN: Code duplicated, block: B:93:0x025c A[SYNTHETIC] */
     /* JADX INFO: renamed from: lambda$importExpressFromSMS$40$com-sidutech-express-MainActivity, reason: not valid java name */
     /* synthetic */ void m157lambda$importExpressFromSMS$40$comsidutechexpressMainActivity(final boolean z) throws Throwable {
-        String str;
-        String str2;
-        long j;
+        String str = null;
+        String str2 = null;
+        long j = 0L;
         String str3 = "body";
         String str4 = ExpressDbHelper.COLUMN_ADDRESS;
         String str5 = "body";
@@ -1881,7 +1886,6 @@ public class MainActivity extends AppCompatActivity {
                 str5 = str5;
                 j = jCurrentTimeMillis;
             } catch (Throwable th2) {
-                th = th2;
             }
             i3++;
             str4 = str2;
@@ -1895,7 +1899,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m156lambda$importExpressFromSMS$39$comsidutechexpressMainActivity(arrayList, z);
+                MainActivity.this.m156lambda$importExpressFromSMS$39$comsidutechexpressMainActivity(arrayList, z);
             }
         });
     }
@@ -1905,9 +1909,13 @@ public class MainActivity extends AppCompatActivity {
         if (!list.isEmpty()) {
             new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda65
                 @Override // java.lang.Runnable
-                public final void run() throws Throwable {
-                    this.f$0.m155lambda$importExpressFromSMS$38$comsidutechexpressMainActivity(list);
-                }
+                public final void run() {
+                    try {
+                        MainActivity.this.m155lambda$importExpressFromSMS$38$comsidutechexpressMainActivity(list);
+                    } catch (Throwable t) {
+                        Log.e("MainActivity", "后台任务异常", t);
+                    }
+            }
             }).start();
         } else if (z) {
             Toast.makeText(this, "7天内暂无快递短信", 0).show();
@@ -1922,7 +1930,8 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda64
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m154lambda$importExpressFromSMS$37$comsidutechexpressMainActivity();
+                // 原 lambda 方法在反编译产物中缺失，按语义刷新当前视图
+                MainActivity.this.refreshViewData(MainActivity.this.currentView);
             }
         });
     }
@@ -1957,7 +1966,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             })).add(expressItem);
         }
-        for (String str : map.keySet()) {
+        for (Object o : map.keySet()) {
+            String str = (String) o;
             this.dateGroups.add(new DateGroup(str, (List) map.get(str)));
         }
         Collections.sort(this.dateGroups, new Comparator() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda33
@@ -1981,7 +1991,7 @@ public class MainActivity extends AppCompatActivity {
             new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda47
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m179lambda$onResume$43$comsidutechexpressMainActivity();
+                    MainActivity.this.m179lambda$onResume$43$comsidutechexpressMainActivity();
                 }
             }, 500L);
         }
@@ -1989,7 +1999,7 @@ public class MainActivity extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda48
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m180lambda$onResume$44$comsidutechexpressMainActivity();
+                MainActivity.this.m180lambda$onResume$44$comsidutechexpressMainActivity();
             }
         }, 500L);
     }
@@ -2030,7 +2040,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("会员已过期").setMessage("您的尊享会员已过期，请续费后继续享受完整功能。").setPositiveButton("去续费", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda17
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m205lambda$showVipExpiredDialog$45$comsidutechexpressMainActivity(dialogInterface, i);
+                MainActivity.this.m205lambda$showVipExpiredDialog$45$comsidutechexpressMainActivity(dialogInterface, i);
             }
         }).setNegativeButton("稍后", (DialogInterface.OnClickListener) null).setCancelable(false).show();
     }
@@ -2046,7 +2056,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("会员即将到期").setMessage(remainingDays == 0 ? "您的尊享会员将于今天到期，请及时续费以免影响使用。" : "您的尊享会员将于" + remainingDays + "天后到期，请及时续费以免影响使用。").setPositiveButton("去续费", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda15
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m206lambda$showVipExpiringDialog$46$comsidutechexpressMainActivity(dialogInterface, i);
+                MainActivity.this.m206lambda$showVipExpiringDialog$46$comsidutechexpressMainActivity(dialogInterface, i);
             }
         }).setNegativeButton("稍后", (DialogInterface.OnClickListener) null).setCancelable(false).show();
     }
@@ -2062,7 +2072,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("会员提示").setMessage(message + "，免费领取会员享受完整功能").setPositiveButton("免费领取", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda57
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m207lambda$showVipPrompt$47$comsidutechexpressMainActivity(dialogInterface, i);
+                MainActivity.this.m207lambda$showVipPrompt$47$comsidutechexpressMainActivity(dialogInterface, i);
             }
         }).setNegativeButton("稍后再说", (DialogInterface.OnClickListener) null).setCancelable(false).show();
     }
@@ -2132,7 +2142,7 @@ public class MainActivity extends AppCompatActivity {
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda18
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m159lambda$initViews$48$comsidutechexpressMainActivity(view);
+                MainActivity.this.m159lambda$initViews$48$comsidutechexpressMainActivity(view);
             }
         });
         initConfirmButton();
@@ -2152,7 +2162,7 @@ public class MainActivity extends AppCompatActivity {
         this.dateGroupAdapter.setOnGroupClickListener(new DateGroupAdapter.OnGroupClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda11
             @Override // com.sidutech.express.adapter.DateGroupAdapter.OnGroupClickListener
             public final void onGroupClick(int i) {
-                this.f$0.m158lambda$initAdapter$49$comsidutechexpressMainActivity(i);
+                MainActivity.this.m158lambda$initAdapter$49$comsidutechexpressMainActivity(i);
             }
         });
     }
@@ -2264,7 +2274,7 @@ public class MainActivity extends AppCompatActivity {
         builder.setItems(new String[]{"淘宝身份码", "菜鸟出库码", "拼多多身份码"}, new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda54
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m190lambda$showIdentityCodeDialog$50$comsidutechexpressMainActivity(dialogInterface, i);
+                MainActivity.this.m190lambda$showIdentityCodeDialog$50$comsidutechexpressMainActivity(dialogInterface, i);
             }
         });
         builder.setNegativeButton("取消", (DialogInterface.OnClickListener) null);
@@ -2295,19 +2305,19 @@ public class MainActivity extends AppCompatActivity {
         textViewCreateIdentityOption.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda20
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m191lambda$showIdentityCodePopup$51$comsidutechexpressMainActivity(view);
+                MainActivity.this.m191lambda$showIdentityCodePopup$51$comsidutechexpressMainActivity(view);
             }
         });
         textViewCreateIdentityOption2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda21
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m192lambda$showIdentityCodePopup$52$comsidutechexpressMainActivity(view);
+                MainActivity.this.m192lambda$showIdentityCodePopup$52$comsidutechexpressMainActivity(view);
             }
         });
         textViewCreateIdentityOption3.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda23
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m193lambda$showIdentityCodePopup$53$comsidutechexpressMainActivity(view);
+                MainActivity.this.m193lambda$showIdentityCodePopup$53$comsidutechexpressMainActivity(view);
             }
         });
         linearLayout.addView(textViewCreateIdentityOption);
@@ -2369,7 +2379,7 @@ public class MainActivity extends AppCompatActivity {
         ((ImageButton) findViewById(R.id.btn_identity)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m187lambda$setupIdentityButton$55$comsidutechexpressMainActivity(view);
+                MainActivity.this.m187lambda$setupIdentityButton$55$comsidutechexpressMainActivity(view);
             }
         });
     }
@@ -2379,7 +2389,7 @@ public class MainActivity extends AppCompatActivity {
         view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(100L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda51
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m186lambda$setupIdentityButton$54$comsidutechexpressMainActivity();
+                MainActivity.this.m186lambda$setupIdentityButton$54$comsidutechexpressMainActivity();
             }
         }).start();
     }
@@ -2434,13 +2444,13 @@ public class MainActivity extends AppCompatActivity {
         button2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m197lambda$showManualAddDialog$57$comsidutechexpressMainActivity(editText4, editText2, editText3, editText, linearLayout, view);
+                MainActivity.this.m197lambda$showManualAddDialog$57$comsidutechexpressMainActivity(editText4, editText2, editText3, editText, linearLayout, view);
             }
         });
         new AlertDialog.Builder(this).setTitle("手动添加快递").setView(viewInflate).setPositiveButton("保存", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda5
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m200lambda$showManualAddDialog$60$comsidutechexpressMainActivity(editText, editText2, editText3, editText4, dialogInterface, i);
+                MainActivity.this.m200lambda$showManualAddDialog$60$comsidutechexpressMainActivity(editText, editText2, editText3, editText4, dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).create().show();
     }
@@ -2487,9 +2497,13 @@ public class MainActivity extends AppCompatActivity {
         }
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda46
             @Override // java.lang.Runnable
-            public final void run() throws Throwable {
-                this.f$0.m199lambda$showManualAddDialog$59$comsidutechexpressMainActivity(expressItem);
-            }
+            public final void run() {
+                try {
+                    MainActivity.this.m199lambda$showManualAddDialog$59$comsidutechexpressMainActivity(expressItem);
+                } catch (Throwable t) {
+                    Log.e("MainActivity", "后台任务异常", t);
+                }
+        }
         }).start();
     }
 
@@ -2502,7 +2516,7 @@ public class MainActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda9
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m198lambda$showManualAddDialog$58$comsidutechexpressMainActivity();
+                MainActivity.this.m198lambda$showManualAddDialog$58$comsidutechexpressMainActivity();
             }
         });
     }
@@ -2555,13 +2569,13 @@ public class MainActivity extends AppCompatActivity {
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda30
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m194lambda$showLoginDialog$61$comsidutechexpressMainActivity(view);
+                MainActivity.this.m194lambda$showLoginDialog$61$comsidutechexpressMainActivity(view);
             }
         });
         textView2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda31
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m195lambda$showLoginDialog$62$comsidutechexpressMainActivity(view);
+                MainActivity.this.m195lambda$showLoginDialog$62$comsidutechexpressMainActivity(view);
             }
         });
         Button button = (Button) viewInflate.findViewById(R.id.btnWechatLogin);
@@ -2571,7 +2585,7 @@ public class MainActivity extends AppCompatActivity {
         button.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda32
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m196lambda$showLoginDialog$63$comsidutechexpressMainActivity(checkBox, bottomSheetDialog, textView3, view);
+                MainActivity.this.m196lambda$showLoginDialog$63$comsidutechexpressMainActivity(checkBox, bottomSheetDialog, textView3, view);
             }
         });
         button2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda34
@@ -2621,7 +2635,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$16$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m214lambda$onLoginSuccess$0$comsidutechexpressMainActivity$16();
+                    AnonymousClass16.this.m214lambda$onLoginSuccess$0$comsidutechexpressMainActivity$16();
                 }
             });
         }
@@ -2629,7 +2643,8 @@ public class MainActivity extends AppCompatActivity {
         /* JADX INFO: renamed from: lambda$onLoginSuccess$0$com-sidutech-express-MainActivity$16, reason: not valid java name */
         /* synthetic */ void m214lambda$onLoginSuccess$0$comsidutechexpressMainActivity$16() {
             Toast.makeText(MainActivity.this, "登录成功", 0).show();
-            MainActivity.this.m154lambda$importExpressFromSMS$37$comsidutechexpressMainActivity();
+            // 登录成功后重试短信导入（原 lambda 方法缺失，按语义直接复用入口）
+            MainActivity.this.importExpressFromSMS(false);
         }
 
         /* JADX INFO: renamed from: lambda$onLoginFailure$1$com-sidutech-express-MainActivity$16, reason: not valid java name */
@@ -2642,7 +2657,7 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.MainActivity$16$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m213lambda$onLoginFailure$1$comsidutechexpressMainActivity$16(errorMessage);
+                    AnonymousClass16.this.m213lambda$onLoginFailure$1$comsidutechexpressMainActivity$16(errorMessage);
                 }
             });
         }
@@ -2652,7 +2667,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m208lambda$syncWidgetOnAppResume$65$comsidutechexpressMainActivity();
+                MainActivity.this.m208lambda$syncWidgetOnAppResume$65$comsidutechexpressMainActivity();
             }
         }).start();
     }

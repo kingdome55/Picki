@@ -134,13 +134,13 @@ public class SelfMarkManager {
             imageButton.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m370lambda$initCalendarViews$0$comsidutechexpressmanagerSelfMarkManager(view);
+                    SelfMarkManager.this.m370lambda$initCalendarViews$0$comsidutechexpressmanagerSelfMarkManager(view);
                 }
             });
             imageButton2.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda3
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.m371lambda$initCalendarViews$1$comsidutechexpressmanagerSelfMarkManager(view);
+                    SelfMarkManager.this.m371lambda$initCalendarViews$1$comsidutechexpressmanagerSelfMarkManager(view);
                 }
             });
         }
@@ -149,27 +149,27 @@ public class SelfMarkManager {
             gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda4
                 @Override // android.widget.AdapterView.OnItemClickListener
                 public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                    this.f$0.m372lambda$initCalendarViews$2$comsidutechexpressmanagerSelfMarkManager(adapterView, view, i, j);
+                    SelfMarkManager.this.m372lambda$initCalendarViews$2$comsidutechexpressmanagerSelfMarkManager(adapterView, view, i, j);
                 }
             });
         }
         this.btnPunch.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m373lambda$initCalendarViews$3$comsidutechexpressmanagerSelfMarkManager(view);
+                SelfMarkManager.this.m373lambda$initCalendarViews$3$comsidutechexpressmanagerSelfMarkManager(view);
             }
         });
         loadUserInfo();
         this.btnEditInfo.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m374lambda$initCalendarViews$4$comsidutechexpressmanagerSelfMarkManager(view);
+                SelfMarkManager.this.m374lambda$initCalendarViews$4$comsidutechexpressmanagerSelfMarkManager(view);
             }
         });
         this.btnSaveInfoIcon.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda7
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m375lambda$initCalendarViews$5$comsidutechexpressmanagerSelfMarkManager(view);
+                SelfMarkManager.this.m375lambda$initCalendarViews$5$comsidutechexpressmanagerSelfMarkManager(view);
             }
         });
     }
@@ -212,7 +212,7 @@ public class SelfMarkManager {
         new Thread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda10
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m378lambda$loadCalendarData$8$comsidutechexpressmanagerSelfMarkManager();
+                SelfMarkManager.this.m378lambda$loadCalendarData$8$comsidutechexpressmanagerSelfMarkManager();
             }
         }).start();
     }
@@ -225,13 +225,13 @@ public class SelfMarkManager {
             ((MainActivity) context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda8
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.setupCalendar();
+                    SelfMarkManager.this.setupCalendar();
                 }
             });
             ((MainActivity) this.context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda9
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m377lambda$loadCalendarData$7$comsidutechexpressmanagerSelfMarkManager();
+                    SelfMarkManager.this.m377lambda$loadCalendarData$7$comsidutechexpressmanagerSelfMarkManager();
                 }
             });
         }
@@ -242,7 +242,7 @@ public class SelfMarkManager {
         new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m376lambda$loadCalendarData$6$comsidutechexpressmanagerSelfMarkManager();
+                SelfMarkManager.this.m376lambda$loadCalendarData$6$comsidutechexpressmanagerSelfMarkManager();
             }
         }, 200L);
     }
@@ -284,7 +284,7 @@ public class SelfMarkManager {
             this.gvCalendar.post(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m379lambda$setupCalendar$9$comsidutechexpressmanagerSelfMarkManager(listGenerateCalendarDays);
+                    SelfMarkManager.this.m379lambda$setupCalendar$9$comsidutechexpressmanagerSelfMarkManager(listGenerateCalendarDays);
                 }
             });
         }
@@ -450,7 +450,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m380lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$1(e);
+                    AnonymousClass1.this.m380lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$1(e);
                 }
             });
         }
@@ -467,7 +467,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m381lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$1(strString);
+                    AnonymousClass1.this.m381lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$1(strString);
                 }
             });
         }
@@ -652,7 +652,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m382lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$2(e);
+                    AnonymousClass2.this.m382lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$2(e);
                 }
             });
         }
@@ -669,7 +669,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$2$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m383lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$2(strString);
+                    AnonymousClass2.this.m383lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$2(strString);
                 }
             });
         }
@@ -759,7 +759,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$3$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m384lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$3(e);
+                    AnonymousClass3.this.m384lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$3(e);
                 }
             });
         }
@@ -776,7 +776,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$3$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m385lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$3(strString);
+                    AnonymousClass3.this.m385lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$3(strString);
                 }
             });
         }
@@ -843,7 +843,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$4$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m386lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$4(e);
+                    AnonymousClass4.this.m386lambda$onFailure$0$comsidutechexpressmanagerSelfMarkManager$4(e);
                 }
             });
         }
@@ -860,7 +860,7 @@ public class SelfMarkManager {
             SelfMarkManager.this.runOnUiThread(new Runnable() { // from class: com.sidutech.express.manager.SelfMarkManager$4$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m387lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$4(strString);
+                    AnonymousClass4.this.m387lambda$onResponse$1$comsidutechexpressmanagerSelfMarkManager$4(strString);
                 }
             });
         }

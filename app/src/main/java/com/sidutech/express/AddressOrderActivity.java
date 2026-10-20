@@ -40,13 +40,13 @@ public class AddressOrderActivity extends AppCompatActivity implements AddressOr
         ((Button) findViewById(R.id.btn_save_order)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m115lambda$onCreate$0$comsidutechexpressAddressOrderActivity(view);
+                AddressOrderActivity.this.m115lambda$onCreate$0$comsidutechexpressAddressOrderActivity(view);
             }
         });
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m116lambda$onCreate$1$comsidutechexpressAddressOrderActivity(view);
+                AddressOrderActivity.this.m116lambda$onCreate$1$comsidutechexpressAddressOrderActivity(view);
             }
         });
     }
@@ -65,7 +65,7 @@ public class AddressOrderActivity extends AppCompatActivity implements AddressOr
         new Thread(new Runnable() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m114lambda$loadAddresses$3$comsidutechexpressAddressOrderActivity();
+                AddressOrderActivity.this.m114lambda$loadAddresses$3$comsidutechexpressAddressOrderActivity();
             }
         }).start();
     }
@@ -93,7 +93,7 @@ public class AddressOrderActivity extends AppCompatActivity implements AddressOr
         runOnUiThread(new Runnable() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m113lambda$loadAddresses$2$comsidutechexpressAddressOrderActivity(arrayList);
+                AddressOrderActivity.this.m113lambda$loadAddresses$2$comsidutechexpressAddressOrderActivity(arrayList);
             }
         });
     }

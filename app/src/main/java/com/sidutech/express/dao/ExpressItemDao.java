@@ -96,10 +96,8 @@ public class ExpressItemDao {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Exception e2) {
-            e = e2;
         }
     }
 
@@ -247,7 +245,7 @@ public class ExpressItemDao {
         SQLiteDatabase readableDatabase = this.dbHelper.getReadableDatabase();
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy年MM月dd日", Locale.getDefault());
         Cursor cursorRawQuery = readableDatabase.rawQuery("SELECT * FROM express_items WHERE received = 1 AND deleted = 0 ORDER BY received_date DESC", null);
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        LinkedHashMap<String, List<ExpressItem>> linkedHashMap = new LinkedHashMap<>();
         while (cursorRawQuery.moveToNext()) {
             long j = cursorRawQuery.getLong(cursorRawQuery.getColumnIndexOrThrow("_id"));
             String string = cursorRawQuery.getString(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_ADDRESS));
@@ -267,11 +265,11 @@ public class ExpressItemDao {
             if (!linkedHashMap.containsKey(str)) {
                 linkedHashMap.put(str, new ArrayList());
             }
-            ((List) linkedHashMap.get(str)).add(expressItem);
+            linkedHashMap.get(str).add(expressItem);
         }
         cursorRawQuery.close();
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            arrayList.add(new DateGroup((String) entry.getKey(), (List) entry.getValue()));
+        for (Map.Entry<String, List<ExpressItem>> entry : linkedHashMap.entrySet()) {
+            arrayList.add(new DateGroup(entry.getKey(), entry.getValue()));
         }
         return arrayList;
     }
@@ -363,7 +361,7 @@ public class ExpressItemDao {
             String string2 = cursorRawQuery.getString(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_PICKUP_CODE));
             String string3 = cursorRawQuery.getString(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_COMPANY));
             String string4 = cursorRawQuery.getString(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_RAW_SMS));
-            boolean z = cursorRawQuery.getInt(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_RECEIVED)) == i ? i : 0;
+            boolean z = cursorRawQuery.getInt(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_RECEIVED)) == i;
             long j2 = cursorRawQuery.getLong(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_DATE));
             long j3 = cursorRawQuery.getLong(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_RECEIVED_DATE));
             String string5 = cursorRawQuery.getString(cursorRawQuery.getColumnIndexOrThrow(ExpressDbHelper.COLUMN_DETAIL_ADDRESS));

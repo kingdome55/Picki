@@ -16,7 +16,7 @@ import com.sidutech.express.enity.DaySetting;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class DaySettingAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class DaySettingAdapter extends RecyclerView.Adapter<DaySettingAdapter.ViewHolder> {
     private Context context;
     private List<DaySetting> daySettings;
     private OnTimeClickListener listener;
@@ -52,13 +52,13 @@ public class DaySettingAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.DaySettingAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m338lambda$onBindViewHolder$0$comsidutechexpressadapterDaySettingAdapter(daySetting, position, view);
+                DaySettingAdapter.this.m338lambda$onBindViewHolder$0$comsidutechexpressadapterDaySettingAdapter(daySetting, position, view);
             }
         });
         holder.switchActive.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.adapter.DaySettingAdapter$$ExternalSyntheticLambda1
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m339lambda$onBindViewHolder$1$comsidutechexpressadapterDaySettingAdapter(daySetting, holder, compoundButton, z);
+                DaySettingAdapter.this.m339lambda$onBindViewHolder$1$comsidutechexpressadapterDaySettingAdapter(daySetting, holder, compoundButton, z);
             }
         });
     }

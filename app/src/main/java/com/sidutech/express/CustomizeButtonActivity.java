@@ -18,7 +18,7 @@ public class CustomizeButtonActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CustomizeButtonActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m136lambda$onCreate$0$comsidutechexpressCustomizeButtonActivity(view);
+                CustomizeButtonActivity.this.m136lambda$onCreate$0$comsidutechexpressCustomizeButtonActivity(view);
             }
         });
         this.switchSortButton = (SwitchCompat) findViewById(R.id.switch_sort_button);
@@ -26,7 +26,7 @@ public class CustomizeButtonActivity extends AppCompatActivity {
         this.switchSortButton.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sidutech.express.CustomizeButtonActivity$$ExternalSyntheticLambda1
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m137lambda$onCreate$1$comsidutechexpressCustomizeButtonActivity(compoundButton, z);
+                CustomizeButtonActivity.this.m137lambda$onCreate$1$comsidutechexpressCustomizeButtonActivity(compoundButton, z);
             }
         });
     }

@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Locale;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
+public class ExpressItemAdapter extends RecyclerView.Adapter<ExpressItemAdapter.ItemViewHolder> {
     private static final String KEY_DELETE_COUNT_PREFIX = "delete_count_";
     private static final String PREF_NAME = "delete_limit";
     private final Context context;
@@ -88,13 +88,13 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
         holder.btnCheck.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m345lambda$onBindViewHolder$0$comsidutechexpressadapterExpressItemAdapter(expressItem, holder, view);
+                ExpressItemAdapter.this.m345lambda$onBindViewHolder$0$comsidutechexpressadapterExpressItemAdapter(expressItem, holder, view);
             }
         });
         holder.btnMore.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m346lambda$onBindViewHolder$1$comsidutechexpressadapterExpressItemAdapter(expressItem, position, view);
+                ExpressItemAdapter.this.m346lambda$onBindViewHolder$1$comsidutechexpressadapterExpressItemAdapter(expressItem, view, position);
             }
         });
     }
@@ -129,7 +129,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
         popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda3
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return this.f$0.m348lambda$showItemMenu$2$comsidutechexpressadapterExpressItemAdapter(item, position, menuItem);
+                return ExpressItemAdapter.this.m348lambda$showItemMenu$2$comsidutechexpressadapterExpressItemAdapter(item, position, menuItem);
             }
         });
         popupMenu.show();
@@ -166,7 +166,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
         new AlertDialog.Builder(this.context).setTitle("删除确认").setMessage("确定要删除这条快递信息吗？").setPositiveButton("确定", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda4
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m347lambda$showDeleteConfirmDialog$3$comsidutechexpressadapterExpressItemAdapter(position, dialogInterface, i);
+                ExpressItemAdapter.this.m347lambda$showDeleteConfirmDialog$3$comsidutechexpressadapterExpressItemAdapter(position, dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }
@@ -184,7 +184,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
             ((Activity) this.context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda5
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m342lambda$deleteItem$4$comsidutechexpressadapterExpressItemAdapter();
+                    ExpressItemAdapter.this.m342lambda$deleteItem$4$comsidutechexpressadapterExpressItemAdapter();
                 }
             });
             return;
@@ -197,7 +197,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
         new Thread(new Runnable() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m344lambda$deleteItem$6$comsidutechexpressadapterExpressItemAdapter(expressItem, size, position);
+                ExpressItemAdapter.this.m344lambda$deleteItem$6$comsidutechexpressadapterExpressItemAdapter(expressItem, size, position);
             }
         }).start();
     }
@@ -216,7 +216,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ItemViewHolder> {
         ((Activity) this.context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m343lambda$deleteItem$5$comsidutechexpressadapterExpressItemAdapter(i, i2);
+                ExpressItemAdapter.this.m343lambda$deleteItem$5$comsidutechexpressadapterExpressItemAdapter(i, i2);
             }
         });
     }

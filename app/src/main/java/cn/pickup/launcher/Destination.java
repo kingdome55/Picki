@@ -66,7 +66,7 @@ public enum Destination {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(intent);
                 return;
-            } catch (ActivityNotFoundException | Exception unused) {
+            } catch (Exception unused) {
             }
         }
         if (this.openAppWhenDeepLinkUnavailable && (str = this.packageName) != null && !str.isEmpty() && (launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(this.packageName)) != null) {

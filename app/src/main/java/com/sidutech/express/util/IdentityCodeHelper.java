@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class IdentityCodeHelper {
@@ -34,7 +33,7 @@ public class IdentityCodeHelper {
                 intent.setPackage(TAOBAO_PACKAGE);
                 intent.setFlags(335544320);
                 intent.putExtra("source", "external_app");
-                intent.putExtra(TypedValues.TransitionType.S_FROM, "express_app");
+                intent.putExtra("from", "express_app");
                 this.context.startActivity(intent);
             } catch (ActivityNotFoundException unused) {
                 String[] strArr = {"taobao://m.taobao.com/tbopen/index.html?h5Url=https://pages.tmall.com/wow/z/uniapp/1011717/last-mile-fe/end-collect-platform/identity-code", "taobao://pages.tmall.com/wow/z/uniapp/1011717/last-mile-fe/end-collect-platform/identity-code"};
@@ -67,7 +66,7 @@ public class IdentityCodeHelper {
             new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.util.IdentityCodeHelper$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m389lambda$openTaobaoIdentity$0$comsidutechexpressutilIdentityCodeHelper();
+                    IdentityCodeHelper.this.m389lambda$openTaobaoIdentity$0$comsidutechexpressutilIdentityCodeHelper();
                 }
             }, 1000L);
         }
@@ -159,7 +158,7 @@ public class IdentityCodeHelper {
                     intent.putExtra("from_external", true);
                     this.context.startActivity(intent);
                     return true;
-                } catch (ActivityNotFoundException | SecurityException unused) {
+                } catch (Exception unused) {
                 }
             }
         } catch (Exception unused2) {
@@ -174,7 +173,7 @@ public class IdentityCodeHelper {
                 new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.util.IdentityCodeHelper$$ExternalSyntheticLambda2
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m388lambda$openCainiaoWithDetailedGuide$1$comsidutechexpressutilIdentityCodeHelper();
+                        IdentityCodeHelper.this.m388lambda$openCainiaoWithDetailedGuide$1$comsidutechexpressutilIdentityCodeHelper();
                     }
                 }, 1500L);
             } catch (Exception unused) {
@@ -209,7 +208,7 @@ public class IdentityCodeHelper {
         new AlertDialog.Builder(this.context).setTitle("菜鸟出库码使用指引").setMessage("请按以下步骤在菜鸟裹裹内找到出库码：\n\n📱 方法一：首页直接进入\n• 打开菜鸟裹裹后，在首页找到「出库码」\n• 或在首页搜索「出库码」\n\n📦 方法二：我的页面\n• 点击右下角「我的」\n• 找到「身份码」或「出库码」入口\n\n🎯 方法三：扫码功能\n• 在首页点击扫码图标\n• 选择「出库码」功能").setPositiveButton("立即打开菜鸟", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.util.IdentityCodeHelper$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m391lambda$showCainiaoOutPackageGuideDialog$2$comsidutechexpressutilIdentityCodeHelper(dialogInterface, i);
+                IdentityCodeHelper.this.m391lambda$showCainiaoOutPackageGuideDialog$2$comsidutechexpressutilIdentityCodeHelper(dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }
@@ -239,7 +238,7 @@ public class IdentityCodeHelper {
         new AlertDialog.Builder(this.context).setTitle("应用未安装").setMessage("您未安装" + appName + "，是否前往下载？").setPositiveButton("前往下载", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.util.IdentityCodeHelper$$ExternalSyntheticLambda1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m390lambda$showAppNotInstalledDialog$3$comsidutechexpressutilIdentityCodeHelper(appName, dialogInterface, i);
+                IdentityCodeHelper.this.m390lambda$showAppNotInstalledDialog$3$comsidutechexpressutilIdentityCodeHelper(appName, dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }

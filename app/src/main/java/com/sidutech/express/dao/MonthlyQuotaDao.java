@@ -206,6 +206,7 @@ public class MonthlyQuotaDao {
             if (cursorRawQuery == null) {
                 return 30;
             }
+            return 30;
         } finally {
             if (cursorRawQuery != null) {
                 cursorRawQuery.close();

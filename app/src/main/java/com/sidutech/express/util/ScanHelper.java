@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class ScanHelper {
@@ -87,11 +86,11 @@ public class ScanHelper {
             intent.setData(Uri.parse("taobao://tb.cn/n/scancode"));
             intent.setPackage(TAOBAO_PACKAGE);
             intent.setFlags(335544320);
-            intent.putExtra(TypedValues.TransitionType.S_FROM, "external_app");
+            intent.putExtra("from", "external_app");
             intent.putExtra("source", "express_app");
             this.context.startActivity(intent);
             return true;
-        } catch (ActivityNotFoundException | Exception unused) {
+        } catch (Exception unused) {
             return false;
         }
     }
@@ -115,12 +114,12 @@ public class ScanHelper {
             intent.setData(Uri.parse(scheme));
             intent.setPackage(packageName);
             intent.setFlags(335544320);
-            intent.putExtra(TypedValues.TransitionType.S_FROM, "external_app");
+            intent.putExtra("from", "external_app");
             intent.putExtra("source", "express_app");
             intent.putExtra("scan_type", "qrcode");
             this.context.startActivity(intent);
             return true;
-        } catch (ActivityNotFoundException | Exception unused) {
+        } catch (Exception unused) {
             return false;
         }
     }
@@ -129,7 +128,7 @@ public class ScanHelper {
         new AlertDialog.Builder(this.context).setTitle("淘宝扫码取件指引").setMessage("请按以下步骤在淘宝内使用扫码功能：\n\n📍 方法一：首页扫码\n• 打开淘宝后，点击首页右上角的「扫码」图标\n• 在扫码页面选择「扫码取件」\n• 对准快递柜二维码扫描\n\n📦 方法二：菜鸟包裹\n• 在淘宝首页点击「我的淘宝」\n• 找到并点击「菜鸟」入口\n• 在菜鸟页面点击「扫码取件」").setPositiveButton("立即打开淘宝", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.util.ScanHelper$$ExternalSyntheticLambda2
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m393lambda$showTaobaoScanGuideAndLaunch$0$comsidutechexpressutilScanHelper(dialogInterface, i);
+                ScanHelper.this.m393lambda$showTaobaoScanGuideAndLaunch$0$comsidutechexpressutilScanHelper(dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }
@@ -146,7 +145,7 @@ public class ScanHelper {
                 new Handler().postDelayed(new Runnable() { // from class: com.sidutech.express.util.ScanHelper$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m392lambda$openPddMainWithDetailedGuide$1$comsidutechexpressutilScanHelper();
+                        ScanHelper.this.m392lambda$openPddMainWithDetailedGuide$1$comsidutechexpressutilScanHelper();
                     }
                 }, 800L);
             } catch (Exception unused) {

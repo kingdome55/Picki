@@ -33,7 +33,7 @@ public class IdentityCodeActivity extends AppCompatActivity {
         findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.IdentityCodeActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m142lambda$onCreate$0$comsidutechexpressIdentityCodeActivity(view);
+                IdentityCodeActivity.this.m142lambda$onCreate$0$comsidutechexpressIdentityCodeActivity(view);
             }
         });
         LinearLayout linearLayout = (LinearLayout) findViewById(R.id.section_identity);
@@ -117,7 +117,7 @@ public class IdentityCodeActivity extends AppCompatActivity {
         cardView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.IdentityCodeActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m141lambda$createCard$1$comsidutechexpressIdentityCodeActivity(d, view);
+                IdentityCodeActivity.this.m141lambda$createCard$1$comsidutechexpressIdentityCodeActivity(d, view);
             }
         });
         return cardView;

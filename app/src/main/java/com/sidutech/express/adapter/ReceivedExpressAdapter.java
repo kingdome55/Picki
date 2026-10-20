@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class ReceivedExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class ReceivedExpressAdapter extends RecyclerView.Adapter<ReceivedExpressAdapter.ViewHolder> {
     private List<ExpressItem> receivedItems;
 
     public ReceivedExpressAdapter(List<ExpressItem> items) {
@@ -41,7 +41,7 @@ public class ReceivedExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         holder.btnMore.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.adapter.ReceivedExpressAdapter$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m353lambda$onBindViewHolder$0$comsidutechexpressadapterReceivedExpressAdapter(holder, expressItem, view);
+                ReceivedExpressAdapter.this.m353lambda$onBindViewHolder$0$comsidutechexpressadapterReceivedExpressAdapter(holder, expressItem, view);
             }
         });
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
@@ -65,7 +65,7 @@ public class ReceivedExpressAdapter extends RecyclerView.Adapter<ViewHolder> {
         popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: com.sidutech.express.adapter.ReceivedExpressAdapter$$ExternalSyntheticLambda0
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return this.f$0.m354lambda$showPopupMenu$1$comsidutechexpressadapterReceivedExpressAdapter(context, item, menuItem);
+                return ReceivedExpressAdapter.this.m354lambda$showPopupMenu$1$comsidutechexpressadapterReceivedExpressAdapter(context, item, menuItem);
             }
         });
         popupMenu.show();

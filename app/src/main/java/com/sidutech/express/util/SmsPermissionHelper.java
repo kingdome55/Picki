@@ -72,10 +72,11 @@ public class SmsPermissionHelper {
             str = "您的手机需要额外设置短信权限：\n\n1. 打开系统设置\n2. 进入应用管理\n3. 找到本应用\n4. 开启所有短信相关权限\n5. 同时开启自启动和后台运行权限";
             intentPutExtra = null;
         }
-        final Intent intentCreateGenericSettingsIntent = (intentPutExtra == null || activity.getPackageManager().resolveActivity(intentPutExtra, 0) != null) ? intentPutExtra : null;
-        if (intentCreateGenericSettingsIntent == null) {
-            intentCreateGenericSettingsIntent = createGenericSettingsIntent(activity);
+        Intent resolvedIntent = (intentPutExtra == null || activity.getPackageManager().resolveActivity(intentPutExtra, 0) != null) ? intentPutExtra : null;
+        if (resolvedIntent == null) {
+            resolvedIntent = createGenericSettingsIntent(activity);
         }
+        final Intent intentCreateGenericSettingsIntent = resolvedIntent;
         AlertDialog alertDialogCreate = new AlertDialog.Builder(activity).setTitle("特殊权限设置").setMessage(str).setPositiveButton("去设置", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.util.SmsPermissionHelper$$ExternalSyntheticLambda1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -153,7 +154,7 @@ public class SmsPermissionHelper {
     }
 
     private static void showBrandSpecificGuide(final Activity activity) {
-        final Intent intentPutExtra;
+        Intent intentPutExtra;
         String str;
         String lowerCase = Build.MANUFACTURER.toLowerCase();
         String lowerCase2 = Build.BRAND.toLowerCase();
@@ -173,16 +174,18 @@ public class SmsPermissionHelper {
             str = "您的手机需要额外设置短信权限：\n\n1. 打开系统设置\n2. 进入应用管理\n3. 找到本应用\n4. 开启所有短信相关权限\n5. 同时开启自启动和后台运行权限";
             intentPutExtra = null;
         }
-        if (intentPutExtra != null && activity.getPackageManager().resolveActivity(intentPutExtra, 0) == null) {
-            intentPutExtra = null;
+        Intent resolvedIntent = intentPutExtra;
+        if (resolvedIntent != null && activity.getPackageManager().resolveActivity(resolvedIntent, 0) == null) {
+            resolvedIntent = null;
         }
-        if (intentPutExtra == null) {
-            intentPutExtra = createGenericSettingsIntent(activity);
+        if (resolvedIntent == null) {
+            resolvedIntent = createGenericSettingsIntent(activity);
         }
+        final Intent finalIntent = resolvedIntent;
         new AlertDialog.Builder(activity).setTitle("特殊权限设置").setMessage(str).setPositiveButton("去设置", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.util.SmsPermissionHelper$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                SmsPermissionHelper.lambda$showBrandSpecificGuide$9(activity, intentPutExtra, dialogInterface, i);
+                SmsPermissionHelper.lambda$showBrandSpecificGuide$9(activity, finalIntent, dialogInterface, i);
             }
         }).setNegativeButton("取消", (DialogInterface.OnClickListener) null).show();
     }

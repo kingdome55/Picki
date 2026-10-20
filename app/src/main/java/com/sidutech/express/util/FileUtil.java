@@ -10,182 +10,52 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * 文件读写工具。
+ *
+ * M0 说明：反编译产物把 try-with-resources 还原成了嵌套 try/catch + 重复 close 的错误结构，
+ * 且 catch 顺序不合法，无法直接编译。此处按语义重写为标准 try-with-resources，
+ * 读写行为（文本逐行拼接、图片 JPEG 100% 质量）与原实现一致，异常仍向外抛出。
+ */
 public class FileUtil {
-    public static void saveText(String path, String txt) throws Throwable {
-        BufferedWriter bufferedWriter = null;
+    public static void saveText(String path, String txt) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(path));
         try {
-            try {
-                try {
-                    BufferedWriter bufferedWriter2 = new BufferedWriter(new FileWriter(path));
-                    try {
-                        bufferedWriter2.write(txt);
-                        bufferedWriter2.close();
-                    } catch (Exception e) {
-                        e = e;
-                        bufferedWriter = bufferedWriter2;
-                        e.printStackTrace();
-                        if (bufferedWriter == null) {
-                        } else {
-                            bufferedWriter.close();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        bufferedWriter = bufferedWriter2;
-                        if (bufferedWriter != null) {
-                            try {
-                                bufferedWriter.close();
-                            } catch (IOException e2) {
-                                e2.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (IOException e4) {
-            e4.printStackTrace();
+            writer.write(txt);
+        } finally {
+            writer.close();
         }
     }
 
-    public static String openText(String path) throws Throwable {
+    public static String openText(String path) throws IOException {
         StringBuilder sb = new StringBuilder();
-        BufferedReader bufferedReader = null;
+        BufferedReader reader = new BufferedReader(new FileReader(path));
         try {
-            try {
-                try {
-                    BufferedReader bufferedReader2 = new BufferedReader(new FileReader(path));
-                    while (true) {
-                        try {
-                            String line = bufferedReader2.readLine();
-                            if (line == null) {
-                                break;
-                            }
-                            sb.append(line);
-                        } catch (Exception e) {
-                            e = e;
-                            bufferedReader = bufferedReader2;
-                            e.printStackTrace();
-                            if (bufferedReader != null) {
-                                bufferedReader.close();
-                            }
-                            return sb.toString();
-                        } catch (Throwable th) {
-                            th = th;
-                            bufferedReader = bufferedReader2;
-                            if (bufferedReader != null) {
-                                try {
-                                    bufferedReader.close();
-                                } catch (IOException e2) {
-                                    e2.printStackTrace();
-                                }
-                            }
-                            throw th;
-                        }
-                    }
-                    bufferedReader2.close();
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-            } catch (Exception e3) {
-                e = e3;
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
             }
-        } catch (IOException e4) {
-            e4.printStackTrace();
+        } finally {
+            reader.close();
         }
         return sb.toString();
     }
 
-    public static void saveImage(String path, Bitmap bitmap) throws Throwable {
-        FileOutputStream fileOutputStream = null;
+    public static void saveImage(String path, Bitmap bitmap) throws IOException {
+        FileOutputStream out = new FileOutputStream(path);
         try {
-            try {
-                try {
-                    FileOutputStream fileOutputStream2 = new FileOutputStream(path);
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream2);
-                        fileOutputStream2.close();
-                    } catch (Exception e) {
-                        e = e;
-                        fileOutputStream = fileOutputStream2;
-                        e.printStackTrace();
-                        if (fileOutputStream == null) {
-                        } else {
-                            fileOutputStream.close();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream2;
-                        if (fileOutputStream != null) {
-                            try {
-                                fileOutputStream.close();
-                            } catch (IOException e2) {
-                                e2.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (IOException e3) {
-                    e3.printStackTrace();
-                }
-            } catch (Exception e4) {
-                e = e4;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, out);
+        } finally {
+            out.close();
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:27:0x0026 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    public static Bitmap openImage(String str) throws Throwable {
-        FileInputStream fileInputStream;
-        Bitmap bitmapDecodeStream = null;
-        bitmapDecodeStream = null;
-        bitmapDecodeStream = null;
-        FileInputStream fileInputStream2 = null;
+    public static Bitmap openImage(String path) throws IOException {
+        FileInputStream in = new FileInputStream(path);
         try {
-            try {
-                try {
-                    fileInputStream = new FileInputStream(str);
-                    try {
-                        bitmapDecodeStream = BitmapFactory.decodeStream(fileInputStream);
-                        fileInputStream.close();
-                    } catch (Exception e) {
-                        e = e;
-                        e.printStackTrace();
-                        if (fileInputStream != null) {
-                            fileInputStream.close();
-                        }
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    fileInputStream2 = fileInputStream;
-                    if (fileInputStream2 != null) {
-                        try {
-                            fileInputStream2.close();
-                        } catch (IOException e2) {
-                            e2.printStackTrace();
-                        }
-                    }
-                    throw th;
-                }
-            } catch (Exception e3) {
-                e = e3;
-                fileInputStream = null;
-            } catch (Throwable th2) {
-                th = th2;
-                if (fileInputStream2 != null) {
-                    fileInputStream2.close();
-                }
-                throw th;
-            }
-        } catch (IOException e4) {
-            e4.printStackTrace();
+            return BitmapFactory.decodeStream(in);
+        } finally {
+            in.close();
         }
-        return bitmapDecodeStream;
     }
 }
