@@ -2,18 +2,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:gravity="center"
     android:orientation="vertical"
-    android:background="#ffffff"
-    android:padding="2dp"
+    android:background="@android:color/transparent"
+    android:padding="@dimen/space_1"
     android:layout_width="match_parent"
     android:layout_height="50dp">
     <TextView
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_gravity="center"
         android:id="@+id/tv_day"
-        android:layout_width="30dp"
-        android:layout_height="30dp"/>
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_calendar_day"
+        android:gravity="center"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body_secondary"
+        android:textStyle="bold" />
     <LinearLayout
         android:gravity="center"
         android:orientation="horizontal"
