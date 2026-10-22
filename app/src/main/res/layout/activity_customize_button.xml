@@ -2,7 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@color/color_bg"
-    android:padding="16dp"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingTop="0dp"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingBottom="@dimen/page_margin"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
@@ -28,7 +31,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="自定义按钮"
-            android:layout_centerInParent="true"/>
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="40dp"/>
     </RelativeLayout>
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
