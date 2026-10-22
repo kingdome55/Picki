@@ -967,6 +967,8 @@ public class MainActivity extends AppCompatActivity {
         int count = this.expressItemDao.getCount();
         this.btnImport.setVisibility(count == 0 ? 0 : 8);
         this.btnFaq.setVisibility(count == 0 ? 0 : 8);
+        // 全新安装（库里一条都没有）时也要有标题，否则空屏只剩一个按钮
+        this.txtEmpty.setVisibility(count == 0 ? 0 : 8);
         if (list == null || list.size() != 0 || count <= 0) {
             return;
         }
@@ -1006,7 +1008,8 @@ public class MainActivity extends AppCompatActivity {
         if (button != null) {
             button.setText(getString(R.string.confirm_sign_count, new Object[]{Integer.valueOf(selectedCount)}));
             if (selectedCount > 0) {
-                this.btnConfirmSign.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.wechat_green)));
+                this.btnConfirmSign.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.color_brand)));
+                this.btnConfirmSign.setTextColor(ContextCompat.getColor(this, R.color.color_on_brand));
                 this.btnConfirmSign.setEnabled(true);
                 this.btnConfirmSign.animate().scaleX(1.08f).scaleY(1.08f).translationY(-6.0f).setDuration(150L).setListener(new AnimatorListenerAdapter() { // from class: com.sidutech.express.MainActivity.8
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -1015,7 +1018,8 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }).start();
             } else {
-                this.btnConfirmSign.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.disabled_gray)));
+                this.btnConfirmSign.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.color_surface_alt)));
+                this.btnConfirmSign.setTextColor(ContextCompat.getColor(this, R.color.color_text_disabled));
                 this.btnConfirmSign.setEnabled(false);
             }
         }

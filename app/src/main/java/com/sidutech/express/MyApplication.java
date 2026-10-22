@@ -3,6 +3,7 @@ package com.sidutech.express;
 import android.app.Application;
 import android.content.res.Configuration;
 import android.util.Log;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.ListenableWorker;
 import androidx.work.PeriodicWorkRequest;
@@ -35,6 +36,9 @@ public class MyApplication extends Application {
     public void onCreate() {
         super.onCreate();
         mApp = this;
+        // M2：AppTheme 是 DayNight，但各页面内容大量硬编码浅色（日历卡片、身份码卡、我的页卡片），
+        // 深色系统下会出现"黑色标题栏 + 白色卡片"的混搭。M5 完成全局深色适配前先锁浅色。
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         setupPeriodicAlarmCheck();
         setupExceptionHandler();
         LocalModeManager.init(this);

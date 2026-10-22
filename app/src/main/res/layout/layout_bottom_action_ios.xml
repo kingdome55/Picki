@@ -1,69 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  批量签收条（M2 视觉接入）
+  · 全部改用 M1 语义 token，配色随主色体系（金）走，不再有 iOS 蓝与纯黑文字
+  · 结构、id、交互零改动：全选复选框 / 分享 / 手动添加 / 一键签收 仍由 MainActivity 绑定
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:background="#ffffff"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingVertical="12dp">
+    android:background="@color/color_surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingTop="@dimen/space_2"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingBottom="@dimen/space_2">
+
     <LinearLayout
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:id="@+id/action_select_all"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
         <TextView
-            android:textSize="17sp"
-            android:textColor="#000000"
             android:id="@+id/tv_select_all"
-            android:focusable="true"
-            android:clickable="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="全选"/>
+            android:clickable="true"
+            android:focusable="true"
+            android:text="全选"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_body_secondary" />
+
         <CheckBox
             android:id="@+id/cb_select_all"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="@dimen/space_2"
             android:background="@drawable/checkbox_ios_selector"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:button="@null"
-            android:layout_marginStart="8dp"/>
+            android:button="@null" />
     </LinearLayout>
+
     <Space
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1" />
+
     <ImageButton
         android:id="@+id/btn_share"
-        android:background="@drawable/ripple_circle"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:src="@drawable/ic_share"
-        android:scaleType="center"
+        android:layout_marginEnd="@dimen/space_3"
+        android:background="@drawable/ripple_circle"
         android:contentDescription="分享"
-        android:layout_marginEnd="12dp"/>
+        android:scaleType="center"
+        android:src="@drawable/ic_share"
+        android:tint="@color/color_text_secondary" />
+
     <ImageButton
         android:id="@+id/btn_manual_add"
-        android:background="@drawable/ripple_circle"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:src="@drawable/ic_new_add"
-        android:scaleType="center"
+        android:layout_marginEnd="@dimen/space_3"
+        android:background="@drawable/ripple_circle"
         android:contentDescription="手动添加快递"
-        android:layout_marginEnd="12dp"/>
+        android:scaleType="center"
+        android:src="@drawable/ic_new_add"
+        android:tint="@color/color_text_secondary" />
+
     <Button
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:textColor="#ffffff"
-        android:gravity="center"
         android:id="@+id/btn_confirm_sign"
-        android:background="@drawable/button_ios_primary"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
-        android:minWidth="100dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_button_primary"
+        android:backgroundTint="@color/color_surface_alt"
+        android:gravity="center"
+        android:minWidth="104dp"
+        android:paddingStart="@dimen/space_5"
+        android:paddingEnd="@dimen/space_5"
         android:text="签收(0)"
-        android:backgroundTint="@color/disabled_gray"
-        android:paddingHorizontal="24dp"/>
+        android:textColor="@color/color_text_disabled"
+        android:textSize="@dimen/text_body_secondary"
+        android:textStyle="bold" />
 </LinearLayout>
