@@ -7,24 +7,25 @@
     android:layout_height="wrap_content">
     <LinearLayout
         android:orientation="vertical"
-        android:background="@drawable/ios_card_background"
+        android:background="@color/color_bg"
         android:paddingBottom="8dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <LinearLayout
             android:gravity="center_vertical"
-            android:paddingLeft="12dp"
-            android:paddingRight="16dp"
+            android:paddingStart="@dimen/page_margin"
+            android:paddingEnd="@dimen/page_margin"
             android:layout_width="match_parent"
-            android:layout_height="56dp">
+            android:layout_height="48dp">
             <ImageView
                 android:id="@+id/btn_back"
-                android:padding="6dp"
+                android:background="@drawable/ripple_circle"
+                android:scaleType="centerInside"
                 android:clickable="true"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/ic_prev"
-                android:contentDescription="@null"/>
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_back"
+                android:contentDescription="返回"/>
             <TextView
                 android:textSize="18sp"
                 android:textStyle="bold"
