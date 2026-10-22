@@ -1292,7 +1292,8 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(1);
         int iDip2px = (int) getResources().getDimension(R.dimen.page_margin);
-        linearLayout.setPadding(iDip2px, (int) getResources().getDimension(R.dimen.space_3), iDip2px, iDip2px);
+        linearLayout.setPadding(iDip2px, (int) getResources().getDimension(R.dimen.space_3), iDip2px,
+                (int) getResources().getDimension(R.dimen.space_6));
         scrollView.addView(linearLayout);
         linearLayout.addView(createIdentityIntroCard());
         linearLayout.addView(createSectionTitle("出示身份码"));
@@ -1334,20 +1335,20 @@ public class MainActivity extends AppCompatActivity {
         card.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         card.setLayoutParams(lp);
-        card.setBackgroundResource(R.drawable.bg_card_surface);
+        card.setBackgroundResource(R.drawable.bg_info_card);
         int pad = (int) getResources().getDimension(R.dimen.card_padding);
         card.setPadding(pad, pad, pad, pad);
 
         TextView title = new TextView(this);
         title.setText("取件不用再翻 App");
-        title.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+        title.setTextColor(ContextCompat.getColor(this, R.color.brand_700));
         title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         card.addView(title);
 
         TextView desc = new TextView(this);
         desc.setText("点下面任意一项，会直接打开对应 App 的身份码 / 出库码页面，到驿站出示即可。");
-        desc.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
+        desc.setTextColor(ContextCompat.getColor(this, R.color.color_text_secondary));
         desc.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
         desc.setLineSpacing(getResources().getDimension(R.dimen.space_1), 1.0f);
         LinearLayout.LayoutParams descLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1378,7 +1379,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private View createIdentityCard(final Destination d, boolean showSubtitle) {
-        String strIdentitySubtitleFor;
         CardView cardView = new CardView(this);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.bottomMargin = (int) getResources().getDimension(R.dimen.card_gap);
@@ -1390,57 +1390,71 @@ public class MainActivity extends AppCompatActivity {
         cardView.setClickable(true);
         cardView.setFocusable(true);
         cardView.setForeground(ContextCompat.getDrawable(this, R.drawable.scan_option_selector));
-        LinearLayout linearLayout = new LinearLayout(this);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(16);
-        int iDip2px = dip2px(12.0f);
-        linearLayout.setPadding(iDip2px, iDip2px, iDip2px, iDip2px);
-        cardView.addView(linearLayout);
-        TextView textView = new TextView(this);
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(dip2px(44.0f), dip2px(44.0f));
-        layoutParams2.setMarginEnd(dip2px(12.0f));
-        textView.setLayoutParams(layoutParams2);
-        textView.setGravity(17);
-        textView.setText(d.mark);
-        textView.setTextColor(-1);
-        textView.setTextSize(18.0f);
-        textView.setTypeface(textView.getTypeface(), 1);
-        int[] iArrIdentityIconColors = identityIconColors(d);
-        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{iArrIdentityIconColors[0], iArrIdentityIconColors[1]});
-        gradientDrawable.setCornerRadius(dip2px(12.0f));
-        textView.setBackground(gradientDrawable);
-        linearLayout.addView(textView);
-        LinearLayout linearLayout2 = new LinearLayout(this);
-        linearLayout2.setOrientation(1);
-        linearLayout2.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.0f));
-        TextView textView2 = new TextView(this);
-        textView2.setText(d.title);
-        textView2.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
-        textView2.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
-        textView2.setTypeface(textView2.getTypeface(), 1);
-        linearLayout2.addView(textView2);
-        if (showSubtitle && (strIdentitySubtitleFor = identitySubtitleFor(d)) != null) {
-            TextView textView3 = new TextView(this);
-            textView3.setText(strIdentitySubtitleFor);
-            textView3.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
-            textView3.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
-            textView3.setSingleLine(true);
-            textView3.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
-            layoutParams3.topMargin = dip2px(2.0f);
-            textView3.setLayoutParams(layoutParams3);
-            linearLayout2.addView(textView3);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(0);
+        row.setGravity(16);
+        int padH = (int) getResources().getDimension(R.dimen.card_padding);
+        int padV = (int) getResources().getDimension(R.dimen.space_3);
+        row.setPadding(padH, padV, padH, padV);
+        cardView.addView(row);
+
+        // 平台色块
+        TextView badge = new TextView(this);
+        LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(dip2px(44.0f), dip2px(44.0f));
+        badgeLp.setMarginEnd(dip2px(12.0f));
+        badge.setLayoutParams(badgeLp);
+        badge.setGravity(17);
+        badge.setText(d.mark);
+        badge.setTextColor(-1);
+        badge.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body));
+        badge.setTypeface(null, android.graphics.Typeface.BOLD);
+        int[] colors = identityIconColors(d);
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{colors[0], colors[1]});
+        bg.setCornerRadius(dip2px(12.0f));
+        badge.setBackground(bg);
+        row.addView(badge);
+
+        // 标题 + 副标题
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(1);
+        texts.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.0f));
+
+        TextView title = new TextView(this);
+        title.setText(d.title);
+        title.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(title);
+
+        String subtitle = identitySubtitleFor(d);
+        if (subtitle != null) {
+            TextView sub = new TextView(this);
+            sub.setText(subtitle);
+            sub.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
+            sub.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
+            sub.setSingleLine(true);
+            sub.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(-1, -2);
+            subLp.topMargin = (int) getResources().getDimension(R.dimen.space_1);
+            sub.setLayoutParams(subLp);
+            texts.addView(sub);
         }
-        linearLayout.addView(linearLayout2);
-        TextView textView4 = new TextView(this);
-        textView4.setText("›");
-        textView4.setTextColor(ContextCompat.getColor(this, R.color.color_text_disabled));
-        textView4.setTextSize(20.0f);
-        LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams4.setMarginStart(dip2px(8.0f));
-        textView4.setLayoutParams(layoutParams4);
-        linearLayout.addView(textView4);
-        cardView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda8
+        row.addView(texts);
+
+        // 右侧动作提示
+        TextView action = new TextView(this);
+        action.setText("打开 ›");
+        action.setTextColor(ContextCompat.getColor(this, R.color.color_text_disabled));
+        action.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
+        LinearLayout.LayoutParams actionLp = new LinearLayout.LayoutParams(-2, -2);
+        actionLp.setMarginStart((int) getResources().getDimension(R.dimen.space_2));
+        action.setLayoutParams(actionLp);
+        row.addView(action);
+
+        cardView.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 MainActivity.this.m153lambda$createIdentityCard$30$comsidutechexpressMainActivity(d, view);
@@ -1529,11 +1543,18 @@ public class MainActivity extends AppCompatActivity {
 
     private String identitySubtitleFor(Destination d) {
         int i = AnonymousClass17.$SwitchMap$cn$pickup$launcher$Destination[d.ordinal()];
-        if (i == 3) {
-            return "打开拼多多包裹待取列表";
+        if (i == 1 || i == 5) {
+            // 出示类：说明"打开哪个 App 的什么码"，避免与下方"查看待取"混淆
+            if (d == Destination.PINDUODUO) {
+                return "打开拼多多 · 出示身份码";
+            }
+            if (d == Destination.TAOBAO) {
+                return "打开淘宝 · 出示身份码";
+            }
+            return "打开菜鸟 · 出示出库码";
         }
-        if (i == 4) {
-            return "打开淘宝待取列表";
+        if (i == 3 || i == 4) {
+            return d == Destination.PINDUODUO_PENDING ? "打开拼多多包裹待取列表" : "打开淘宝待取列表";
         }
         if (i == 6) {
             return "打开菜鸟驿站待取列表";
@@ -1541,10 +1562,10 @@ public class MainActivity extends AppCompatActivity {
         if (i == 7) {
             return "打开京东订单列表";
         }
-        if (i != 8) {
-            return null;
+        if (i == 8) {
+            return "打开小红书订单列表";
         }
-        return "打开小红书订单列表";
+        return null;
     }
 
     private void loadReceivedGroupedData() {
@@ -2531,6 +2552,11 @@ public class MainActivity extends AppCompatActivity {
         }
         if (this.summaryCard != null) {
             this.summaryCard.setVisibility(pending ? View.VISIBLE : View.GONE);
+        }
+        View scan = findViewById(R.id.btn_scan);
+        if (scan != null) {
+            // 扫一扫是取件动作，只在待取页出现；身份码页保留纯浏览语义
+            scan.setVisibility(pending ? View.VISIBLE : View.INVISIBLE);
         }
     }
 

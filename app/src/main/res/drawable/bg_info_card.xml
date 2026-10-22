@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 说明卡：品牌浅底 + 16dp 圆角，与白卡区分，避免"每块都是卡片" -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/radius_card" />
+    <solid android:color="@color/color_brand_tint" />
+</shape>
