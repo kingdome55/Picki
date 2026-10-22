@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 错误态：内联错误块（图标 + 文案 + 重试） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="@dimen/page_margin">
+
+    <ImageView
+        android:id="@+id/app_error_icon"
+        android:layout_width="@dimen/illustration_size"
+        android:layout_height="@dimen/illustration_size"
+        android:padding="@dimen/space_6"
+        android:background="@drawable/bg_icon_circle"
+        android:src="@drawable/ic_empty_box"
+        android:tint="@color/color_warning"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/app_error_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.App.Body" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/app_error_retry"
+        style="@style/Widget.App.Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4" />
+</LinearLayout>

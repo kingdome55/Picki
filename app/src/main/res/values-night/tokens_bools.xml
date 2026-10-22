@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色模式下系统栏图标转为浅色 -->
+<resources>
+    <bool name="app_system_bars_light">false</bool>
+</resources>

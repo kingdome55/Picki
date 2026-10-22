@@ -2,6 +2,27 @@ plugins {
     id 'com.android.application'
 }
 
+// ---------------------------------------------------------------------------
+// 构建目录重定向（M1 修复）
+//
+// 问题：工程路径含中文（…/文件夹/取件婆婆app/takeit）时，AGP 的单元测试 worker
+// 无法从含非 ASCII 字符的 classpath 条目加载测试类，表现是编译通过但
+// `testDebugUnitTest` 报 `ClassNotFoundException: <测试类>`。
+// （2026-10-22 实测：buildDir 指向 C:/wb_build_takeit/app 后同一份代码 13 个用例全绿）
+//
+// 处理：当工程路径含非 ASCII 字符时，把本模块的 build 目录切到用户目录下的
+// ASCII 路径，保证测试可执行；路径全 ASCII 的机器上行为不变。
+// 可用 -PtakeitAsciiBuildRoot=<绝对路径> 覆盖默认位置。
+// ---------------------------------------------------------------------------
+def projectRootPath = rootProject.projectDir.absolutePath
+def hasNonAsciiPath = projectRootPath.any { it > 127 }
+if (hasNonAsciiPath) {
+    def asciiRoot = providers.gradleProperty('takeitAsciiBuildRoot').getOrNull()
+            ?: new File(System.getProperty('user.home'), 'wb-build/takeit').absolutePath
+    layout.buildDirectory.set(new File(asciiRoot, 'app'))
+    logger.lifecycle("[takeit] 检测到非 ASCII 工程路径，构建目录重定向到 ${layout.buildDirectory.get().asFile}")
+}
+
 android {
     namespace 'com.sidutech.express'
     compileSdk 35
@@ -90,6 +111,9 @@ dependencies {
     implementation 'com.tencent.mm.opensdk:wechat-sdk-android:6.8.28'
 
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.2'
+
+    // M1：设计系统 token 一致性测试（纯 JVM）
+    testImplementation 'junit:junit:4.13.2'
 
     // 需要本机放入的专有 SDK（穿山甲 / 个推 / 友盟），M0 阶段以门面替代，见 app/libs/README.md
     implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'])

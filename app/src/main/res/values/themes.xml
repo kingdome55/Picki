@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主题层
+  - AppTheme：本阶段新建的完整主题（原包存在 AppTheme，但 M0 资源闭包因"无引用"将其剔除，
+    故此处相当于补齐）。旧页面仍使用 Theme.MyApplication*，不受影响。
+  - 只引用 @color/color_* / @dimen/* token，不写死任何色值与尺寸。
+-->
+<resources>
+
+    <!-- 系统栏图标明暗：浅色主题下图标用深色 -->
+    <bool name="app_system_bars_light">true</bool>
+
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- 品牌 -->
+        <item name="colorPrimary">@color/color_brand</item>
+        <item name="colorPrimaryVariant">@color/color_brand_strong</item>
+        <item name="colorOnPrimary">@color/color_on_brand</item>
+        <item name="colorSecondary">@color/color_brand</item>
+        <item name="colorSecondaryVariant">@color/color_brand_strong</item>
+        <item name="colorOnSecondary">@color/color_on_brand</item>
+
+        <!-- 表面与文字 -->
+        <item name="android:colorBackground">@color/color_bg</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_primary</item>
+        <item name="colorOnBackground">@color/color_text_primary</item>
+        <item name="colorError">@color/color_danger</item>
+        <item name="android:textColorPrimary">@color/color_text_primary</item>
+        <item name="android:textColorSecondary">@color/color_text_secondary</item>
+        <item name="android:textColorHint">@color/color_text_tertiary</item>
+        <item name="android:windowBackground">@color/color_bg</item>
+
+        <!-- 系统栏：修复旧主题"金底白字看不清"的问题 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/app_system_bars_light</item>
+        <item name="android:navigationBarColor">@color/color_bg</item>
+        <item name="android:windowLightNavigationBar">@bool/app_system_bars_light</item>
+        <!-- 深色由 values-night 显式提供，禁用系统强制反色，避免"反两次" -->
+        <item name="android:forceDarkAllowed">false</item>
+
+        <!-- 形状 -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeApp.Chip</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeApp.Card</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeApp.Card</item>
+
+        <!-- 组件默认样式 -->
+        <item name="materialButtonStyle">@style/Widget.App.Button.Primary</item>
+        <item name="materialCardViewStyle">@style/Widget.App.Card</item>
+        <item name="materialAlertDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/AppTheme.BottomSheet</item>
+    </style>
+
+    <!-- 无 Toolbar 变体（当前所有页面均为自绘标题栏，保留语义化别名便于 M2 迁移） -->
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+    </style>
+
+    <!-- 弹窗 -->
+    <style name="AppTheme.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_primary</item>
+        <item name="colorPrimary">@color/color_brand_strong</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeApp.Card</item>
+        <item name="android:windowMinWidthMajor">80%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+    </style>
+
+    <!-- 底部弹层 -->
+    <style name="AppTheme.BottomSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_primary</item>
+        <item name="bottomSheetStyle">@style/Widget.App.BottomSheet</item>
+    </style>
+
+    <style name="Widget.App.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/color_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeApp.Sheet</item>
+    </style>
+
+    <style name="ShapeApp.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/radius_card</item>
+        <item name="cornerSizeTopRight">@dimen/radius_card</item>
+        <item name="cornerSizeBottomLeft">@dimen/space_0</item>
+        <item name="cornerSizeBottomRight">@dimen/space_0</item>
+    </style>
+
+</resources>

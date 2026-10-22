@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Design Tokens · 颜色（浅色）
+  分层约定：
+    L1 基础层  brand_* / neutral_* / semantic_*  —— 只允许 tokens 内部引用
+    L2 语义层  color_*                            —— 页面与组件只允许引用这一层
+  换肤只改 L1；深色覆盖见 values-night/tokens_colors.xml（只覆盖 L2）
+-->
+<resources>
+
+    <!-- ========== L1 基础层：品牌金 ========== -->
+    <color name="brand_50">#FFFDF7</color>
+    <color name="brand_100">#FBE7B2</color>
+    <color name="brand_200">#F5D68D</color>
+    <color name="brand_500">#EEC565</color>
+    <color name="brand_700">#C9A24A</color>
+
+    <!-- ========== L1 基础层：中性灰阶 ========== -->
+    <color name="neutral_0">#FFFFFF</color>
+    <color name="neutral_50">#F6F7FB</color>
+    <color name="neutral_100">#F0F1F5</color>
+    <color name="neutral_200">#EDEEF1</color>
+    <color name="neutral_400">#C4C8D0</color>
+    <color name="neutral_500">#9AA0AA</color>
+    <color name="neutral_600">#5A5F66</color>
+    <color name="neutral_900">#141619</color>
+
+    <!-- ========== L1 基础层：语义色 ========== -->
+    <color name="semantic_success">#1FA463</color>
+    <color name="semantic_warning">#E5A100</color>
+    <color name="semantic_danger">#E5484D</color>
+
+    <!-- ========== L2 语义层：品牌 ========== -->
+    <color name="color_brand">@color/brand_500</color>
+    <color name="color_brand_strong">@color/brand_700</color>
+    <color name="color_brand_tint">#1FEEC565</color>
+    <color name="color_brand_tint_strong">#33EEC565</color>
+    <!-- 金底上的文字：金色亮度高，必须用近黑，禁止白字（对比度不足） -->
+    <color name="color_on_brand">@color/neutral_900</color>
+
+    <!-- ========== L2 语义层：表面与文字 ========== -->
+    <color name="color_bg">@color/neutral_50</color>
+    <color name="color_surface">@color/neutral_0</color>
+    <color name="color_surface_alt">@color/neutral_100</color>
+    <color name="color_surface_sunken">@color/neutral_50</color>
+    <color name="color_divider">@color/neutral_200</color>
+    <color name="color_stroke">@color/neutral_200</color>
+
+    <color name="color_text_primary">@color/neutral_900</color>
+    <color name="color_text_secondary">@color/neutral_600</color>
+    <color name="color_text_tertiary">@color/neutral_500</color>
+    <color name="color_text_disabled">@color/neutral_400</color>
+
+    <!-- ========== L2 语义层：状态 ========== -->
+    <color name="color_success">@color/semantic_success</color>
+    <color name="color_warning">@color/semantic_warning</color>
+    <color name="color_danger">@color/semantic_danger</color>
+    <color name="color_danger_tint">#1FE5484D</color>
+    <color name="color_success_tint">#1F1FA463</color>
+    <color name="color_warning_tint">#1FE5A100</color>
+
+    <!-- ========== L2 语义层：遮罩与骨架 ========== -->
+    <color name="color_scrim">#66000000</color>
+    <color name="color_skeleton">@color/neutral_100</color>
+    <color name="color_skeleton_highlight">@color/neutral_50</color>
+</resources>

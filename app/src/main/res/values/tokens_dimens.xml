@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Design Tokens · 尺寸（间距 / 圆角 / 图标 / 触达 / 组件固定尺寸 / 字号）
+  规范：间距只允许 4 的倍数（0 除外），圆角只允许 4 档，字号只允许 7 级。
+-->
+<resources>
+
+    <!-- ========== 间距：6 档 ========== -->
+    <dimen name="space_0">0dp</dimen>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+
+    <!-- ========== 页面与容器 ========== -->
+    <dimen name="page_margin">20dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_gap">10dp</dimen>
+    <dimen name="list_item_min_height">64dp</dimen>
+    <dimen name="section_header_height">36dp</dimen>
+
+    <!-- ========== 圆角：4 档 ========== -->
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_chip">6dp</dimen>
+    <dimen name="radius_pill">99dp</dimen>
+
+    <!-- ========== 描边 ========== -->
+    <dimen name="stroke_hairline">1dp</dimen>
+    <dimen name="stroke_focus">2dp</dimen>
+
+    <!-- ========== 图标与触达 ========== -->
+    <dimen name="touch_min">44dp</dimen>
+    <dimen name="icon_sm">16dp</dimen>
+    <dimen name="icon_md">20dp</dimen>
+    <dimen name="icon_lg">24dp</dimen>
+    <dimen name="icon_xl">40dp</dimen>
+    <dimen name="icon_2xl">72dp</dimen>
+    <dimen name="illustration_size">96dp</dimen>
+
+    <!-- ========== 组件固定尺寸 ========== -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_sm">40dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="bottom_bar_height">64dp</dimen>
+    <dimen name="ad_slot_reserved">90dp</dimen>
+    <dimen name="skeleton_line_height">12dp</dimen>
+
+    <!-- ========== 字号：7 级（含取件码） ========== -->
+    <dimen name="text_display">32sp</dimen>
+    <dimen name="text_h1">24sp</dimen>
+    <dimen name="text_h2">20sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_body_secondary">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_code">20sp</dimen>
+    <dimen name="text_code_lg">28sp</dimen>
+</resources>

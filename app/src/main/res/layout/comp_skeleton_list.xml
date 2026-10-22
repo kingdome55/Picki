@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 加载态：列表骨架（3 张占位卡，静态不做闪烁动画） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingTop="@dimen/space_4">
+
+    <include layout="@layout/comp_skeleton_item" />
+    <include layout="@layout/comp_skeleton_item" />
+    <include layout="@layout/comp_skeleton_item" />
+</LinearLayout>

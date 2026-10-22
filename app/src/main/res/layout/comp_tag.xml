@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 标签：默认品牌色，可用 Widget.App.Tag.Neutral 切中性 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/app_tag_text"
+    style="@style/Widget.App.Tag"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
