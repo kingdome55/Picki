@@ -63,21 +63,29 @@ public class CalendarAdapter extends BaseAdapter {
         } else {
             viewHolder = (ViewHolder) convertView.getTag();
         }
-        convertView.setBackgroundColor(-1);
+        // 格子本身透明，圆底只出现在日期数字上（原来的白底会把卡片切成一块块）
+        convertView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         viewHolder.layoutDelivery.setVisibility(0);
         viewHolder.layoutDelivery.removeAllViews();
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams.gravity = 1;
-        viewHolder.tvDay.setLayoutParams(layoutParams);
         CalendarDay item = getItem(position);
         viewHolder.tvDay.setText(String.valueOf(item.getDay()));
         if (item.isCurrentMonth()) {
-            viewHolder.tvDay.setTextColor(ViewCompat.MEASURED_STATE_MASK);
+            viewHolder.tvDay.setTextColor(ContextCompat.getColor(this.context, R.color.color_text_primary));
+            viewHolder.tvDay.setBackgroundResource(android.R.color.transparent);
             showDeliveryIndicators(viewHolder, item);
             Calendar calendar = item.getCalendar();
-            if (this.selectedDate != null && calendar.get(1) == this.selectedDate.get(1) && calendar.get(2) == this.selectedDate.get(2) && calendar.get(5) == this.selectedDate.get(5)) {
+            boolean isSelected = this.selectedDate != null
+                    && calendar.get(1) == this.selectedDate.get(1)
+                    && calendar.get(2) == this.selectedDate.get(2)
+                    && calendar.get(5) == this.selectedDate.get(5);
+            if (isSelected) {
+                // 选中：品牌金实心圆 + 近黑字（金底白字对比度不足）
                 viewHolder.tvDay.setBackgroundResource(R.drawable.bg_today_circle);
-                viewHolder.tvDay.setTextColor(-1);
+                viewHolder.tvDay.setTextColor(ContextCompat.getColor(this.context, R.color.color_on_brand));
+            } else if (isToday(calendar)) {
+                // 今天但未选中：金色细环 + 品牌深金字
+                viewHolder.tvDay.setBackgroundResource(R.drawable.bg_today_ring);
+                viewHolder.tvDay.setTextColor(ContextCompat.getColor(this.context, R.color.brand_700));
             }
         } else {
             viewHolder.tvDay.setText("");
@@ -85,6 +93,11 @@ public class CalendarAdapter extends BaseAdapter {
             viewHolder.layoutDelivery.removeAllViews();
         }
         return convertView;
+    }
+
+    private boolean isToday(Calendar calendar) {
+        Calendar now = Calendar.getInstance();
+        return calendar.get(1) == now.get(1) && calendar.get(2) == now.get(2) && calendar.get(5) == now.get(5);
     }
 
     private void showDeliveryIndicators(ViewHolder holder, CalendarDay day) {
@@ -109,7 +122,12 @@ public class CalendarAdapter extends BaseAdapter {
                 holder.layoutDelivery.addView(viewInflate);
             } else if (i2 > 0) {
                 View viewInflate2 = LayoutInflater.from(this.context).inflate(R.layout.item_delivery_indicator, (ViewGroup) holder.layoutDelivery, false);
-                viewInflate2.findViewById(R.id.dot).setBackground(ContextCompat.getDrawable(this.context, R.drawable.bg_red_dot));
+                View dot = viewInflate2.findViewById(R.id.dot);
+                dot.setBackground(ContextCompat.getDrawable(this.context, R.drawable.bg_red_dot));
+                if (dot.getBackground() != null) {
+                    // 待取用品牌金，与全站语义色统一（已取仍是绿色）
+                    dot.getBackground().mutate().setTint(ContextCompat.getColor(this.context, R.color.color_brand));
+                }
                 holder.layoutDelivery.addView(viewInflate2);
             }
         } else {

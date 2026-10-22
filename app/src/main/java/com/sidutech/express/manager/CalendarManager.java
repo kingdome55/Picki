@@ -398,7 +398,7 @@ public class CalendarManager {
                     }
                     textView5.setGravity(17);
                     textView5.setTextSize(16.0f);
-                    textView5.setTextColor(CalendarManager.this.context.getResources().getColor(R.color.grey));
+                    textView5.setTextColor(androidx.core.content.ContextCompat.getColor(CalendarManager.this.context, R.color.color_text_tertiary));
                     view.setEnabled(false);
                     return view;
                 }

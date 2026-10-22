@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 选中日期：品牌金圆底（金底必须配近黑字，文字色在 CalendarAdapter 里同步） -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="#007aff"/>
-    <size
-        android:height="30dp"
-        android:width="30dp"/>
+    <solid android:color="@color/color_brand" />
 </shape>
