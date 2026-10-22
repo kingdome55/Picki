@@ -10,7 +10,7 @@
     <TextView
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:id="@+id/tv_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
@@ -20,7 +20,7 @@
         android:layout_weight="1"/>
     <TextView
         android:textSize="14sp"
-        android:textColor="#666666"
+        android:textColor="@color/color_text_secondary"
         android:id="@+id/tv_count"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>

@@ -5,7 +5,7 @@
     android:layout_marginBottom="1dp"
     android:layout_marginStart="1dp"
     android:layout_marginEnd="1dp"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/radius_card"
     app:cardElevation="2dp"
     app:cardUseCompatPadding="true">
     <LinearLayout
@@ -22,7 +22,7 @@
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="#000000"
+                android:textColor="@color/color_text_primary"
                 android:ellipsize="end"
                 android:id="@+id/tv_location"
                 android:layout_width="0dp"
@@ -38,13 +38,13 @@
             android:layout_marginTop="8dp">
             <TextView
                 android:textSize="14sp"
-                android:textColor="#666666"
+                android:textColor="@color/color_text_secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="取件码:"/>
             <TextView
                 android:textSize="14sp"
-                android:textColor="#000000"
+                android:textColor="@color/color_text_primary"
                 android:id="@+id/tv_pickup_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -73,13 +73,13 @@
             android:layout_marginTop="8dp">
             <TextView
                 android:textSize="12sp"
-                android:textColor="#666666"
+                android:textColor="@color/color_text_secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="到达时间:"/>
             <TextView
                 android:textSize="12sp"
-                android:textColor="#666666"
+                android:textColor="@color/color_text_secondary"
                 android:id="@+id/tv_arrival_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -95,13 +95,13 @@
                 android:layout_height="wrap_content">
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="#666666"
+                    android:textColor="@color/color_text_secondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="取件时间:"/>
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="#4caf50"
+                    android:textColor="@color/color_success"
                     android:id="@+id/tv_sign_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -109,7 +109,7 @@
             </LinearLayout>
         </LinearLayout>
         <View
-            android:background="#eeeeee"
+            android:background="@color/color_divider"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="8dp"/>
@@ -123,10 +123,10 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_check_circle"
-                app:tint="#4caf50"/>
+                app:tint="@color/color_success"/>
             <TextView
                 android:textSize="14sp"
-                android:textColor="#09bb07"
+                android:textColor="@color/color_success"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="已取件"
@@ -137,7 +137,7 @@
                 android:layout_weight="1"/>
             <TextView
                 android:textSize="12sp"
-                android:textColor="#2196f3"
+                android:textColor="@color/color_text_tertiary"
                 android:id="@+id/btn_mark_unreceived"
                 android:padding="8dp"
                 android:focusable="true"

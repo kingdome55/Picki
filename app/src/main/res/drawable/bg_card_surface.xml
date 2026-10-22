@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 列表卡片底：白面 + 16dp 圆角 + 1dp 发丝描边（不做投影，避免长列表堆叠发灰） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/radius_card" />
+    <solid android:color="@color/color_surface" />
+    <stroke android:width="@dimen/stroke_hairline" android:color="@color/color_divider" />
+</shape>

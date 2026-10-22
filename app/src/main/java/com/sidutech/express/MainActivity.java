@@ -167,6 +167,10 @@ public class MainActivity extends AppCompatActivity {
     private View navMe;
     private View segGroup;
     private TextView tvPageTitle;
+    private View summaryCard;
+    private TextView tvSummaryPending;
+    private TextView tvSummaryMonth;
+    private TextView btnSignAll;
     /** 列表滚动位置记忆：tab 间来回切换时不让列表跳回顶部 */
     private final java.util.Map<String, Integer> scrollMemo = new java.util.HashMap<>();
     private BroadcastReceiver updateReceiver = new BroadcastReceiver() { // from class: com.sidutech.express.MainActivity.12
@@ -303,6 +307,20 @@ public class MainActivity extends AppCompatActivity {
         this.btnPending = (TextView) findViewById(R.id.seg_pending);
         this.segGroup = findViewById(R.id.seg_group);
         this.tvPageTitle = findViewById(R.id.tv_page_title);
+        this.summaryCard = findViewById(R.id.summary_card);
+        this.tvSummaryPending = (TextView) findViewById(R.id.tv_summary_pending);
+        this.tvSummaryMonth = (TextView) findViewById(R.id.tv_summary_month);
+        this.btnSignAll = (TextView) findViewById(R.id.btn_sign_all);
+        if (this.btnSignAll != null) {
+            this.btnSignAll.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    // 复用既有链路：全选 → confirmSignSelected（内含未登录/会员/额度校验）
+                    selectAllItems(true);
+                    confirmSignSelected();
+                }
+            });
+        }
         setupBottomNav();
         this.cbSelectAll = (CheckBox) this.bottomActionBar.findViewById(R.id.cb_select_all);
         Button button = (Button) this.bottomActionBar.findViewById(R.id.btn_confirm_sign);
@@ -964,6 +982,7 @@ public class MainActivity extends AppCompatActivity {
             this.rvAddressGroup.setAdapter(addressGroupAdapter2);
         }
         m160lambda$loadAddressGroupData$20$comsidutechexpressMainActivity(calculateSelectedCount(), getTotalItemsCount());
+        updateSummaryCard(getTotalItemsCount());
         int count = this.expressItemDao.getCount();
         this.btnImport.setVisibility(count == 0 ? 0 : 8);
         this.btnFaq.setVisibility(count == 0 ? 0 : 8);
@@ -1265,15 +1284,15 @@ public class MainActivity extends AppCompatActivity {
     private void showIdentityCodeView() {
         clearContentContainer();
         this.contentContainer.setVisibility(0);
-        this.contentContainer.setBackgroundColor(Color.parseColor("#F4F6F9"));
+        this.contentContainer.setBackgroundColor(ContextCompat.getColor(this, R.color.color_bg));
         this.txtEmpty.setVisibility(8);
         ScrollView scrollView = new ScrollView(this);
         scrollView.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
         scrollView.setVerticalScrollBarEnabled(false);
         LinearLayout linearLayout = new LinearLayout(this);
         linearLayout.setOrientation(1);
-        int iDip2px = dip2px(16.0f);
-        linearLayout.setPadding(iDip2px, iDip2px, iDip2px, iDip2px);
+        int iDip2px = (int) getResources().getDimension(R.dimen.page_margin);
+        linearLayout.setPadding(iDip2px, (int) getResources().getDimension(R.dimen.space_3), iDip2px, iDip2px);
         scrollView.addView(linearLayout);
         linearLayout.addView(createSectionTitle("身份码"));
         LinearLayout linearLayout2 = new LinearLayout(this);
@@ -1310,8 +1329,8 @@ public class MainActivity extends AppCompatActivity {
         linearLayout.setOrientation(1);
         TextView textView = new TextView(this);
         textView.setText(text);
-        textView.setTextColor(Color.parseColor("#1F2937"));
-        textView.setTextSize(16.0f);
+        textView.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+        textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
         textView.setTypeface(textView.getTypeface(), 1);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
         layoutParams.setMarginStart(dip2px(2.0f));
@@ -1325,11 +1344,11 @@ public class MainActivity extends AppCompatActivity {
         String strIdentitySubtitleFor;
         CardView cardView = new CardView(this);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.bottomMargin = dip2px(8.0f);
+        layoutParams.bottomMargin = (int) getResources().getDimension(R.dimen.card_gap);
         cardView.setLayoutParams(layoutParams);
-        cardView.setRadius(dip2px(14.0f));
-        cardView.setCardBackgroundColor(-1);
-        cardView.setCardElevation(dip2px(2.0f));
+        cardView.setRadius(getResources().getDimension(R.dimen.radius_card));
+        cardView.setCardBackgroundColor(ContextCompat.getColor(this, R.color.color_surface));
+        cardView.setCardElevation(dip2px(1.0f));
         cardView.setUseCompatPadding(false);
         cardView.setClickable(true);
         cardView.setFocusable(true);
@@ -1341,7 +1360,7 @@ public class MainActivity extends AppCompatActivity {
         linearLayout.setPadding(iDip2px, iDip2px, iDip2px, iDip2px);
         cardView.addView(linearLayout);
         TextView textView = new TextView(this);
-        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(dip2px(40.0f), dip2px(40.0f));
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(dip2px(44.0f), dip2px(44.0f));
         layoutParams2.setMarginEnd(dip2px(12.0f));
         textView.setLayoutParams(layoutParams2);
         textView.setGravity(17);
@@ -1351,7 +1370,7 @@ public class MainActivity extends AppCompatActivity {
         textView.setTypeface(textView.getTypeface(), 1);
         int[] iArrIdentityIconColors = identityIconColors(d);
         GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{iArrIdentityIconColors[0], iArrIdentityIconColors[1]});
-        gradientDrawable.setCornerRadius(dip2px(10.0f));
+        gradientDrawable.setCornerRadius(dip2px(12.0f));
         textView.setBackground(gradientDrawable);
         linearLayout.addView(textView);
         LinearLayout linearLayout2 = new LinearLayout(this);
@@ -1359,15 +1378,15 @@ public class MainActivity extends AppCompatActivity {
         linearLayout2.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.0f));
         TextView textView2 = new TextView(this);
         textView2.setText(d.title);
-        textView2.setTextColor(Color.parseColor("#1F2937"));
-        textView2.setTextSize(15.0f);
+        textView2.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+        textView2.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
         textView2.setTypeface(textView2.getTypeface(), 1);
         linearLayout2.addView(textView2);
         if (showSubtitle && (strIdentitySubtitleFor = identitySubtitleFor(d)) != null) {
             TextView textView3 = new TextView(this);
             textView3.setText(strIdentitySubtitleFor);
-            textView3.setTextColor(Color.parseColor("#6B7280"));
-            textView3.setTextSize(12.0f);
+            textView3.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
+            textView3.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
             textView3.setSingleLine(true);
             textView3.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
@@ -1378,7 +1397,7 @@ public class MainActivity extends AppCompatActivity {
         linearLayout.addView(linearLayout2);
         TextView textView4 = new TextView(this);
         textView4.setText("›");
-        textView4.setTextColor(Color.parseColor("#CBD5E1"));
+        textView4.setTextColor(ContextCompat.getColor(this, R.color.color_text_disabled));
         textView4.setTextSize(20.0f);
         LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams4.setMarginStart(dip2px(8.0f));
@@ -2336,6 +2355,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+    /** 刷新摘要卡与分段角标：只读取既有 DAO 计数，不新增业务 */
+    private void updateSummaryCard(int pendingCount) {
+        if (this.tvSummaryPending != null) {
+            this.tvSummaryPending.setText(String.valueOf(pendingCount));
+        }
+        if (this.tvSummaryMonth != null) {
+            int monthCount = 0;
+            try {
+                monthCount = this.expressItemDao.getMonthReceivedCount();
+            } catch (Exception e) {
+                Log.e("MainActivity", "读取本月签收数失败", e);
+            }
+            this.tvSummaryMonth.setText(monthCount + " 件");
+        }
+        if (this.btnSignAll != null) {
+            this.btnSignAll.setEnabled(pendingCount > 0);
+            this.btnSignAll.setAlpha(pendingCount > 0 ? 1.0f : 0.45f);
+        }
+        if (this.btnPending != null) {
+            this.btnPending.setText(pendingCount > 0 ? ("待取 " + pendingCount) : "待取");
+        }
+    }
+
     // ===================== M2 底部三导航 =====================
 
     private void setupBottomNav() {
@@ -2449,6 +2491,9 @@ public class MainActivity extends AppCompatActivity {
         }
         if (this.tvPageTitle != null) {
             this.tvPageTitle.setText(pending ? "待取快递" : "身份码");
+        }
+        if (this.summaryCard != null) {
+            this.summaryCard.setVisibility(pending ? View.VISIBLE : View.GONE);
         }
     }
 

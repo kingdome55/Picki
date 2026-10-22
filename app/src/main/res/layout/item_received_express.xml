@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/radius_card"
     app:cardElevation="2dp"
     app:cardUseCompatPadding="true">
     <LinearLayout
@@ -43,13 +43,13 @@
             android:layout_marginTop="8dp">
             <TextView
                 android:textSize="14sp"
-                android:textColor="#666666"
+                android:textColor="@color/color_text_secondary"
                 android:id="@+id/tv_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
             <TextView
                 android:textSize="14sp"
-                android:textColor="#666666"
+                android:textColor="@color/color_text_secondary"
                 android:id="@+id/tv_company"
                 android:background="@drawable/bg_company_tag"
                 android:layout_width="wrap_content"
@@ -71,13 +71,13 @@
                 android:layout_weight="1">
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="#999999"
+                    android:textColor="@color/color_text_tertiary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/arrival_time"/>
                 <TextView
                     android:textSize="14sp"
-                    android:textColor="#666666"
+                    android:textColor="@color/color_text_secondary"
                     android:id="@+id/tv_arrival_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -90,13 +90,13 @@
                 android:layout_weight="1">
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="#999999"
+                    android:textColor="@color/color_text_tertiary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/receive_time"/>
                 <TextView
                     android:textSize="14sp"
-                    android:textColor="#666666"
+                    android:textColor="@color/color_text_secondary"
                     android:id="@+id/tv_receive_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -115,7 +115,7 @@
             android:layout_marginTop="12dp">
             <TextView
                 android:textSize="13sp"
-                android:textColor="#999999"
+                android:textColor="@color/color_text_tertiary"
                 android:id="@+id/tv_time_short"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>

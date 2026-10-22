@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <RelativeLayout
-            android:background="#ffffff"
+            android:background="@color/color_surface"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:elevation="2dp">
@@ -38,7 +38,7 @@
             <TextView
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#121212"
+                android:textColor="@color/color_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="我的"
@@ -69,14 +69,14 @@
                 <TextView
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#1f2a37"
+                    android:textColor="@color/color_text_primary"
                     android:id="@+id/tvUsername"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="登录"/>
                 <TextView
                     android:textSize="13sp"
-                    android:textColor="#68788c"
+                    android:textColor="@color/color_text_secondary"
                     android:id="@+id/tvLoginPrompt"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -90,7 +90,7 @@
                 android:layout_height="wrap_content">
                 <TextView
                     android:textSize="11sp"
-                    android:textColor="#666666"
+                    android:textColor="@color/color_text_secondary"
                     android:id="@+id/tv_expiration"
                     android:visibility="gone"
                     android:layout_width="wrap_content"
@@ -117,7 +117,7 @@
                 <TextView
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="设置"
@@ -127,7 +127,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_arrow_down"
-                    app:tint="#8f9fb2"/>
+                    app:tint="@color/color_text_tertiary"/>
             </LinearLayout>
             <LinearLayout
                 android:orientation="vertical"
@@ -151,7 +151,7 @@
                         android:layout_marginEnd="12dp"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#1c2c3c"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="纠正信息设置"
@@ -160,10 +160,10 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#c0ccdc"/>
+                        app:tint="@color/color_divider"/>
                 </LinearLayout>
                 <View
-                    android:background="#f0f5fa"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"/>
@@ -189,13 +189,13 @@
                         android:layout_weight="1">
                         <TextView
                             android:textSize="15sp"
-                            android:textColor="#1c2c3c"
+                            android:textColor="@color/color_text_primary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="本地模式"/>
                         <TextView
                             android:textSize="11sp"
-                            android:textColor="#999999"
+                            android:textColor="@color/color_text_tertiary"
                             android:ellipsize="end"
                             android:id="@+id/tv_local_mode_desc"
                             android:layout_width="match_parent"
@@ -211,7 +211,7 @@
                         android:layout_marginStart="8dp"/>
                 </LinearLayout>
                 <View
-                    android:background="#f0f5fa"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"/>
@@ -230,7 +230,7 @@
                         android:layout_marginEnd="12dp"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#1c2c3c"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="站点自定义排序"
@@ -239,10 +239,10 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#c0ccdc"/>
+                        app:tint="@color/color_divider"/>
                 </LinearLayout>
                 <View
-                    android:background="#f0f5fa"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"/>
@@ -261,7 +261,7 @@
                         android:layout_marginEnd="12dp"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#1c2c3c"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="取件码自定义排序"
@@ -270,10 +270,10 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#c0ccdc"/>
+                        app:tint="@color/color_divider"/>
                 </LinearLayout>
                 <View
-                    android:background="#f0f5fa"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"/>
@@ -292,7 +292,7 @@
                         android:layout_marginEnd="12dp"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#1c2c3c"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="自定义展示按钮"
@@ -301,10 +301,10 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#c0ccdc"/>
+                        app:tint="@color/color_divider"/>
                 </LinearLayout>
                 <View
-                    android:background="#f0f5fa"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="52dp"/>
@@ -323,7 +323,7 @@
                         android:layout_marginEnd="12dp"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#1c2c3c"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="提醒设置"
@@ -332,7 +332,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#c0ccdc"/>
+                        app:tint="@color/color_divider"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
@@ -354,7 +354,7 @@
                 android:paddingEnd="16dp">
                 <TextView
                     android:textSize="16sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="桌面小部件"/>
@@ -366,7 +366,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -387,7 +387,7 @@
                 android:paddingEnd="16dp">
                 <TextView
                     android:textSize="16sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="常见问题"/>
@@ -399,7 +399,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -412,7 +412,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginHorizontal="16dp">
             <RelativeLayout
-                android:background="#fffbf5"
+                android:background="@color/brand_50"
                 android:padding="16dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -431,7 +431,7 @@
                         <TextView
                             android:textSize="17sp"
                             android:textStyle="bold"
-                            android:textColor="#1c2a3a"
+                            android:textColor="@color/color_text_primary"
                             android:id="@+id/tvVipTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -439,8 +439,8 @@
                         <TextView
                             android:textSize="12sp"
                             android:textStyle="bold"
-                            android:textColor="#754e0d"
-                            android:background="#ffd966"
+                            android:textColor="@color/brand_700"
+                            android:background="@color/color_brand"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="无限额度"
@@ -450,7 +450,7 @@
                     </LinearLayout>
                     <TextView
                         android:textSize="13sp"
-                        android:textColor="#4f6582"
+                        android:textColor="@color/color_text_secondary"
                         android:id="@+id/tvSVipDesc"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -459,7 +459,7 @@
                 </LinearLayout>
                 <Button
                     android:textSize="14sp"
-                    android:textColor="#31200a"
+                    android:textColor="@color/brand_700"
                     android:id="@+id/btnBecomeSVip"
                     android:background="@drawable/btn_orange_background"
                     android:layout_width="wrap_content"
@@ -483,7 +483,7 @@
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="#1c2c3c"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
@@ -509,7 +509,7 @@
                     android:layout_marginEnd="12dp"/>
                 <TextView
                     android:textSize="15sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="发小红书领会员"
@@ -518,10 +518,10 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="52dp"/>
@@ -544,7 +544,7 @@
                     android:layout_marginEnd="12dp"/>
                 <TextView
                     android:textSize="15sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="邀请用户得会员"
@@ -553,7 +553,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -573,7 +573,7 @@
                 android:paddingEnd="16dp">
                 <TextView
                     android:textSize="16sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="会员权益"/>
@@ -585,7 +585,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -605,7 +605,7 @@
                 android:paddingEnd="16dp">
                 <TextView
                     android:textSize="16sp"
-                    android:textColor="#1c2c3c"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="免费加额度"/>
@@ -617,7 +617,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -630,20 +630,20 @@
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="#131f2e"
+                android:textColor="@color/color_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="支持我们"
                 android:layout_marginStart="16dp"/>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="12dp"/>
             <TextView
                 android:textSize="15sp"
-                android:textColor="#2d4058"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:id="@+id/tvShareApp"
                 android:layout_width="match_parent"
@@ -663,20 +663,20 @@
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="#131f2e"
+                android:textColor="@color/color_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="联系我们"
                 android:layout_marginStart="16dp"/>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="12dp"/>
             <TextView
                 android:textSize="15sp"
-                android:textColor="#2d4058"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:id="@+id/tvFeedback"
                 android:layout_width="match_parent"
@@ -696,20 +696,20 @@
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="#131f2e"
+                android:textColor="@color/color_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="关于"
                 android:layout_marginStart="16dp"/>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="12dp"/>
             <TextView
                 android:textSize="15sp"
-                android:textColor="#2d4058"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:id="@+id/tvUserAgreement"
                 android:layout_width="match_parent"
@@ -719,12 +719,12 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"/>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"/>
             <TextView
                 android:textSize="15sp"
-                android:textColor="#2d4058"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:id="@+id/tvPrivacyPolicy"
                 android:layout_width="match_parent"
@@ -734,7 +734,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"/>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"/>
             <LinearLayout
@@ -747,7 +747,7 @@
                 android:paddingEnd="16dp">
                 <TextView
                     android:textSize="15sp"
-                    android:textColor="#2d4058"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="检查更新"/>
@@ -757,7 +757,7 @@
                     android:layout_weight="1"/>
                 <TextView
                     android:textSize="13sp"
-                    android:textColor="#8f9fb2"
+                    android:textColor="@color/color_text_tertiary"
                     android:id="@+id/tvVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -766,15 +766,15 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="#c0ccdc"/>
+                    app:tint="@color/color_divider"/>
             </LinearLayout>
             <View
-                android:background="#f0f5fa"
+                android:background="@color/color_surface_alt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"/>
             <TextView
                 android:textSize="15sp"
-                android:textColor="#2d4058"
+                android:textColor="@color/color_text_primary"
                 android:gravity="center_vertical"
                 android:id="@+id/tvDeleteAccount"
                 android:layout_width="match_parent"
@@ -787,7 +787,7 @@
         <TextView
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#e5494d"
+            android:textColor="@color/color_danger"
             android:gravity="center"
             android:id="@+id/btnLogout"
             android:background="@drawable/card_background"

@@ -1,86 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+  待取快递 · 分组头（M4 首页改版）
+  · 由「整组 MaterialCard」改为「轻量分组头 + 独立卡片列表」，避免卡片套卡片
+  · id 全保留：tv_group_address / tv_item_count / btn_correct_address / btn_sort_items
+    / btn_site_select_all / rv_group_items
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp">
+    android:orientation="vertical">
+
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:background="#ffffff"
-            android:padding="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <LinearLayout
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
-                <TextView
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:textColor="#000000"
-                    android:id="@+id/tv_group_address"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="妈妈驿站"
-                    android:fontFamily="sans-serif-medium"/>
-                <ImageButton
-                    android:id="@+id/btn_correct_address"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_edit"
-                    android:scaleType="centerInside"
-                    android:contentDescription="修正地址"
-                    android:layout_marginStart="4dp"/>
-            </LinearLayout>
-            <LinearLayout
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-                <ImageButton
-                    android:id="@+id/btn_sort_items"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_sort"
-                    android:scaleType="centerInside"
-                    android:contentDescription="排序"
-                    android:layout_marginStart="4dp"/>
-                <TextView
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:textColor="#000000"
-                    android:id="@+id/tv_item_count"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1件"
-                    android:fontFamily="sans-serif-medium"
-                    android:layout_marginStart="8dp"/>
-                <CheckBox
-                    android:id="@+id/btn_site_select_all"
-                    android:background="@drawable/checkbox_ios_selector"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:button="@null"
-                    android:layout_marginStart="8dp"/>
-            </LinearLayout>
-        </LinearLayout>
-        <View
-            android:background="#f2f2f7"
-            android:layout_width="match_parent"
-            android:layout_height="0.5dp"/>
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_group_items"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_5"
+        android:paddingTop="@dimen/space_3"
+        android:paddingEnd="@dimen/space_5"
+        android:paddingBottom="@dimen/space_2">
+
+        <TextView
+            android:id="@+id/tv_group_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="妈妈驿站"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_body_secondary" />
+
+        <ImageButton
+            android:id="@+id/btn_correct_address"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="@dimen/space_1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="修正地址"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_edit"
+            android:tint="@color/color_text_tertiary" />
+
+        <ImageButton
+            android:id="@+id/btn_sort_items"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="@dimen/space_2"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="排序"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_sort"
+            android:tint="@color/color_text_tertiary" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_item_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="1件"
+            android:textColor="@color/color_text_tertiary"
+            android:textSize="@dimen/text_caption" />
+
+        <CheckBox
+            android:id="@+id/btn_site_select_all"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="@dimen/space_2"
+            android:background="@drawable/checkbox_ios_selector"
+            android:button="@null" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_group_items"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false" />
+</LinearLayout>
