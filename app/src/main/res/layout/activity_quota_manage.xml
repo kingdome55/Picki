@@ -9,15 +9,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <RelativeLayout
-            android:background="@color/color_surface"
+            android:background="@color/color_bg"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:elevation="2dp">
+            android:layout_height="48dp">
             <ImageButton
                 android:id="@+id/btnBack"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_circle"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_back"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="16dp"/>
@@ -28,7 +28,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="额度管理"
-                android:layout_centerInParent="true"/>
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="40dp"/>
         </RelativeLayout>
         <LinearLayout
             android:orientation="vertical"
@@ -213,7 +214,7 @@
                 <TextView
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    android:textColor="@color/color_surface"
+                    android:textColor="@color/color_on_brand"
                     android:background="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
