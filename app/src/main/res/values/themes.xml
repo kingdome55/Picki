@@ -44,9 +44,22 @@
         <item name="shapeAppearanceMediumComponent">@style/ShapeApp.Card</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeApp.Card</item>
 
+        <!-- 全局控件色：所有 CheckBox / RadioButton / Switch / 光标 / 文本选中高亮 -->
+        <item name="colorControlActivated">@color/color_brand</item>
+        <item name="colorControlNormal">@color/color_text_tertiary</item>
+        <item name="colorControlHighlight">@color/color_brand_tint</item>
+        <item name="colorAccent">@color/brand_700</item>
+        <item name="android:colorControlActivated">@color/color_brand</item>
+        <item name="android:colorControlNormal">@color/color_text_tertiary</item>
+        <item name="android:colorControlHighlight">@color/color_brand_tint</item>
+        <item name="android:colorAccent">@color/brand_700</item>
+        <item name="android:textColorHighlight">@color/color_brand_tint_strong</item>
+        <item name="android:colorEdgeEffect">@color/color_brand</item>
+
         <!-- 组件默认样式 -->
         <item name="materialButtonStyle">@style/Widget.App.Button.Primary</item>
         <item name="materialCardViewStyle">@style/Widget.App.Card</item>
+        <item name="cardViewStyle">@style/Widget.App.CardView</item>
         <item name="materialAlertDialogTheme">@style/AppTheme.Dialog</item>
         <item name="bottomSheetDialogTheme">@style/AppTheme.BottomSheet</item>
         <!-- 关键：项目里 41 处用的是 AppCompat AlertDialog.Builder，
@@ -68,6 +81,43 @@
 
     <!-- 无 Toolbar 变体（当前所有页面均为自绘标题栏，保留语义化别名便于 M2 迁移） -->
     <style name="AppTheme.NoActionBar" parent="AppTheme">
+    </style>
+
+    <!-- androidx CardView：与 MaterialCard 同一套半径/描边/表面色 -->
+    <style name="Widget.App.CardView" parent="CardView">
+        <item name="cardBackgroundColor">@color/color_surface</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardPreventCornerOverlap">true</item>
+        <item name="cardUseCompatPadding">false</item>
+    </style>
+
+    <!-- 页面标题：二级页统一用这一条（20sp/700 + 主文字色） -->
+    <style name="Widget.App.PageTitle" parent="">
+        <item name="android:textSize">@dimen/text_h2</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- 分组标题：13sp/700 + 三级灰 -->
+    <style name="Widget.App.SectionLabel" parent="">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/color_text_tertiary</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <!-- 列表行标题：14sp 主文字 -->
+    <style name="Widget.App.RowTitle" parent="">
+        <item name="android:textSize">@dimen/text_body_secondary</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+    </style>
+
+    <!-- 列表行辅助文字：12sp 三级灰 -->
+    <style name="Widget.App.RowHint" parent="">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/color_text_tertiary</item>
     </style>
 
     <!-- 弹窗 -->
