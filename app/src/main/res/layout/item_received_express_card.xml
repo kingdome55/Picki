@@ -1,151 +1,187 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+  已取快递 · 单条卡片（M5）
+  · 与首页待取卡片同一语言：公司 chip → 取件码块 → 地址 → 时间/操作页脚
+  · id 全保留：tv_location / tv_pickup_code / tv_company / tv_arrival_time
+    / tv_sign_time / btn_mark_unreceived
+-->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="1dp"
-    android:layout_marginStart="1dp"
-    android:layout_marginEnd="1dp"
+    android:layout_marginStart="@dimen/space_3"
+    android:layout_marginEnd="@dimen/space_3"
+    android:layout_marginBottom="@dimen/card_gap"
+    app:cardBackgroundColor="@color/color_surface"
     app:cardCornerRadius="@dimen/radius_card"
-    app:cardElevation="2dp"
-    app:cardUseCompatPadding="true">
+    app:cardElevation="1dp"
+    app:cardUseCompatPadding="false">
+
     <LinearLayout
-        android:orientation="vertical"
-        android:background="@android:color/white"
-        android:padding="12dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_padding">
+
+        <!-- 公司 + 已取状态 -->
         <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <TextView
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/color_text_primary"
-                android:ellipsize="end"
-                android:id="@+id/tv_location"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:layout_weight="1"/>
-        </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
             <TextView
-                android:textSize="14sp"
-                android:textColor="@color/color_text_secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="取件码:"/>
-            <TextView
-                android:textSize="14sp"
-                android:textColor="@color/color_text_primary"
-                android:id="@+id/tv_pickup_code"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"/>
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="12sp"
-                android:textColor="@android:color/white"
-                android:gravity="center"
                 android:id="@+id/tv_company"
-                android:background="@drawable/bg_company_tag"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"/>
-        </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
-            <TextView
-                android:textSize="12sp"
-                android:textColor="@color/color_text_secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="到达时间:"/>
-            <TextView
-                android:textSize="12sp"
-                android:textColor="@color/color_text_secondary"
-                android:id="@+id/tv_arrival_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"/>
+                android:background="@drawable/bg_tag"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="@dimen/space_2"
+                android:paddingTop="3dp"
+                android:paddingEnd="@dimen/space_2"
+                android:paddingBottom="3dp"
+                android:textColor="@color/brand_700"
+                android:textSize="@dimen/text_caption" />
+
             <Space
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
-            <LinearLayout
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-                <TextView
-                    android:textSize="12sp"
-                    android:textColor="@color/color_text_secondary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="取件时间:"/>
-                <TextView
-                    android:textSize="12sp"
-                    android:textColor="@color/color_success"
-                    android:id="@+id/tv_sign_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"/>
-            </LinearLayout>
-        </LinearLayout>
-        <View
-            android:background="@color/color_divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"/>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
             <ImageView
                 android:layout_width="14dp"
                 android:layout_height="14dp"
+                android:contentDescription="@null"
                 android:src="@drawable/ic_check_circle"
-                app:tint="@color/color_success"/>
+                app:tint="@color/color_success" />
+
             <TextView
-                android:textSize="14sp"
-                android:textColor="@color/color_success"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_1"
                 android:text="已取件"
-                android:layout_marginStart="4dp"/>
+                android:textColor="@color/color_success"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 取件码块 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:background="@drawable/bg_code_block"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_3"
+            android:paddingTop="10dp"
+            android:paddingEnd="@dimen/space_3"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/tv_pickup_code"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_code"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="取件码"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 站点 / 地址 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_location"
+                app:tint="@color/color_text_tertiary" />
+
+            <TextView
+                android:id="@+id/tv_location"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_1"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 页脚：到达时间 · 取件时间 · 标记 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="到件"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/tv_arrival_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_1"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_3"
+                android:text="取件"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+
+            <TextView
+                android:id="@+id/tv_sign_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_1"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/text_caption" />
+
             <Space
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1"/>
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
             <TextView
-                android:textSize="12sp"
-                android:textColor="@color/color_text_tertiary"
                 android:id="@+id/btn_mark_unreceived"
-                android:padding="8dp"
-                android:focusable="true"
-                android:clickable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="标记为未签收"
-                android:layout_marginStart="8dp"/>
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="@dimen/space_2"
+                android:paddingTop="@dimen/space_1"
+                android:paddingEnd="@dimen/space_2"
+                android:paddingBottom="@dimen/space_1"
+                android:text="标记未签收"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
         </LinearLayout>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

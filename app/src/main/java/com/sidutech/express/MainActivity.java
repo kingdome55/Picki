@@ -1294,7 +1294,8 @@ public class MainActivity extends AppCompatActivity {
         int iDip2px = (int) getResources().getDimension(R.dimen.page_margin);
         linearLayout.setPadding(iDip2px, (int) getResources().getDimension(R.dimen.space_3), iDip2px, iDip2px);
         scrollView.addView(linearLayout);
-        linearLayout.addView(createSectionTitle("身份码"));
+        linearLayout.addView(createIdentityIntroCard());
+        linearLayout.addView(createSectionTitle("出示身份码"));
         LinearLayout linearLayout2 = new LinearLayout(this);
         linearLayout2.setOrientation(1);
         Destination[] destinationArr = {Destination.PINDUODUO, Destination.TAOBAO, Destination.CAINIAO};
@@ -1307,7 +1308,7 @@ public class MainActivity extends AppCompatActivity {
         if (layoutParams == null) {
             layoutParams = new LinearLayout.LayoutParams(-2, -2);
         }
-        layoutParams.topMargin = dip2px(16.0f);
+        layoutParams.topMargin = dip2px(20.0f);
         linearLayoutCreateSectionTitle.setLayoutParams(layoutParams);
         linearLayout.addView(linearLayoutCreateSectionTitle);
         LinearLayout linearLayout3 = new LinearLayout(this);
@@ -1322,6 +1323,42 @@ public class MainActivity extends AppCompatActivity {
         this.btnImport.setVisibility(8);
         this.btnFaq.setVisibility(8);
         SharedPreferencesUtil.saveLastView(this, VIEW_IDENTITY);
+    }
+
+    /**
+     * 身份码页顶部说明卡：解释"这些入口会直接打开对应 App 的身份码页面"。
+     * 纯说明文案，不编造任何码值（真实码由目标 App 生成）。
+     */
+    private LinearLayout createIdentityIntroCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        card.setLayoutParams(lp);
+        card.setBackgroundResource(R.drawable.bg_card_surface);
+        int pad = (int) getResources().getDimension(R.dimen.card_padding);
+        card.setPadding(pad, pad, pad, pad);
+
+        TextView title = new TextView(this);
+        title.setText("取件不用再翻 App");
+        title.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_body_secondary));
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        card.addView(title);
+
+        TextView desc = new TextView(this);
+        desc.setText("点下面任意一项，会直接打开对应 App 的身份码 / 出库码页面，到驿站出示即可。");
+        desc.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
+        desc.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
+        desc.setLineSpacing(getResources().getDimension(R.dimen.space_1), 1.0f);
+        LinearLayout.LayoutParams descLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        descLp.topMargin = (int) getResources().getDimension(R.dimen.space_1);
+        desc.setLayoutParams(descLp);
+        card.addView(desc);
+
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.bottomMargin = (int) getResources().getDimension(R.dimen.space_2);
+        card.setLayoutParams(cardLp);
+        return card;
     }
 
     private LinearLayout createSectionTitle(String text) {

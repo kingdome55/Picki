@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="#f2f2f7"
+    android:background="@color/color_bg"
     android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
     <RelativeLayout
-        android:background="#ffffff"
+        android:background="@color/color_surface"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:paddingStart="16dp"
@@ -24,7 +24,7 @@
         <TextView
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#000000"
+            android:textColor="@color/color_text_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="自定义按钮"
@@ -48,7 +48,7 @@
                 android:layout_height="wrap_content">
                 <TextView
                     android:textSize="16sp"
-                    android:textColor="#000000"
+                    android:textColor="@color/color_text_primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="显示排序按钮"
@@ -62,7 +62,7 @@
             </LinearLayout>
             <TextView
                 android:textSize="12sp"
-                android:textColor="#999999"
+                android:textColor="@color/color_text_tertiary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

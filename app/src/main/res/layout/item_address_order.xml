@@ -2,7 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="horizontal"
     android:background="?attr/selectableItemBackground"
-    android:padding="12dp"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingTop="@dimen/space_2"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingBottom="@dimen/space_2"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
     <TextView
