@@ -7,7 +7,7 @@
     <TextView
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#1c2c3c"
+        android:textColor="@color/color_text_primary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="正在下载新版本..."/>
@@ -19,11 +19,11 @@
         android:max="100"
         android:progress="0"
         android:indeterminate="false"
-        android:progressTint="#1e88e5"
+        android:progressTint="@color/brand_700"
         style="?android:attr/progressBarStyleHorizontal"/>
     <TextView
         android:textSize="13sp"
-        android:textColor="#8f9fb2"
+        android:textColor="@color/color_text_tertiary"
         android:layout_gravity="end"
         android:id="@+id/tvDownloadProgress"
         android:layout_width="wrap_content"

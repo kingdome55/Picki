@@ -30,7 +30,7 @@
     <LinearLayout
         android:orientation="vertical"
         android:id="@+id/claim_button_bar"
-        android:background="#ffffff"
+        android:background="@color/color_surface"
         android:padding="12dp"
         android:visibility="gone"
         android:layout_width="match_parent"

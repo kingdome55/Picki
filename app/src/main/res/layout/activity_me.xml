@@ -892,6 +892,8 @@
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
+            android:trackTint="@color/switch_track"
+            android:thumbTint="@color/switch_thumb"
                             android:id="@+id/switch_local_mode"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />

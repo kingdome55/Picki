@@ -11,13 +11,13 @@
         android:layout_marginBottom="4dp">
         <TextView
             android:textSize="14sp"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/color_text_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="取件地址"/>
         <TextView
             android:textSize="14sp"
-            android:textColor="#ff0000"
+            android:textColor="@color/color_danger"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="*"/>
@@ -34,7 +34,7 @@
         android:inputType="text"/>
     <TextView
         android:textSize="14sp"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/color_text_primary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
@@ -51,7 +51,7 @@
         android:inputType="text"/>
     <TextView
         android:textSize="14sp"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/color_text_primary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
@@ -67,13 +67,13 @@
         android:maxLines="1"
         android:inputType="text"/>
     <View
-        android:background="@color/divider_gray"
+        android:background="@color/color_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginBottom="16dp"/>
     <TextView
         android:textSize="14sp"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/color_text_primary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"

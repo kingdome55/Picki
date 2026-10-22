@@ -18,9 +18,9 @@
         android:layout_marginTop="16dp"
         android:text="取件婆婆，像阿婆一样守护您的快递。登录仅用于身份验证。"/>
     <Button
-        android:textColor="#ffffff"
+        android:textColor="@color/color_surface"
         android:id="@+id/btnWechatLogin"
-        android:background="#07c160"
+        android:background="@color/color_success"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
@@ -41,7 +41,7 @@
             android:text="我已经阅读并同意"/>
         <TextView
             android:textSize="12sp"
-            android:textColor="#1e88e5"
+            android:textColor="@color/brand_700"
             android:id="@+id/tvPrivacyPolicyDialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
             android:text="和"/>
         <TextView
             android:textSize="12sp"
-            android:textColor="#1e88e5"
+            android:textColor="@color/brand_700"
             android:id="@+id/tvUserAgreementDialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
     </LinearLayout>
     <TextView
         android:textSize="12sp"
-        android:textColor="#ff0000"
+        android:textColor="@color/color_danger"
         android:id="@+id/tvAgreementPrompt"
         android:visibility="invisible"
         android:layout_width="match_parent"

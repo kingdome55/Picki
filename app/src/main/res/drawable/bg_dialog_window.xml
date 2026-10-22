@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 系统 Dialog 窗口底：四周留 24dp 透明边 + 16dp 圆角白面（AppCompat AlertDialog 走这里） -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="24dp"
+    android:insetTop="24dp"
+    android:insetRight="24dp"
+    android:insetBottom="24dp">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/radius_card" />
+        <solid android:color="@color/color_surface" />
+    </shape>
+</inset>

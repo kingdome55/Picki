@@ -24,7 +24,7 @@
             <TextView
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#121212"
+                android:textColor="@color/color_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="额度管理"
@@ -42,7 +42,7 @@
             <TextView
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="#1e2c3c"
+                android:textColor="@color/color_text_primary"
                 android:id="@+id/tvQuotaTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -62,7 +62,7 @@
                     <TextView
                         android:textSize="42sp"
                         android:textStyle="bold"
-                        android:textColor="#0d1c2c"
+                        android:textColor="@color/color_text_primary"
                         android:id="@+id/tvBigQuotaNumber"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -70,7 +70,7 @@
                         android:letterSpacing="-0.02"/>
                     <TextView
                         android:textSize="15sp"
-                        android:textColor="#637080"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="条/月"
@@ -78,10 +78,10 @@
                 </LinearLayout>
                 <TextView
                     android:textSize="13sp"
-                    android:textColor="#2a4058"
+                    android:textColor="@color/color_text_primary"
                     android:gravity="center"
                     android:id="@+id/tvUsedQuota"
-                    android:background="#eaf0f6"
+                    android:background="@color/color_surface_alt"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="已用0"
@@ -112,14 +112,14 @@
                     <TextView
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:textColor="#16437e"
+                        android:textColor="@color/color_text_primary"
                         android:id="@+id/tvNewUserHint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="新用户7天内无限额度"/>
                     <TextView
                         android:textSize="12sp"
-                        android:textColor="#4d6f92"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="第8天起恢复每月30条"/>
@@ -163,14 +163,14 @@
                         <TextView
                             android:textSize="17sp"
                             android:textStyle="bold"
-                            android:textColor="#1c2a3a"
+                            android:textColor="@color/color_text_primary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="免费加签收额度"/>
                         <TextView
                             android:textSize="11sp"
-                            android:textColor="#1b4e8a"
-                            android:background="#d5e3f2"
+                            android:textColor="@color/color_text_primary"
+                            android:background="@color/color_divider"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="每次+5条"
@@ -180,7 +180,7 @@
                     </LinearLayout>
                     <TextView
                         android:textSize="13sp"
-                        android:textColor="#4f6582"
+                        android:textColor="@color/color_text_primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -188,7 +188,7 @@
                 </LinearLayout>
                 <Button
                     android:textSize="14sp"
-                    android:textColor="#103459"
+                    android:textColor="@color/color_text_primary"
                     android:id="@+id/btnUpgradeQuota"
                     android:background="@drawable/btn_orange_background"
                     android:layout_width="wrap_content"
@@ -214,7 +214,7 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:textColor="@color/color_surface"
-                    android:background="#27496e"
+                    android:background="@color/color_text_primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="�� 激励视频"
@@ -222,7 +222,7 @@
                     android:paddingVertical="2dp"/>
                 <TextView
                     android:textSize="12sp"
-                    android:textColor="#305070"
+                    android:textColor="@color/color_text_primary"
                     android:id="@+id/tvVideoNote"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

@@ -34,7 +34,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/radius_card"
         app:cardElevation="0dp">
         <LinearLayout
             android:orientation="vertical"
@@ -54,6 +54,8 @@
                     android:text="显示排序按钮"
                     android:layout_weight="1"/>
                 <androidx.appcompat.widget.SwitchCompat
+            android:trackTint="@color/switch_track"
+            android:thumbTint="@color/switch_thumb"
                     android:id="@+id/switch_sort_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

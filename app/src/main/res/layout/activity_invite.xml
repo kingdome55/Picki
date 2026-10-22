@@ -132,7 +132,7 @@
                 <EditText
                     android:textSize="14sp"
                     android:textColor="@color/color_text_primary"
-                    android:textColorHint="#999999"
+                    android:textColorHint="@color/color_text_tertiary"
                     android:id="@+id/etInviteCode"
                     android:background="@drawable/edit_text_background"
                     android:layout_width="0dp"
