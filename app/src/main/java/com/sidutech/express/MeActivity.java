@@ -39,6 +39,8 @@ import androidx.fragment.app.FragmentActivity;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.sidutech.express.Login.SessionManager;
+import com.sidutech.express.dao.ExpressItemDao;
+import com.sidutech.express.dao.MonthlyQuotaDao;
 import com.sidutech.express.enmus.MemberType;
 import com.sidutech.express.serverenity.CloseAccountReq;
 import com.sidutech.express.serverenity.CloseAccountRes;
@@ -77,7 +79,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
     private static final String PREF_INVITE_CODE = "invite_code";
     private static final String PREF_INVITE_VERIFIED = "invite_verified";
     private static final String TAG = "WeChatLogin";
-    private Button btnBecomeSVip;
+    private TextView btnBecomeSVip;
     private TextView btnLogout;
     private AlertDialog downloadDialog;
     private ValueAnimator highlightAnimator;
@@ -118,6 +120,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         setClickListeners();
         setupBottomNav();
         applyEntryChrome();
+        bindStats();
         restoreScrollPosition();
         "vip".equals(getIntent().getStringExtra("target_tab"));
     }
@@ -139,6 +142,45 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) title.getLayoutParams();
             lp.setMarginStart((int) getResources().getDimension(fromTab ? R.dimen.page_margin : R.dimen.text_display));
             title.setLayoutParams(lp);
+        }
+    }
+
+    /**
+     * 三格数据条：只读既有 DAO / SP，不新增统计口径。
+     * 取不到就显示 "--"，不猜数字。
+     */
+    private void bindStats() {
+        try {
+            TextView signed = (TextView) findViewById(R.id.tv_stat_signed);
+            if (signed != null) {
+                int month = ExpressItemDao.getInstance(getApplicationContext()).getMonthReceivedCount();
+                signed.setText(month + " 件");
+            }
+        } catch (Exception e) {
+            Log.e("MeActivity", "读取本月签收失败", e);
+        }
+        try {
+            TextView quota = (TextView) findViewById(R.id.tv_stat_quota);
+            if (quota != null) {
+                int left = MonthlyQuotaDao.getInstance(this).getRemainingQuota();
+                quota.setText(left + " 次");
+            }
+        } catch (Exception e) {
+            Log.e("MeActivity", "读取剩余额度失败", e);
+        }
+        try {
+            TextView days = (TextView) findViewById(R.id.tv_stat_days);
+            if (days != null) {
+                long first = getSharedPreferences("app_prefs", 0).getLong("first_use_time", 0L);
+                if (first > 0) {
+                    long d = (System.currentTimeMillis() - first) / 86400000L + 1;
+                    days.setText(d + " 天");
+                } else {
+                    days.setText("--");
+                }
+            }
+        } catch (Exception e) {
+            Log.e("MeActivity", "计算加入天数失败", e);
         }
     }
 
@@ -229,7 +271,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
     private void initViews() {
         this.tvUsername = (TextView) findViewById(R.id.tvUsername);
         this.tvLoginPrompt = (TextView) findViewById(R.id.tvLoginPrompt);
-        this.btnBecomeSVip = (Button) findViewById(R.id.btnBecomeSVip);
+        this.btnBecomeSVip = (TextView) findViewById(R.id.btnBecomeSVip);
         this.btnLogout = (TextView) findViewById(R.id.btnLogout);
         this.iv_login = (ImageView) findViewById(R.id.iv_login);
         this.tvExpiration = (TextView) findViewById(R.id.tv_expiration);

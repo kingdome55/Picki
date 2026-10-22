@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 会员卡：近黑渐变 + 16dp 圆角（金按钮放上面） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/radius_card" />
+    <gradient android:angle="315" android:startColor="#2A2C31" android:endColor="#141619" android:type="linear" />
+</shape>
