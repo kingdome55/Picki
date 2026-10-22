@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 身份码卡片底：白面 + 16dp 圆角 + 极浅金描边（呼应品牌金，不喧宾夺主） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/radius_card" />
+    <solid android:color="@color/color_surface" />
+    <stroke android:width="@dimen/stroke_hairline" android:color="#4DEEC565" />
+</shape>

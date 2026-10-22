@@ -1295,46 +1295,25 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(1);
         int padH = (int) getResources().getDimension(R.dimen.page_margin);
-        root.setPadding(padH, (int) getResources().getDimension(R.dimen.space_3), padH,
+        // 说明卡已移除，顶部留白收到 4dp；底部保留 24dp 让最后一张卡完整滚出
+        root.setPadding(padH, (int) getResources().getDimension(R.dimen.space_1), padH,
                 (int) getResources().getDimension(R.dimen.space_6));
         scrollView.addView(root);
 
-        // 说明卡
-        root.addView(createIdentityIntroCard());
-
         // 第一组：出示身份码（3）
         root.addView(createSectionTitle("出示身份码", "3 个"));
-        LinearLayout group1 = createIdentityGroup();
         Destination[] showCodes = {Destination.PINDUODUO, Destination.TAOBAO, Destination.CAINIAO};
         for (int i = 0; i < showCodes.length; i++) {
-            if (i > 0) {
-                group1.addView(createIdentityDivider());
-            }
-            group1.addView(createIdentityRow(showCodes[i], false));
+            root.addView(createIdentityRow(showCodes[i], false));
         }
-        root.addView(group1);
 
         // 第二组：查看待取（5）
         root.addView(createSectionTitle("查看待取", "5 个平台"));
-        LinearLayout group2 = createIdentityGroup();
         Destination[] pending = {Destination.TAOBAO_PENDING, Destination.PINDUODUO_PENDING, Destination.JD,
                 Destination.CAINIAO_PENDING, Destination.XHS};
         for (int i = 0; i < pending.length; i++) {
-            if (i > 0) {
-                group2.addView(createIdentityDivider());
-            }
-            group2.addView(createIdentityRow(pending[i], true));
+            root.addView(createIdentityRow(pending[i], true));
         }
-        root.addView(group2);
-
-        TextView footer = new TextView(this);
-        footer.setText("码由各平台自己生成，这里只负责一步跳过去");
-        footer.setTextColor(ContextCompat.getColor(this, R.color.color_text_tertiary));
-        footer.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_caption));
-        LinearLayout.LayoutParams footerLp = new LinearLayout.LayoutParams(-1, -2);
-        footerLp.topMargin = (int) getResources().getDimension(R.dimen.space_4);
-        footer.setLayoutParams(footerLp);
-        root.addView(footer);
 
         this.contentContainer.addView(scrollView);
         this.bottomActionBar.setVisibility(8);
@@ -1392,6 +1371,13 @@ public class MainActivity extends AppCompatActivity {
         wrapLp.bottomMargin = (int) getResources().getDimension(R.dimen.space_2);
         wrap.setLayoutParams(wrapLp);
 
+        View bar = new View(this);
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(dip2px(3.0f), dip2px(14.0f));
+        barLp.setMarginEnd((int) getResources().getDimension(R.dimen.space_2));
+        bar.setLayoutParams(barLp);
+        bar.setBackgroundColor(ContextCompat.getColor(this, R.color.color_brand));
+        wrap.addView(bar);
+
         TextView title = new TextView(this);
         title.setText(text);
         title.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
@@ -1420,12 +1406,16 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(0);
         row.setGravity(16);
-        row.setBackgroundResource(R.drawable.bg_row_ripple);
+        row.setBackgroundResource(R.drawable.bg_card_gold);
         row.setClickable(true);
         row.setFocusable(true);
+        row.setClipToOutline(true);
         int padH = (int) getResources().getDimension(R.dimen.card_padding);
         row.setPadding(padH, 0, padH, 0);
-        row.setMinimumHeight(dip2px(64.0f));
+        row.setMinimumHeight(dip2px(68.0f));
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(-1, -2);
+        rowLp.bottomMargin = (int) getResources().getDimension(R.dimen.card_gap);
+        row.setLayoutParams(rowLp);
 
         // 图标容器：白底 + 发丝描边，真图标与降级字都放得下
         FrameLayout iconBox = new FrameLayout(this);
@@ -1490,7 +1480,7 @@ public class MainActivity extends AppCompatActivity {
         chLp.setMarginStart((int) getResources().getDimension(R.dimen.space_2));
         chevron.setLayoutParams(chLp);
         chevron.setImageResource(R.drawable.ic_arrow_right);
-        chevron.setColorFilter(ContextCompat.getColor(this, R.color.color_text_disabled));
+        chevron.setColorFilter(ContextCompat.getColor(this, R.color.brand_700));
         chevron.setContentDescription(null);
         row.addView(chevron);
 

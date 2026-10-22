@@ -4,13 +4,21 @@
   · 结构：头像行 → 黑色会员卡 → 三格数据 → 三组列表（取件偏好 / 额度与福利 / 其他）
   · 所有旧 id 全保留，MeActivity 的绑定、设置展开/收起、登录态刷新零改动
 -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/scrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_bg"
-    android:scrollbars="none">
+    android:orientation="vertical">
+
+    <!-- 内容区：底部让出导航栏 -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/color_bg"
+        android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -1173,4 +1181,11 @@
             android:textColor="@color/color_text_disabled"
             android:textSize="@dimen/text_caption" />
     </LinearLayout>
-</ScrollView>
+    </ScrollView>
+
+    <!-- 底部三导航（「我的」是独立 Activity，需要自带一份） -->
+    <include
+        layout="@layout/comp_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>
