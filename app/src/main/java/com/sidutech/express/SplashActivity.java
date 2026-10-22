@@ -22,7 +22,8 @@ import java.util.Date;
  */
 public class SplashActivity extends AppCompatActivity {
     public static final int AD_TIMEOUT = 4000;
-    private static final int SKIP_DELAY = 3000;
+    /** M5：开屏广告位已移除，不再保留任何等待时长 */
+    private static final int SKIP_DELAY = 0;
     private static final long ONE_DAY_IN_MILLIS = 86400000L;
     private static final long SEVEN_DAYS_IN_MILLIS = 604800000L;
 
@@ -108,8 +109,13 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void initSplashAd() {
-        writeLogToFile("开屏广告位已跳过（M0 未接入广告 SDK）");
-        this.mHandler.postDelayed(this::goToMainActivity, SKIP_DELAY);
+        // M5：原逻辑为等待开屏广告位（3s），现已移除广告位，直接进主页，避免白屏等待
+        writeLogToFile("开屏广告位已移除，直接进入主页");
+        if (SKIP_DELAY <= 0) {
+            goToMainActivity();
+        } else {
+            this.mHandler.postDelayed(this::goToMainActivity, SKIP_DELAY);
+        }
     }
 
     public void goToMainActivity() {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 空态图标：包裹盒（M5 替换掉原来的玫瑰花位图） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp" android:height="72dp"
+    android:viewportWidth="72" android:viewportHeight="72">
+    <path
+        android:pathData="M36,12 L60,24 L60,50 L36,62 L12,50 L12,24 Z"
+        android:strokeColor="#FFC4C8D0" android:strokeWidth="2.4"
+        android:fillColor="#00000000" android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12,24 L36,36 L60,24 M36,36 L36,62"
+        android:strokeColor="#FFC4C8D0" android:strokeWidth="2.4"
+        android:fillColor="#00000000" android:strokeLineJoin="round" />
+    <path
+        android:pathData="M24,18 L48,30"
+        android:strokeColor="#FFEEC565" android:strokeWidth="3"
+        android:strokeLineCap="round" />
+</vector>

@@ -39,8 +39,12 @@ public class AgreementActivity extends AppCompatActivity {
         final CheckBox checkBox = (CheckBox) viewInflate.findViewById(R.id.cbAgreement);
         TextView textView = (TextView) viewInflate.findViewById(R.id.tvPrivacyPolicy);
         TextView textView2 = (TextView) viewInflate.findViewById(R.id.tvUserAgreement);
-        Button button = (Button) viewInflate.findViewById(R.id.btnAgree);
+        TextView button = (TextView) viewInflate.findViewById(R.id.btnAgree);
         final AlertDialog alertDialogCreate = builder.create();
+        if (alertDialogCreate.getWindow() != null) {
+            // 圆角由 bg_dialog_surface 负责，窗口背景透明，避免露出白方角
+            alertDialogCreate.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
@@ -59,7 +63,7 @@ public class AgreementActivity extends AppCompatActivity {
                 AgreementActivity.this.m119lambda$showAgreementDialog$2$comsidutechexpressAgreementActivity(checkBox, alertDialogCreate, view);
             }
         });
-        ((Button) viewInflate.findViewById(R.id.btnDisagree)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda3
+        ((TextView) viewInflate.findViewById(R.id.btnDisagree)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AgreementActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 AgreementActivity.this.m120lambda$showAgreementDialog$3$comsidutechexpressAgreementActivity(view);

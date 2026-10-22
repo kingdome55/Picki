@@ -6,12 +6,12 @@
     android:layout_marginBottom="2dp"
     android:layout_marginStart="2dp"
     android:layout_marginEnd="2dp"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/radius_card"
     app:cardElevation="2dp"
     app:cardUseCompatPadding="true">
     <LinearLayout
         android:orientation="vertical"
-        android:background="@color/green"
+        android:background="@drawable/bg_brand_gradient"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
             <TextView
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="#ffffff"
+                android:textColor="@color/color_on_brand"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -50,10 +50,10 @@
                     android:src="@drawable/ic_vip_lock"
                     android:contentDescription="VIP待解锁"
                     android:layout_marginStart="4dp"
-                    app:tint="#ffd700"/>
+                    app:tint="@color/brand_700"/>
                 <TextView
                     android:textSize="10sp"
-                    android:textColor="#ffd700"
+                    android:textColor="@color/brand_700"
                     android:id="@+id/tv_vip_hint"
                     android:visibility="gone"
                     android:layout_width="wrap_content"
@@ -77,14 +77,14 @@
                 <TextView
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:id="@+id/tv_today_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"/>
                 <TextView
                     android:textSize="10sp"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -92,7 +92,7 @@
                     android:alpha="0.9"/>
             </LinearLayout>
             <View
-                android:background="#ffffff"
+                android:background="#33141619"
                 android:layout_width="1dp"
                 android:layout_height="30dp"
                 android:alpha="0.3"/>
@@ -105,14 +105,14 @@
                 <TextView
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:id="@+id/tv_week_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"/>
                 <TextView
                     android:textSize="10sp"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -120,7 +120,7 @@
                     android:alpha="0.9"/>
             </LinearLayout>
             <View
-                android:background="#ffffff"
+                android:background="#33141619"
                 android:layout_width="1dp"
                 android:layout_height="30dp"
                 android:alpha="0.3"/>
@@ -133,14 +133,14 @@
                 <TextView
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:id="@+id/tv_month_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"/>
                 <TextView
                     android:textSize="10sp"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -148,7 +148,7 @@
                     android:alpha="0.9"/>
             </LinearLayout>
             <View
-                android:background="#ffffff"
+                android:background="#33141619"
                 android:layout_width="1dp"
                 android:layout_height="30dp"
                 android:alpha="0.3"/>
@@ -161,14 +161,14 @@
                 <TextView
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:id="@+id/tv_year_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"/>
                 <TextView
                     android:textSize="10sp"
-                    android:textColor="#ffffff"
+                    android:textColor="@color/color_on_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"

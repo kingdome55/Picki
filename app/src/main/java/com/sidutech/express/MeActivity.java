@@ -117,11 +117,30 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         weChatLoginManager.handleWechatResponse(getIntent());
         setClickListeners();
         setupBottomNav();
+        applyEntryChrome();
         restoreScrollPosition();
         "vip".equals(getIntent().getStringExtra("target_tab"));
     }
 
     // ===================== M2 底部三导航 =====================
+
+    /**
+     * 「我的」既是底部导航页，也会被会员页/微信回调等以二级页形式拉起。
+     * 作为 tab 时不该出现返回箭头（会让人以为能退出到首页之外）。
+     */
+    private void applyEntryChrome() {
+        boolean fromTab = getIntent().getBooleanExtra(EXTRA_FROM_MAIN_TAB, false);
+        View back = findViewById(R.id.btnBack);
+        if (back != null) {
+            back.setVisibility(fromTab ? View.GONE : View.VISIBLE);
+        }
+        View title = findViewById(R.id.tv_me_title);
+        if (title != null && title.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) title.getLayoutParams();
+            lp.setMarginStart((int) getResources().getDimension(fromTab ? R.dimen.page_margin : R.dimen.text_display));
+            title.setLayoutParams(lp);
+        }
+    }
 
     private void setupBottomNav() {
         View navPending = findViewById(R.id.app_nav_pending);
