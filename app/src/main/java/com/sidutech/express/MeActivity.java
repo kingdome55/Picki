@@ -172,11 +172,25 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         }
     }
 
-    /** 切回首页的某个 tab：把意图回传给 MainActivity，再关闭自己 */
+    /**
+     * 切回首页的某个 tab。
+     * · 从首页底栏进来的：把目标 tab 作为 result 回传，让 MainActivity 直接切页（不重建 Activity）
+     * · 从会员页/微信回调等路径进来的：「我的」不在首页之上，需要显式回到 MainActivity，
+     *   否则点底栏 待取 只会退回上一层（例如会员页），表现为导航错乱
+     */
     private void finishToTab(int tab) {
-        Intent data = new Intent();
-        data.putExtra(EXTRA_RETURN_TAB, tab);
-        setResult(RESULT_OK, data);
+        if (getIntent().getBooleanExtra(EXTRA_FROM_MAIN_TAB, false)) {
+            Intent data = new Intent();
+            data.putExtra(EXTRA_RETURN_TAB, tab);
+            setResult(RESULT_OK, data);
+            finish();
+            overridePendingTransition(0, 0);
+            return;
+        }
+        Intent home = new Intent(this, MainActivity.class);
+        home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        home.putExtra(EXTRA_RETURN_TAB, tab);
+        startActivity(home);
         finish();
         overridePendingTransition(0, 0);
     }
