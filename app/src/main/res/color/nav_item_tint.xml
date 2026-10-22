@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部导航图标/文字共用色板：选中取品牌金，未选为三级文字色 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/color_brand" android:state_selected="true" />
+    <item android:color="@color/color_text_tertiary" />
+</selector>

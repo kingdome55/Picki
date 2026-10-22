@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -121,13 +122,13 @@ public class MainActivity extends AppCompatActivity {
     private AdManager adManager;
     private AddressGroupAdapter addressGroupAdapter;
     private View bottomActionBar;
-    private ImageButton btnCalendar;
+    private TextView btnCalendar;
     private Button btnConfirmSign;
     private TextView btnFaq;
     private Button btnImport;
     private ImageButton btnManualAdd;
-    private ImageButton btnPending;
-    private ImageButton btnReceived;
+    private TextView btnPending;
+    private TextView btnReceived;
     private CalendarManager calendarManager;
     private CheckBox cbSelectAll;
     private FrameLayout contentContainer;
@@ -151,6 +152,23 @@ public class MainActivity extends AppCompatActivity {
     private List<AddressGroup> addressGroups = new ArrayList();
     private boolean isWaitingForPermissionResult = false;
     private String currentView = "";
+
+    // ===== M2 底部三导航状态 =====
+    private static final int TAB_PENDING = 0;
+    private static final int TAB_IDENTITY = 1;
+    private static final int TAB_ME = 2;
+    private static final int REQUEST_ME_TAB = 4001;
+    /** 当前真实页面（0 待取 / 1 身份码）；「我的」是独立 Activity，不进此状态 */
+    private int currentTab = TAB_PENDING;
+    /** 待取页内的分段状态：address_group / received / calendar */
+    private String currentSegment = VIEW_ADDRESS_GROUP;
+    private View navPending;
+    private View navIdentity;
+    private View navMe;
+    private View segGroup;
+    private TextView tvPageTitle;
+    /** 列表滚动位置记忆：tab 间来回切换时不让列表跳回顶部 */
+    private final java.util.Map<String, Integer> scrollMemo = new java.util.HashMap<>();
     private BroadcastReceiver updateReceiver = new BroadcastReceiver() { // from class: com.sidutech.express.MainActivity.12
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
@@ -263,8 +281,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         onClick();
         setContentView(R.layout.activity_main2);
-        this.btnReceived = (ImageButton) findViewById(R.id.btn_received);
-        this.btnCalendar = (ImageButton) findViewById(R.id.btn_calendar);
+        this.btnReceived = (TextView) findViewById(R.id.seg_received);
+        this.btnCalendar = (TextView) findViewById(R.id.seg_calendar);
         this.txtEmpty = (TextView) findViewById(R.id.txt_empty);
         this.contentContainer = (FrameLayout) findViewById(R.id.content_container);
         this.btnImport = (Button) findViewById(R.id.btn_import);
@@ -281,8 +299,11 @@ public class MainActivity extends AppCompatActivity {
         switchToView(SharedPreferencesUtil.getLastView(this));
         setupIdentityButton();
         setupScanButton();
-        this.adBannerContainer = (FrameLayout) findViewById(R.id.ad_banner_container);
-        this.btnPending = (ImageButton) findViewById(R.id.btn_address_group);
+        // M2：广告位已从 activity_main2 移除，广告 SDK 入口（initBanner）与会员免广告判定保留
+        this.btnPending = (TextView) findViewById(R.id.seg_pending);
+        this.segGroup = findViewById(R.id.seg_group);
+        this.tvPageTitle = findViewById(R.id.tv_page_title);
+        setupBottomNav();
         this.cbSelectAll = (CheckBox) this.bottomActionBar.findViewById(R.id.cb_select_all);
         Button button = (Button) this.bottomActionBar.findViewById(R.id.btn_confirm_sign);
         this.btnConfirmSign = button;
@@ -299,24 +320,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         restoreButtonState();
-        this.btnPending.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda41
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m175lambda$onCreate$7$comsidutechexpressMainActivity(view);
-            }
-        });
-        this.btnReceived.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda42
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m177lambda$onCreate$9$comsidutechexpressMainActivity(view);
-            }
-        });
-        this.btnCalendar.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda43
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m170lambda$onCreate$11$comsidutechexpressMainActivity(view);
-            }
-        });
+        // M2：分段按钮的点击统一在 setupBottomNav 里绑定（旧图标按钮监听已移除，避免覆盖）
         this.calendarManager = new CalendarManager(this, this.expressItemDao, new CalendarManager.CalendarListener() { // from class: com.sidutech.express.MainActivity.1
             @Override // com.sidutech.express.manager.CalendarManager.CalendarListener
             public void onCalendarViewCreated(View calendarView) {
@@ -428,13 +432,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initBanner() {
-        FrameLayout frameLayout = (FrameLayout) findViewById(R.id.ad_banner_container);
-        this.adBannerContainer = frameLayout;
-        frameLayout.setVisibility(8);
-        AdManager adManager = new AdManager(this);
-        this.adManager = adManager;
-        adManager.setAdLoadListener(new AnonymousClass3());
-        this.adManager.initSDK();
+        // M2：首页广告位已移除（含占位空间）。广告 SDK、AdManager、会员免广告逻辑一律保留，
+        // 如需恢复只需在 activity_main2 重新加入容器并把这里改回 findViewBanner。
     }
 
     /* JADX INFO: renamed from: com.sidutech.express.MainActivity$3, reason: invalid class name */
@@ -499,11 +498,14 @@ public class MainActivity extends AppCompatActivity {
 
         @Override // com.sidutech.express.manager.AdManager.AdLoadListener
         public void onAdClosed() {
-            MainActivity.this.adBannerContainer.setVisibility(8);
+            if (MainActivity.this.adBannerContainer != null) {
+                MainActivity.this.adBannerContainer.setVisibility(8);
+            }
         }
     }
 
     private void switchToView(String viewType) {
+        captureScroll(this.currentView);
         if (viewType != null && viewType.equals(this.currentView) && this.contentContainer.getChildCount() > 0) {
             refreshViewData(viewType);
         }
@@ -534,107 +536,40 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setSelectedButton(final ImageButton selectedButton) {
-        this.btnPending.setSelected(false);
-        this.btnReceived.setSelected(false);
-        this.btnPending.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-        this.btnReceived.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-        this.btnPending.animate().alpha(1.0f).setDuration(150L).start();
-        this.btnReceived.animate().alpha(1.0f).setDuration(150L).start();
-        selectedButton.setSelected(true);
-        selectedButton.animate().scaleX(0.95f).scaleY(0.95f).alpha(1.0f).setDuration(200L).withEndAction(new Runnable() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda24
-            @Override // java.lang.Runnable
-            public final void run() {
-                selectedButton.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-            }
-        }).start();
-        SharedPreferences.Editor editorEdit = this.preferences.edit();
+    private void setSelectedButton(TextView selectedButton) {
+        // M2：选中态统一由 applySegmentState 处理，此方法保留以兼容既有调用点
         if (selectedButton == this.btnPending) {
-            editorEdit.putString("selected_tab", VIEW_ADDRESS_GROUP);
+            applySegmentState(VIEW_ADDRESS_GROUP);
         } else if (selectedButton == this.btnReceived) {
-            editorEdit.putString("selected_tab", "received");
+            applySegmentState(VIEW_RECEIVED);
         }
-        editorEdit.apply();
     }
 
     private void updateCalendarButtonState(boolean selected) {
         if (selected) {
-            this.btnCalendar.setImageResource(R.drawable.ic_calendar_s);
-            this.btnCalendar.setAlpha(1.0f);
-        } else {
-            this.btnCalendar.setImageResource(R.drawable.ic_calendar);
-            this.btnCalendar.setAlpha(1.0f);
+            applySegmentState(VIEW_CALENDAR);
         }
     }
 
     private void updatePendingButtonState(boolean selected) {
         if (selected) {
-            this.btnPending.setImageResource(R.drawable.ic_daiqu_s);
-            this.btnPending.setAlpha(1.0f);
-        } else {
-            this.btnPending.setImageResource(R.drawable.ic_daiqu);
-            this.btnPending.setAlpha(1.0f);
+            applySegmentState(VIEW_ADDRESS_GROUP);
         }
     }
 
     private void updateReceivedButtonState(boolean selected) {
         if (selected) {
-            this.btnReceived.setImageResource(R.drawable.ic_yiqianshou_s);
-            this.btnReceived.setAlpha(1.0f);
-        } else {
-            this.btnReceived.setImageResource(R.drawable.ic_yiqianshou);
-            this.btnReceived.setAlpha(1.0f);
+            applySegmentState(VIEW_RECEIVED);
         }
     }
 
     private void setSelectedButtonForCalendar() {
-        this.btnPending.setSelected(false);
-        this.btnReceived.setSelected(false);
-        updateCalendarButtonState(true);
-        SharedPreferences.Editor editorEdit = this.preferences.edit();
-        editorEdit.putString("selected_tab", VIEW_CALENDAR);
-        editorEdit.apply();
+        applySegmentState(VIEW_CALENDAR);
     }
 
     private void restoreButtonState() {
-        String string = this.preferences.getString("selected_tab", "switch");
-        byte b = 0;
-        this.btnPending.setSelected(false);
-        this.btnReceived.setSelected(false);
-        this.btnPending.setScaleX(1.0f);
-        this.btnPending.setScaleY(1.0f);
-        this.btnPending.setAlpha(1.0f);
-        this.btnReceived.setScaleX(1.0f);
-        this.btnReceived.setScaleY(1.0f);
-        this.btnReceived.setAlpha(1.0f);
-        string.hashCode();
-        switch (string.hashCode()) {
-            case -808719903:
-                if (!string.equals("received")) {
-                    b = -1;
-                }
-                break;
-            case -408605068:
-                b = !string.equals(VIEW_ADDRESS_GROUP) ? (byte) -1 : (byte) 1;
-                break;
-            case -178324674:
-                b = !string.equals(VIEW_CALENDAR) ? (byte) -1 : (byte) 2;
-                break;
-            default:
-                b = -1;
-                break;
-        }
-        switch (b) {
-            case 1:
-                this.btnPending.setSelected(true);
-            case 0:
-                this.btnReceived.setSelected(true);
-                return;
-            case 2:
-                updateCalendarButtonState(true);
-                break;
-        }
-        this.btnPending.setSelected(true);
+        // M2：原先按 SP(selected_tab) 还原图标选中态，现在由 setupBottomNav 统一还原分段与底栏
+        applySegmentState(this.currentSegment);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -769,6 +704,7 @@ public class MainActivity extends AppCompatActivity {
         AddressGroupAdapter addressGroupAdapter = this.addressGroupAdapter;
         if (addressGroupAdapter != null) {
             addressGroupAdapter.notifyDataSetChanged();
+            restoreScroll(VIEW_ADDRESS_GROUP);
         }
         updateSelectAllState();
         m160lambda$loadAddressGroupData$20$comsidutechexpressMainActivity(select ? getTotalItemsCount() : 0, getTotalItemsCount());
@@ -1016,6 +952,7 @@ public class MainActivity extends AppCompatActivity {
         if (addressGroupAdapter != null) {
             addressGroupAdapter.setGroups(this.addressGroups);
             this.addressGroupAdapter.notifyDataSetChanged();
+            restoreScroll(VIEW_ADDRESS_GROUP);
         } else {
             AddressGroupAdapter addressGroupAdapter2 = new AddressGroupAdapter(this, this.addressGroups, new AddressGroupAdapter.GroupSelectionListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda50
                 @Override // com.sidutech.express.adapter.AddressGroupAdapter.GroupSelectionListener
@@ -1121,25 +1058,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setUpClick() {
-        this.btnReceived.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda25
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m181lambda$setUpClick$24$comsidutechexpressMainActivity(view);
-            }
-        });
-        findViewById(R.id.btn_me).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda26
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m182lambda$setUpClick$25$comsidutechexpressMainActivity(view);
-            }
-        });
-        this.btnImport.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda27
+        // M2：已取 / 日历 已迁到分段控件（见 setupBottomNav），「我的」升级为底部导航，
+        // 顶部只保留扫一扫；此处仅保留空态里的两个入口。
+        this.btnImport.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 MainActivity.this.m184lambda$setUpClick$27$comsidutechexpressMainActivity(view);
             }
         });
-        this.btnFaq.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda28
+        this.btnFaq.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 MainActivity.this.m185lambda$setUpClick$28$comsidutechexpressMainActivity(view);
@@ -1662,6 +1589,7 @@ public class MainActivity extends AppCompatActivity {
             initAdapter();
         } else {
             dateGroupAdapter.notifyDataSetChanged();
+            restoreScroll("received");
         }
     }
 
@@ -1985,6 +1913,8 @@ public class MainActivity extends AppCompatActivity {
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
+        // 从「我的」返回时把底栏选中态拉回真实页面
+        updateNavSelection(this.currentTab);
         LocalBroadcastManager.getInstance(this).registerReceiver(this.updateReceiver, new IntentFilter("ACTION_EXPRESS_UPDATE"));
         syncWidgetOnAppResume();
         if (ContextCompat.checkSelfPermission(this, "android.permission.READ_SMS") == 0 && AgreementUtil.isAgreementAccepted(this)) {
@@ -2134,7 +2064,7 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView recyclerView = (RecyclerView) findViewById(R.id.rvDateGroup);
         this.rvDateGroup = recyclerView;
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        this.btnPending = (ImageButton) findViewById(R.id.btn_address_group);
+        this.btnPending = (TextView) findViewById(R.id.seg_pending);
         this.cbSelectAll = (CheckBox) this.bottomActionBar.findViewById(R.id.cb_select_all);
         this.btnConfirmSign = (Button) this.bottomActionBar.findViewById(R.id.btn_confirm_sign);
         TextView textView = (TextView) findViewById(R.id.tv_select_all);
@@ -2376,12 +2306,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupIdentityButton() {
-        ((ImageButton) findViewById(R.id.btn_identity)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.MainActivity$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                MainActivity.this.m187lambda$setupIdentityButton$55$comsidutechexpressMainActivity(view);
-            }
-        });
+        // M2：身份码已升级为底部主导航页，顶部图标入口取消（逻辑入口见 openTab(TAB_IDENTITY)）
     }
 
     /* JADX INFO: renamed from: lambda$setupIdentityButton$55$com-sidutech-express-MainActivity, reason: not valid java name */
@@ -2401,11 +2326,224 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void resetAllButtonStates() {
-        this.btnPending.setSelected(false);
-        this.btnReceived.setSelected(false);
-        updateCalendarButtonState(false);
-        updatePendingButtonState(false);
-        updateReceivedButtonState(false);
+        applySegment(this.btnPending, false);
+        applySegment(this.btnReceived, false);
+        applySegment(this.btnCalendar, false);
+    }
+
+
+    // ===================== M2 底部三导航 =====================
+
+    private void setupBottomNav() {
+        this.navPending = findViewById(R.id.app_nav_pending);
+        this.navIdentity = findViewById(R.id.app_nav_identity);
+        this.navMe = findViewById(R.id.app_nav_me);
+        if (this.navPending != null) {
+            this.navPending.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    openTab(TAB_PENDING);
+                }
+            });
+        }
+        if (this.navIdentity != null) {
+            this.navIdentity.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    openTab(TAB_IDENTITY);
+                }
+            });
+        }
+        if (this.navMe != null) {
+            this.navMe.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    openTab(TAB_ME);
+                }
+            });
+        }
+        this.btnPending.setOnClickListener(new View.OnClickListener() {
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                selectSegment(VIEW_ADDRESS_GROUP);
+            }
+        });
+        this.btnReceived.setOnClickListener(new View.OnClickListener() {
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                selectSegment(VIEW_RECEIVED);
+            }
+        });
+        this.btnCalendar.setOnClickListener(new View.OnClickListener() {
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                selectSegment(VIEW_CALENDAR);
+            }
+        });
+        // 视图已由 onCreate 里的 switchToView(getLastView) 建好，这里只同步选中态，避免重复加载
+        String last = SharedPreferencesUtil.getLastView(this);
+        if (VIEW_IDENTITY.equals(last)) {
+            this.currentTab = TAB_IDENTITY;
+        } else {
+            this.currentTab = TAB_PENDING;
+            if (!VIEW_RECEIVED.equals(last) && !VIEW_CALENDAR.equals(last)) {
+                this.currentSegment = VIEW_ADDRESS_GROUP;
+            } else {
+                this.currentSegment = last;
+            }
+        }
+        applyTabChrome();
+        updateNavSelection(this.currentTab);
+        applySegmentState(this.currentSegment);
+    }
+
+    /** 点击底栏 tab */
+    private void openTab(int tab) {
+        if (tab == TAB_ME) {
+            updateNavSelection(TAB_ME);
+            openMeTab();
+            return;
+        }
+        if (this.currentTab == tab) {
+            // 重复点击当前 tab：不重建页面，只把内容重新前置
+            if (tab == TAB_PENDING) {
+                switchToView(this.currentSegment);
+            } else {
+                switchToView(VIEW_IDENTITY);
+            }
+            return;
+        }
+        this.currentTab = tab;
+        applyTabChrome();
+        updateNavSelection(tab);
+        if (tab == TAB_IDENTITY) {
+            switchToView(VIEW_IDENTITY);
+        } else {
+            switchToView(this.currentSegment);
+            applySegmentState(this.currentSegment);
+        }
+    }
+
+    /** 待取页内分段切换 */
+    private void selectSegment(String viewType) {
+        if (viewType == null) {
+            viewType = VIEW_ADDRESS_GROUP;
+        }
+        this.currentSegment = viewType;
+        this.currentTab = TAB_PENDING;
+        applyTabChrome();
+        updateNavSelection(TAB_PENDING);
+        applySegmentState(viewType);
+        switchToView(viewType);
+    }
+
+    /** 顶部标题与分段控件的可见性跟随当前 tab */
+    private void applyTabChrome() {
+        boolean pending = this.currentTab == TAB_PENDING;
+        if (this.segGroup != null) {
+            this.segGroup.setVisibility(pending ? View.VISIBLE : View.GONE);
+        }
+        if (this.tvPageTitle != null) {
+            this.tvPageTitle.setText(pending ? "待取快递" : "身份码");
+        }
+    }
+
+    private void updateNavSelection(int tab) {
+        setNavSelected(this.navPending, tab == TAB_PENDING);
+        setNavSelected(this.navIdentity, tab == TAB_IDENTITY);
+        setNavSelected(this.navMe, tab == TAB_ME);
+    }
+
+    private void setNavSelected(View item, boolean selected) {
+        if (item == null) {
+            return;
+        }
+        item.setSelected(selected);
+        if (item instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) item;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                group.getChildAt(i).setSelected(selected);
+            }
+        }
+    }
+
+    private void applySegmentState(String viewType) {
+        applySegment(this.btnPending, VIEW_ADDRESS_GROUP.equals(viewType));
+        applySegment(this.btnReceived, VIEW_RECEIVED.equals(viewType));
+        applySegment(this.btnCalendar, VIEW_CALENDAR.equals(viewType));
+    }
+
+    private void applySegment(TextView tv, boolean on) {
+        if (tv == null) {
+            return;
+        }
+        tv.setSelected(on);
+        tv.setTextColor(ContextCompat.getColor(this, on ? R.color.color_text_primary : R.color.color_text_secondary));
+        tv.setTypeface(null, on ? Typeface.BOLD : Typeface.NORMAL);
+    }
+
+    private void openMeTab() {
+        Intent intent = new Intent(this, MeActivity.class);
+        intent.putExtra(MeActivity.EXTRA_FROM_MAIN_TAB, true);
+        startActivityForResult(intent, REQUEST_ME_TAB);
+        overridePendingTransition(0, 0);
+    }
+
+    // ===== 列表滚动位置记忆（只影响观感，不改数据） =====
+
+    private RecyclerView recyclerOf(String viewType) {
+        if (VIEW_ADDRESS_GROUP.equals(viewType)) {
+            return this.rvAddressGroup;
+        }
+        if (VIEW_RECEIVED.equals(viewType)) {
+            return this.rvReceived;
+        }
+        return null;
+    }
+
+    private void captureScroll(String viewType) {
+        RecyclerView rv = recyclerOf(viewType);
+        if (rv == null || !(rv.getLayoutManager() instanceof LinearLayoutManager)) {
+            return;
+        }
+        int position = ((LinearLayoutManager) rv.getLayoutManager()).findFirstVisibleItemPosition();
+        if (position > 0) {
+            this.scrollMemo.put(viewType, position);
+        } else {
+            this.scrollMemo.remove(viewType);
+        }
+    }
+
+    private void restoreScroll(String viewType) {
+        final Integer saved = this.scrollMemo.get(viewType);
+        final RecyclerView rv = recyclerOf(viewType);
+        if (saved == null || rv == null || rv.getAdapter() == null) {
+            return;
+        }
+        final int target = Math.min(saved.intValue(), Math.max(0, rv.getAdapter().getItemCount() - 1));
+        rv.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public final void run() {
+                rv.scrollToPosition(target);
+            }
+        });
+    }
+
+    @Override // android.app.Activity
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_ME_TAB) {
+            return;
+        }
+        int tab = data != null ? data.getIntExtra(MeActivity.EXTRA_RETURN_TAB, this.currentTab) : this.currentTab;
+        if (tab != TAB_IDENTITY) {
+            tab = TAB_PENDING;
+        }
+        if (tab != this.currentTab) {
+            openTab(tab);
+        } else {
+            updateNavSelection(this.currentTab);
+        }
     }
 
     private void showManualAddDialog() {

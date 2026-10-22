@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  底部三主导航：待取快递 / 身份码 / 我的
+  · 三个 tab 顺序固定，禁止调换
+  · 选中态由外部对每个 item 调用 setSelected(true/false) 控制，
+    图标与文字通过 @color/nav_item_tint 的 state_selected 自动跟随
+  · 该布局被 activity_main2 与 activity_me 共用，id 一致便于复用同一套绑定代码
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/app_bottom_nav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/color_surface"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stroke_hairline"
+        android:background="@color/color_divider" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/space_2">
+
+        <!-- 1 待取快递 -->
+        <LinearLayout
+            android:id="@+id/app_nav_pending"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_1"
+            android:paddingBottom="@dimen/space_1">
+
+            <ImageView
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_nav_pending"
+                android:tint="@color/nav_item_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_1"
+                android:duplicateParentState="true"
+                android:text="待取快递"
+                android:textColor="@color/nav_item_tint"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 2 身份码 -->
+        <LinearLayout
+            android:id="@+id/app_nav_identity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_1"
+            android:paddingBottom="@dimen/space_1">
+
+            <ImageView
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_nav_identity"
+                android:tint="@color/nav_item_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_1"
+                android:duplicateParentState="true"
+                android:text="身份码"
+                android:textColor="@color/nav_item_tint"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 3 我的 -->
+        <LinearLayout
+            android:id="@+id/app_nav_me"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_1"
+            android:paddingBottom="@dimen/space_1">
+
+            <ImageView
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_nav_me"
+                android:tint="@color/nav_item_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_1"
+                android:duplicateParentState="true"
+                android:text="我的"
+                android:textColor="@color/nav_item_tint"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

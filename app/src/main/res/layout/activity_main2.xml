@@ -1,188 +1,231 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#f2f2f7"
+<!--
+  首页壳布局（M2）
+  结构：顶部标题区（+扫一扫） / 分段切换（待取·已取·日历） / 内容区 / 批量操作条 / 底部三导航
+  · 广告位 ad_banner_container 已按 M2 要求移除（广告 SDK 与会员权益逻辑保留在代码层，见 MainActivity.initBanner 注释）
+  · 原顶部 5 个图标按钮（地址分组/已取/日历/身份码/我的）已拆分：已取·日历进入分段控件，
+    身份码·我的升级为底部主导航，地址分组入口不再占用首页位置
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/color_bg">
+
+    <!-- ========== 顶部标题区 ========== -->
     <LinearLayout
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:id="@+id/top_toolbar"
-        android:background="#ffffff"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:paddingHorizontal="16dp"
+        android:layout_height="wrap_content"
+        android:background="@color/color_bg"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/space_8"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/space_3"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/space_2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-        <ImageButton
-            android:textColor="#212121"
-            android:id="@+id/btn_me"
-            android:background="@drawable/ripple_circle"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_menu"
-            android:scaleType="center"
-            android:text=""
-            android:layout_marginEnd="8dp"/>
-        <RelativeLayout
-            android:gravity="center_vertical"
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1">
-            <LinearLayout
-                android:orientation="horizontal"
-                android:id="@+id/left_button_group"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_page_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_alignParentStart="true">
-                <ImageButton
-                    android:textColor="#212121"
-                    android:id="@+id/btn_address_group"
-                    android:background="@drawable/ripple_circle"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_daiqu"
-                    android:text=""
-                    android:layout_marginEnd="12dp"/>
-                <ImageButton
-                    android:textColor="#212121"
-                    android:id="@+id/btn_received"
-                    android:background="@drawable/ripple_circle"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_yiqianshou"
-                    android:text=""
-                    android:layout_marginEnd="12dp"/>
-                <ImageButton
-                    android:textColor="#212121"
-                    android:id="@+id/btn_calendar"
-                    android:background="@drawable/ripple_circle"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_calendar"
-                    android:text=""
-                    android:layout_marginEnd="12dp"/>
-            </LinearLayout>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:id="@+id/right_button_group"
+                android:letterSpacing="-0.02"
+                android:text="待取快递"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_h2"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_page_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_alignParentEnd="true">
-                <ImageButton
-                    android:textColor="#212121"
-                    android:id="@+id/btn_identity"
-                    android:background="@drawable/ripple_circle"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_sfz"
-                    android:text=""
-                    android:layout_marginEnd="12dp"/>
-                <ImageButton
-                    android:textColor="#212121"
-                    android:id="@+id/btn_scan"
-                    android:background="@drawable/ripple_circle"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_scan1"
-                    android:text=""/>
-            </LinearLayout>
-        </RelativeLayout>
+                android:layout_marginTop="2dp"
+                android:text=""
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 扫一扫：仅保留这一个入口，功能与原 btn_scan 完全一致 -->
+        <ImageButton
+            android:id="@+id/btn_scan"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/ripple_circle"
+            android:contentDescription="扫一扫"
+            android:scaleType="center"
+            android:src="@drawable/ic_scan1"
+            app:tint="@color/color_text_primary" />
     </LinearLayout>
+
+    <!-- ========== 分段切换：待取 / 已取 / 日历 ========== -->
+    <LinearLayout
+        android:id="@+id/seg_group"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginTop="@dimen/space_2"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:background="@drawable/bg_segment_track"
+        android:orientation="horizontal"
+        android:padding="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_toolbar">
+
+        <TextView
+            android:id="@+id/seg_pending"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_segment_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="待取"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_body_secondary" />
+
+        <TextView
+            android:id="@+id/seg_received"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_segment_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="已取"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_body_secondary" />
+
+        <TextView
+            android:id="@+id/seg_calendar"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_segment_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="日历"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_body_secondary" />
+    </LinearLayout>
+
+    <!-- ========== 内容区（各视图由代码注入） ========== -->
     <FrameLayout
         android:id="@+id/content_container"
-        android:padding="8dp"
-        android:paddingBottom="8dp"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/ad_banner_container"
-        app:layout_constraintTop_toBottomOf="@+id/top_toolbar"
-        app:layout_constraintVertical_bias="0">
+        android:paddingStart="@dimen/space_2"
+        android:paddingTop="@dimen/space_2"
+        android:paddingEnd="@dimen/space_2"
+        android:paddingBottom="@dimen/space_2"
+        app:layout_constraintBottom_toTopOf="@id/bottom_action_bar"
+        app:layout_constraintTop_toBottomOf="@id/seg_group">
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_stations"
-            android:clipToPadding="false"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            android:clipToPadding="false" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvDateGroup"
-            android:padding="0dp"
-            android:clipToPadding="false"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            android:clipToPadding="false" />
     </FrameLayout>
-    <FrameLayout
-        android:id="@+id/ad_banner_container"
-        android:background="#ffffff"
+
+    <!-- ========== 空态 / 异常态（与内容区叠放，由代码控制显隐） ========== -->
+    <LinearLayout
+        android:id="@+id/empty_overlay"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/bottom_action_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"/>
-    <TextView
-        android:textSize="18sp"
-        android:textColor="#a9a9a9"
+        android:layout_height="0dp"
         android:gravity="center"
-        android:id="@+id/txt_empty"
-        android:visibility="gone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="暂无取件信息"
-        android:drawableTop="@drawable/ic_empty_box"
-        android:drawablePadding="12dp"
-        android:fontFamily="sans-serif-light"
-        android:letterSpacing="0.02"
-        app:layout_constraintBottom_toTopOf="@+id/btn_import"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"/>
-    <Button
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#ffffff"
-        android:id="@+id/btn_import"
-        android:background="@drawable/btn_apple_style"
-        android:visibility="gone"
-        android:layout_width="wrap_content"
-        android:layout_height="44dp"
-        android:minWidth="200dp"
-        android:text="导入7天内的快递信息"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:elevation="1dp"
-        android:letterSpacing="0.01"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
-    <TextView
-        android:textSize="15sp"
-        android:textColor="#007aff"
-        android:gravity="center"
-        android:id="@+id/btn_faq"
-        android:background="?attr/selectableItemBackground"
-        android:padding="16dp"
-        android:focusable="true"
-        android:visibility="gone"
-        android:clickable="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="导入失败必读"
-        android:letterSpacing="0.01"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_import"/>
-    <include
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_6"
+        android:paddingEnd="@dimen/space_6"
+        app:layout_constraintBottom_toTopOf="@id/bottom_action_bar"
+        app:layout_constraintTop_toBottomOf="@id/seg_group">
+
+        <TextView
+            android:id="@+id/txt_empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableTop="@drawable/ic_empty_box"
+            android:drawablePadding="@dimen/space_3"
+            android:gravity="center"
+            android:text="暂无取件信息"
+            android:textColor="@color/color_text_tertiary"
+            android:textSize="@dimen/text_body_secondary"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btn_import"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="@dimen/space_4"
+            android:background="@drawable/btn_apple_style"
+            android:letterSpacing="0.01"
+            android:minWidth="200dp"
+            android:paddingStart="@dimen/space_6"
+            android:paddingEnd="@dimen/space_6"
+            android:text="导入7天内的快递信息"
+            android:textColor="@color/color_on_brand"
+            android:textSize="@dimen/text_body_secondary"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btn_faq"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:padding="@dimen/space_3"
+            android:text="导入失败必读"
+            android:textColor="@color/color_brand_strong"
+            android:textSize="@dimen/text_body_secondary"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!--
+      注意：<include> 上的 ConstraintLayout 约束不保证生效（官方只保证 layout_* 基础属性），
+      因此两个 include 外面各套一层 FrameLayout 承载约束与 id，避免底栏被摆到 (0,0)。
+    -->
+    <!-- ========== 批量签收条（多选时出现，位于底栏之上） ========== -->
+    <FrameLayout
         android:id="@+id/bottom_action_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        layout="@layout/layout_bottom_action_ios"/>
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_host">
+
+        <include layout="@layout/layout_bottom_action_ios" />
+    </FrameLayout>
+
+    <!-- ========== 底部三主导航 ========== -->
+    <FrameLayout
+        android:id="@+id/bottom_nav_host"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <include layout="@layout/comp_bottom_nav" />
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/scrollView"
-    android:background="#f5f7fa"
+<!--
+  M2：外层加一层纵向容器，把「我的」内容与底部三导航拼在一起。
+  scrollView 保留原 id 与内容，MeActivity 的既有逻辑（滚动、点击、登录态刷新）零改动。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/color_bg"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/color_bg"
+        android:scrollbars="none">
     <LinearLayout
         android:orientation="vertical"
         android:paddingBottom="24dp"
@@ -786,4 +799,10 @@
             android:text="退出登录"
             android:layout_marginHorizontal="16dp"/>
     </LinearLayout>
-</ScrollView>
+    </ScrollView>
+
+    <include
+        layout="@layout/comp_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

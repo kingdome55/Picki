@@ -26,6 +26,7 @@ import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
@@ -97,6 +98,13 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
     private boolean isAnimating = false;
     private boolean isDownloading = false;
 
+    /** M2：由首页底部导航进入时携带的标记（当前仅用于埋点/口径区分，不改变业务） */
+    public static final String EXTRA_FROM_MAIN_TAB = "from_main_tab";
+    /** M2：返回首页时告诉 MainActivity 该停在哪个 tab（0 待取 / 1 身份码） */
+    public static final String EXTRA_RETURN_TAB = "return_tab";
+    /** 「我的」是独立 Activity，用静态字段记住滚动位置，返回时避免从头开始 */
+    private static int sLastScrollY = 0;
+
     @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -108,7 +116,81 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         this.weChatLoginManager = weChatLoginManager;
         weChatLoginManager.handleWechatResponse(getIntent());
         setClickListeners();
+        setupBottomNav();
+        restoreScrollPosition();
         "vip".equals(getIntent().getStringExtra("target_tab"));
+    }
+
+    // ===================== M2 底部三导航 =====================
+
+    private void setupBottomNav() {
+        View navPending = findViewById(R.id.app_nav_pending);
+        View navIdentity = findViewById(R.id.app_nav_identity);
+        View navMe = findViewById(R.id.app_nav_me);
+        setNavSelected(navPending, false);
+        setNavSelected(navIdentity, false);
+        setNavSelected(navMe, true);
+        if (navPending != null) {
+            navPending.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    finishToTab(0);
+                }
+            });
+        }
+        if (navIdentity != null) {
+            navIdentity.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    finishToTab(1);
+                }
+            });
+        }
+        if (navMe != null) {
+            navMe.setOnClickListener(new View.OnClickListener() {
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    View scroll = findViewById(R.id.scrollView);
+                    if (scroll instanceof ScrollView) {
+                        ((ScrollView) scroll).smoothScrollTo(0, 0);
+                    }
+                }
+            });
+        }
+    }
+
+    private void setNavSelected(View item, boolean selected) {
+        if (item == null) {
+            return;
+        }
+        item.setSelected(selected);
+        if (item instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) item;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                group.getChildAt(i).setSelected(selected);
+            }
+        }
+    }
+
+    /** 切回首页的某个 tab：把意图回传给 MainActivity，再关闭自己 */
+    private void finishToTab(int tab) {
+        Intent data = new Intent();
+        data.putExtra(EXTRA_RETURN_TAB, tab);
+        setResult(RESULT_OK, data);
+        finish();
+        overridePendingTransition(0, 0);
+    }
+
+    private void restoreScrollPosition() {
+        final View scroll = findViewById(R.id.scrollView);
+        if (scroll instanceof ScrollView && sLastScrollY > 0) {
+            scroll.post(new Runnable() {
+                @Override // java.lang.Runnable
+                public final void run() {
+                    ((ScrollView) scroll).scrollTo(0, sLastScrollY);
+                }
+            });
+        }
     }
 
     private void initViews() {
@@ -1237,6 +1319,10 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onPause() {
         super.onPause();
+        View scroll = findViewById(R.id.scrollView);
+        if (scroll instanceof ScrollView) {
+            sLastScrollY = ((ScrollView) scroll).getScrollY();
+        }
     }
 
     @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, android.app.Activity
