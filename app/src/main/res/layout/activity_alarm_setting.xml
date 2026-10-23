@@ -64,7 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="请开启自启动权限：系统设置→应用管理→取件婆婆→自启动"
+        android:text="请开启自启动权限：系统设置→应用管理→取取→自启动"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"/>
 </LinearLayout>

@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="取件婆婆，像阿婆一样守护您的快递。登录仅用于身份验证。"/>
+        android:text="取取，像阿婆一样守护您的快递。登录仅用于身份验证。"/>
     <Button
         android:textColor="@color/color_surface"
         android:id="@+id/btnWechatLogin"

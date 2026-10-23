@@ -89,7 +89,7 @@
                     android:id="@+id/tvUsername"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="取件婆婆用户"
+                    android:text="取取用户"
                     android:textColor="@color/color_text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -1179,7 +1179,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_3"
             android:gravity="center"
-            android:text="v3.1.4 · 用户协议 · 隐私政策"
+            android:id="@+id/tv_footer_version"
+            android:text=""
             android:textColor="@color/color_text_disabled"
             android:textSize="@dimen/text_caption" />
     </LinearLayout>

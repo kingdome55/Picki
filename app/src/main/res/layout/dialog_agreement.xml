@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="欢迎使用取件婆婆"
+        android:text="欢迎使用取取"
         android:textColor="@color/color_text_primary"
         android:textSize="@dimen/text_h2"
         android:textStyle="bold" />

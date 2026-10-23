@@ -8,7 +8,7 @@ import java.util.Map;
 public enum PriceCode {
     RENAME("重命名", "mini"),
     CODE_ACCESS("通行无忧", ExifInterface.GPS_MEASUREMENT_2D),
-    express("取件婆婆", ExifInterface.GPS_MEASUREMENT_3D);
+    express("取取", ExifInterface.GPS_MEASUREMENT_3D);
 
     private static final Map<String, PriceCode> CODE_MAP = new HashMap();
     private final String code;

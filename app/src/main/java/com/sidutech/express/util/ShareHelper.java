@@ -270,7 +270,7 @@ public class ShareHelper {
         paint22.setTextSize(dpToPx(18));
         paint22.setTypeface(Typeface.create("sans-serif-black", 1));
         paint22.setAntiAlias(true);
-        canvas.drawText("取件婆婆APP", (f2 - paint22.measureText("取件婆婆APP")) / 2.0f, iDpToPx10, paint22);
+        canvas.drawText("取取APP", (f2 - paint22.measureText("取取APP")) / 2.0f, iDpToPx10, paint22);
         int iDpToPx11 = iDpToPx10 + dpToPx(30);
         Paint paint23 = new Paint();
         paint23.setColor(ContextCompat.getColor(this.context, R.color.text_primary));

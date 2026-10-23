@@ -54,7 +54,7 @@ public class ExpressWidgetProvider extends AppWidgetProvider {
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_express);
         int i2 = 0;
         int i3 = context.getSharedPreferences("widget_prefs", 0).getInt("widget_style", 0);
-        remoteViews.setTextViewText(R.id.widget_title, "取件婆婆");
+        remoteViews.setTextViewText(R.id.widget_title, "取取");
         int[] iArr = {R.drawable.widget_style_0, R.drawable.widget_style_1, R.drawable.widget_style_3, R.drawable.widget_style_2};
         if (i3 >= 0 && i3 < 4) {
             remoteViews.setInt(R.id.widget_root, "setBackgroundResource", iArr[i3]);

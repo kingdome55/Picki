@@ -343,7 +343,7 @@ public class InviteActivity extends AppCompatActivity {
     public void shareApp(InviteCodeRes res) {
         Intent intent = new Intent("android.intent.action.SEND");
         intent.setType("text/plain");
-        intent.putExtra("android.intent.extra.TEXT", "取件婆婆App，告别取快递翻短信，帮砍一刀！\n\n从安卓应用市场搜索“取件婆婆”下载（华为，小米，荣耀，oppo，vivo，三星，应用宝） \n或者从以下链接下载：" + res.getDownLoadUrl() + "\n\n安装后从左上角进入，找到邀请用户得会员，输入邀请码，我们都能获得奖励！ \n我的邀请码：" + res.getInviteCode());
+        intent.putExtra("android.intent.extra.TEXT", "取取App，告别取快递翻短信，帮砍一刀！\n\n从安卓应用市场搜索“取取”下载（华为，小米，荣耀，oppo，vivo，三星，应用宝） \n或者从以下链接下载：" + res.getDownLoadUrl() + "\n\n安装后从左上角进入，找到邀请用户得会员，输入邀请码，我们都能获得奖励！ \n我的邀请码：" + res.getInviteCode());
         intent.putExtra("android.intent.extra.SUBJECT", "分享应用");
         startActivity(Intent.createChooser(intent, "分享到"));
     }

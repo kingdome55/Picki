@@ -205,7 +205,7 @@
                                 android:id="@+id/preview_widget_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="取件婆婆"/>
+                                android:text="取取"/>
                         </LinearLayout>
                         <TextView
                             android:textSize="36sp"

@@ -495,7 +495,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         final boolean z = lowerCase.contains("xiaomi") || lowerCase.contains("redmi") || lowerCase.contains("mihyper");
         boolean z2 = lowerCase.contains("oppo") || lowerCase2.contains("realme") || lowerCase2.contains("oneplus");
         if (z2 || (lowerCase.contains("vivo") || lowerCase2.contains("iqoo"))) {
-            new AlertDialog.Builder(this).setTitle("添加到桌面").setMessage(z2 ? "ColorOS限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取件婆婆" : "系统限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取件婆婆").setPositiveButton("去添加", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda12
+            new AlertDialog.Builder(this).setTitle("添加到桌面").setMessage(z2 ? "ColorOS限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取取" : "系统限制自动添加，请手动添加：\n\n长按桌面 → 小部件/卡片→ 插件 → 取取").setPositiveButton("去添加", new DialogInterface.OnClickListener() { // from class: com.sidutech.express.WidgetConfigActivity$$ExternalSyntheticLambda12
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     WidgetConfigActivity.this.m324lambda$showPermissionGuide$13$comsidutechexpressWidgetConfigActivity(dialogInterface, i);
@@ -510,7 +510,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
         }
         if (z) {
             str = "小米手机权限设置";
-            str2 = "小米手机需要手动开启\"桌面快捷方式\"权限才能自动添加小部件：\n\n1. 点击下方\"去授权\"按钮\n2. 在权限管理中找到\"桌面快捷方式\"\n3. 开启取件婆婆的权限\n4. 返回到本页面，重新点击\"添加到桌面\"";
+            str2 = "小米手机需要手动开启\"桌面快捷方式\"权限才能自动添加小部件：\n\n1. 点击下方\"去授权\"按钮\n2. 在权限管理中找到\"桌面快捷方式\"\n3. 开启取取的权限\n4. 返回到本页面，重新点击\"添加到桌面\"";
         } else {
             str = "添加小部件提示";
             str2 = "自动添加小部件失败，您可以尝试以下方法：\n\n方法1：点击\"去设置\"，开启相关权限\n方法2：手动添加 - 长按桌面→小部件→取件提醒";
@@ -616,7 +616,7 @@ public class WidgetConfigActivity extends AppCompatActivity {
     private void fillWidgetViews(RemoteViews views) {
         views.setInt(R.id.widget_root, "setBackgroundResource", new int[]{R.drawable.widget_style_0, R.drawable.widget_style_1, R.drawable.widget_style_3, R.drawable.widget_style_2}[this.mSelectedStyle]);
         List<ExpressItem> allUnreceived = ExpressItemDao.getInstance(getApplicationContext()).getAllUnreceived();
-        views.setTextViewText(R.id.widget_title, "取件婆婆");
+        views.setTextViewText(R.id.widget_title, "取取");
         views.setTextViewText(R.id.widget_count, String.valueOf(allUnreceived.size()));
         CharSequence[] charSequenceArr = {"", "", "", ""};
         int i = this.mSelectedStyle;
