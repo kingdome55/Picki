@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常见问题</title>
+<style>
+  :root{
+    --bg:#F6F7FB; --surface:#FFFFFF; --text:#141619; --sub:#5A5F66; --weak:#9AA0AA;
+    --gold:#EEC565; --line:#EDEEF1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 16px 32px;background:var(--bg);color:var(--text);
+       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+  .meta{font-size:12px;color:var(--weak);margin:0 0 14px}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:16px;margin-bottom:10px}
+  h3{font-size:15px;font-weight:700;margin:0 0 6px;display:flex;gap:8px;align-items:flex-start}
+  h3 .q{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(238,197,101,.22);
+        color:#8A6716;font-size:12px;font-weight:700;line-height:20px;text-align:center;margin-top:1px}
+  p{margin:0 0 6px;color:var(--sub)}
+  p:last-child{margin-bottom:0}
+  strong{color:var(--text);font-weight:600}
+  code{background:#F0F1F5;border-radius:4px;padding:1px 5px;font-size:13px}
+  .foot{font-size:12px;color:var(--weak);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<p class="meta">取取 · 使用帮助　（当前版本 1.3.5）</p>
+
+<div class="item">
+  <h3><span class="q">1</span>快递到了却没有提醒？</h3>
+  <p>依次检查三处：<strong>短信权限</strong>（能否读取快递短信）、<strong>通知权限</strong>（系统是否允许取取发通知）、<strong>后台运行</strong>（在电池管理里允许自启动/后台活动）。国产 ROM 常会默认限制后台，允许后提醒才稳定。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">2</span>短信收到了，但没识别出取件码？</h3>
+  <p>不同快递公司的短信格式差异很大。可以先用首页的<strong>「导入 7 天内的快递信息」</strong>补一次；若仍识别不到，请到「我的 → 反馈意见」把那条短信发给我们，我们会补规则。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">3</span>取件码识别错了怎么办？</h3>
+  <p>进入<strong>「我的 → 纠错规则」</strong>，可以为特定驿站或快递公司建立替换规则，下次解析时自动纠正。也可以直接编辑单条快递的信息。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">4</span>我的快递数据会上传到服务器吗？</h3>
+  <p><strong>不会。</strong>所有快递记录、短信原文都只保存在你手机本地数据库里。当前版本没有账号体系，也没有云端同步，卸载或清除数据即彻底删除。</p>
+</div>
+
+<div class="item" id="widget">
+  <h3><span class="q">5</span>桌面小组件怎么添加？</h3>
+  <p>长按桌面空白处 → 选择「小组件 / 服务卡片」→ 找到<strong>取取</strong> → 拖到桌面。添加后可以直接在桌面点签收，不用打开应用。部分机型需要先在「我的 → 桌面小部件」里完成引导授权。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">6</span>「身份码」是什么？</h3>
+  <p>身份码是各平台（拼多多、淘宝、菜鸟等）自己的取件凭证。取取不生成码，只提供<strong>一键跳转</strong>到对应 App 的身份码页面，省去你自己翻应用的步骤。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">7</span>怎么备份或导出记录？</h3>
+  <p>数据都在本地，建议定期用系统备份，或在应用内使用导出功能生成文件自行保存。注意：<strong>卸载应用会同时删除数据</strong>。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">8</span>签收错了能撤回吗？</h3>
+  <p>可以。在「已取」里找到那条记录，点<strong>「标记未签收」</strong>即可恢复为待取状态。</p>
+</div>
+
+<div class="item">
+  <h3><span class="q">9</span>还有别的问题？</h3>
+  <p>通过「我的 → 反馈意见」告诉我们，附上机型和系统版本会更快定位问题。</p>
+</div>
+
+<p class="foot">取取 · 有问题随时反馈</p>
+</body>
+</html>

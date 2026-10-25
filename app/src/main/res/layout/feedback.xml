@@ -65,7 +65,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="提交反馈"
-            android:backgroundTint="@color/blue_500"/>
+            android:textColor="@color/color_on_brand"
+            android:textStyle="bold"
+            android:backgroundTint="@color/color_brand"/>
         <ProgressBar
             android:layout_gravity="center_horizontal"
             android:id="@+id/progress_bar"

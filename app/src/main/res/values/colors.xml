@@ -7,18 +7,18 @@
     <color name="text_primary">#212121</color>
     <color name="switch_track_unchecked">#cccccc</color>
     <color name="ios_background">#f2f2f7</color>
-    <color name="blue">#007aff</color>
+    <color name="blue">#C9A24A</color>
     <color name="express_text_light">#ffffff</color>
     <color name="jt_express">#d5494a</color>
     <color name="grey">#cccccc</color>
     <color name="station_header_bg">#f0faf0</color>
     <color name="text_secondary">#666666</color>
-    <color name="switch_track_checked">#007aff</color>
+    <color name="switch_track_checked">#EEC565</color>
     <color name="divider_gray">#e5e5ea</color>
     <color name="wechat_green">#09bb07</color>
     <color name="zt_express">#0066cc</color>
     <color name="colorPrimary">#ffd700</color>
-    <color name="default_express_bg">#007aff</color>
+    <color name="default_express_bg">#EEC565</color>
     <color name="st_express">#ff6600</color>
     <color name="black">#ff000000</color>
     <color name="green">#09bb07</color>
@@ -35,7 +35,7 @@
     <color name="tab_background_color">#cccccc</color>
     <color name="teal_700">#ff018786</color>
     <color name="teal_200">#ff03dac5</color>
-    <color name="blue_500">#2196f3</color>
+    <color name="blue_500">#EEC565</color>
     <color name="secondary_color">#ffb300</color>
     <color name="gray">#999999</color>
     <color name="list_divider">#1a000000</color>
@@ -43,7 +43,7 @@
     <color name="ios_text_primary">#000000</color>
     <color name="ios_card_background">#ffffff</color>
     <color name="half_transparent_blue">#802196f3</color>
-    <color name="ios_blue">#007aff</color>
+    <color name="ios_blue">#C9A24A</color>
     <color name="primary">#3f51b5</color>
     <color name="splash_bg_color">#ffffff</color>
 </resources>
