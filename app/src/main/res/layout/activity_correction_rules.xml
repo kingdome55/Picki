@@ -1,202 +1,258 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/color_bg"
-    android:padding="0dp"
+<!--
+  规则管理（重构）
+  · 标题区全幅 48dp + 32dp 圆钮返回（原来 RelativeLayout 里 marginStart=40dp 硬推标题，导致「<」错位）
+  · 两组规则各自一张白卡：卡内一行「说明 + 添加」，下方直接跟列表，去掉重复的组头标题
+  · 列表不再固定 150dp，改为按内容撑开（Java 里 setListViewHeight 动态测量）
+  · 空态有独立提示，不再是一片空白
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/color_bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
     <LinearLayout
-        android:orientation="vertical"
-        android:padding="16dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <RelativeLayout
-            android:background="@color/color_surface"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_5">
+
+        <!-- 标题区 -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:elevation="2dp">
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_2"
+            android:paddingEnd="@dimen/page_margin">
+
             <ImageButton
                 android:id="@+id/btnBack"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_back"
-                android:layout_centerVertical="true"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/ripple_circle"
                 android:contentDescription="返回"
-                android:layout_alignParentStart="true"/>
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_back"
+                app:tint="@color/color_text_primary" />
+
             <TextView
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@color/color_text_primary"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_weight="1"
                 android:text="规则管理"
-                android:layout_alignParentStart="true"
-            android:layout_marginStart="40dp"/>
-        </RelativeLayout>
-        <androidx.cardview.widget.CardView
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_h2"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 说明条 -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/color_surface"
-            app:cardCornerRadius="@dimen/radius_card"
-            app:cardElevation="4dp">
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginTop="@dimen/space_1"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_info_card"
+            android:lineSpacingExtra="2dp"
+            android:paddingStart="@dimen/space_3"
+            android:paddingTop="10dp"
+            android:paddingEnd="@dimen/space_3"
+            android:paddingBottom="10dp"
+            android:text="规则用于校正短信解析结果。命中后会自动修正历史记录里的地址与快递公司。"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_caption" />
+
+        <!-- ============ 地址规则 ============ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_marginBottom="@dimen/space_2"
+            android:text="地址规则"
+            android:textColor="@color/color_text_tertiary"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_card_surface"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+
             <LinearLayout
-                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:background="?attr/selectableItemBackground"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
-                    <TextView
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/color_text_primary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="地址规则"
-                        android:layout_weight="1"/>
-                    <LinearLayout
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <Button
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/color_on_brand"
-                            android:id="@+id/btnAddAddressRule"
-                            android:background="@drawable/bg_button_primary"
-                            android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:text="添加规则"
-                            android:onClick="onAddAddressRule"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"/>
-                        <Button
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/color_text_primary"
-                            android:id="@+id/btnDeleteAddressRule"
-                            android:background="@drawable/bg_button_ghost"
-                            android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:text="删除规则"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
-                </LinearLayout>
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_2">
+
                 <TextView
-                    android:textSize="14sp"
-                    android:textColor="@color/brand_700"
-                    android:background="@color/color_surface_alt"
-                    android:padding="12dp"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="地址必须包含在取件短信中"/>
-                <ListView
-                    android:id="@+id/lv_address_rules"
-                    android:background="@color/color_surface"
-                    android:layout_width="match_parent"
-                    android:layout_height="150dp"
-                    android:divider="@color/list_divider"
-                    android:dividerHeight="1dp"/>
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="短信中必须包含的地址关键词"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/text_caption" />
+
+                <TextView
+                    android:id="@+id/btnAddAddressRule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:onClick="onAddAddressRule"
+                    android:paddingStart="@dimen/space_2"
+                    android:paddingEnd="@dimen/space_2"
+                    android:text="添加"
+                    android:textColor="@color/color_brand_strong"
+                    android:textSize="@dimen/text_body_secondary"
+                    android:textStyle="bold" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
-        <androidx.cardview.widget.CardView
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_marginEnd="@dimen/space_3"
+                android:background="@color/color_divider" />
+
+            <ListView
+                android:id="@+id/lv_address_rules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@color/color_divider"
+                android:dividerHeight="1dp"
+                android:paddingTop="@dimen/space_1"
+                android:paddingBottom="@dimen/space_1"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/tv_address_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="@dimen/space_4"
+                android:paddingBottom="@dimen/space_4"
+                android:text="还没有地址规则"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- ============ 快递公司规则 ============ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_marginBottom="@dimen/space_2"
+            android:text="快递公司规则"
+            android:textColor="@color/color_text_tertiary"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@color/color_surface"
-            app:cardCornerRadius="@dimen/radius_card"
-            app:cardElevation="4dp">
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_card_surface"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+
             <LinearLayout
-                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:background="?attr/selectableItemBackground"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
-                    <TextView
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/color_text_primary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="快递公司规则"
-                        android:layout_weight="1"/>
-                    <LinearLayout
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <Button
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/color_on_brand"
-                            android:id="@+id/btnAddCompanyRule"
-                            android:background="@drawable/bg_button_primary"
-                            android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:text="添加规则"
-                            android:onClick="onAddCompanyRule"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"/>
-                        <Button
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/color_text_primary"
-                            android:id="@+id/btnDeleteCompanyRule"
-                            android:background="@drawable/bg_button_ghost"
-                            android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:text="删除规则"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
-                </LinearLayout>
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_2">
+
                 <TextView
-                    android:textSize="14sp"
-                    android:textColor="@color/brand_700"
-                    android:background="@color/color_surface_alt"
-                    android:padding="12dp"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="如果快递公司是小众公司，可以把取件短信中的公司名字添加进来，用于接收解析"/>
-                <ListView
-                    android:id="@+id/lv_company_rules"
-                    android:background="@color/color_surface"
-                    android:layout_width="match_parent"
-                    android:layout_height="150dp"
-                    android:divider="@color/list_divider"
-                    android:dividerHeight="1dp"/>
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="小众快递公司名，用于识别"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/text_caption" />
+
+                <TextView
+                    android:id="@+id/btnAddCompanyRule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:onClick="onAddCompanyRule"
+                    android:paddingStart="@dimen/space_2"
+                    android:paddingEnd="@dimen/space_2"
+                    android:text="添加"
+                    android:textColor="@color/color_brand_strong"
+                    android:textSize="@dimen/text_body_secondary"
+                    android:textStyle="bold" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
-        <FrameLayout
-            android:id="@+id/ad_container"
-            android:background="@color/color_surface_alt"
-            android:visibility="gone"
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_marginEnd="@dimen/space_3"
+                android:background="@color/color_divider" />
+
+            <ListView
+                android:id="@+id/lv_company_rules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@color/color_divider"
+                android:dividerHeight="1dp"
+                android:paddingTop="@dimen/space_1"
+                android:paddingBottom="@dimen/space_1"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/tv_company_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="@dimen/space_4"
+                android:paddingBottom="@dimen/space_4"
+                android:text="还没有快递公司规则"
+                android:textColor="@color/color_text_tertiary"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <!-- 底部：删除已选规则（两组共用，规则类型由选中项决定） -->
+        <TextView
+            android:id="@+id/btnDeleteSelectedRule"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:minHeight="150dp"/>
+            android:layout_height="44dp"
+            android:layout_marginStart="@dimen/page_margin"
+            android:layout_marginTop="@dimen/space_5"
+            android:layout_marginEnd="@dimen/page_margin"
+            android:background="@drawable/bg_button_ghost"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:onClick="onDeleteSelectedRule"
+            android:text="删除选中规则"
+            android:textColor="@color/color_danger"
+            android:textSize="@dimen/text_body_secondary"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>

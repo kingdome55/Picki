@@ -22,6 +22,7 @@ import com.sidutech.express.database.ExpressDbHelper;
 import com.sidutech.express.manager.BannerManager;
 import com.sidutech.express.util.SharedPreferencesUtil;
 import com.sidutech.express.util.UserInfoUtil;
+import com.sidutech.express.util.ViewUtil;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -33,8 +34,6 @@ public class CorrectionRulesActivity extends AppCompatActivity {
     private RuleAdapter addressAdapter;
     private List<String> addressRules;
     private BannerManager bannerManager;
-    private Button btnDeleteAddressRule;
-    private Button btnDeleteCompanyRule;
     private RuleAdapter companyAdapter;
     private List<String> companyRules;
     private ListView lvAddressRules;
@@ -48,28 +47,32 @@ public class CorrectionRulesActivity extends AppCompatActivity {
         setContentView(R.layout.activity_correction_rules);
         this.lvAddressRules = (ListView) findViewById(R.id.lv_address_rules);
         this.lvCompanyRules = (ListView) findViewById(R.id.lv_company_rules);
-        this.btnDeleteAddressRule = (Button) findViewById(R.id.btnDeleteAddressRule);
-        this.btnDeleteCompanyRule = (Button) findViewById(R.id.btnDeleteCompanyRule);
-        this.btnDeleteAddressRule.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                CorrectionRulesActivity.this.m127lambda$onCreate$0$comsidutechexpressCorrectionRulesActivity(view);
-            }
-        });
-        this.btnDeleteCompanyRule.setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                CorrectionRulesActivity.this.m128lambda$onCreate$1$comsidutechexpressCorrectionRulesActivity(view);
-            }
-        });
         loadRules();
+        this.lvAddressRules.setEmptyView(findViewById(R.id.tv_address_empty));
+        this.lvCompanyRules.setEmptyView(findViewById(R.id.tv_company_empty));
         setupListSelection();
+        this.lvAddressRules.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                CorrectionRulesActivity.this.resizeAllLists();
+            }
+        });
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.CorrectionRulesActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 CorrectionRulesActivity.this.m129lambda$onCreate$2$comsidutechexpressCorrectionRulesActivity(view);
             }
         });
+    }
+
+    /** 列表高度跟随内容撑开（ListView 在 ScrollView 里 wrap_content 只会显示一行） */
+    private void resizeList(ListView listView) {
+        ViewUtil.resizeListView(listView);
+    }
+
+    private void resizeAllLists() {
+        resizeList(this.lvAddressRules);
+        resizeList(this.lvCompanyRules);
     }
 
     /* JADX INFO: renamed from: lambda$onCreate$0$com-sidutech-express-CorrectionRulesActivity, reason: not valid java name */
@@ -200,6 +203,9 @@ public class CorrectionRulesActivity extends AppCompatActivity {
             this.companyAdapter.notifyDataSetChanged();
         }
         applyRulesToDatabase();
+        this.addressAdapter.clearSelection();
+        this.companyAdapter.clearSelection();
+        resizeAllLists();
         this.currentSelectedType = null;
         this.currentSelectedPosition = -1;
     }
@@ -247,15 +253,21 @@ public class CorrectionRulesActivity extends AppCompatActivity {
     }
 
     public void onAddAddressRule(View view) {
-        if (!SharedPreferencesUtil.checkRuleLimitLocally(this, true)) {
-            Toast.makeText(this, "非会员最多只能保存2条地址规则", 0).show();
-        } else {
-            showAddRuleDialog(true);
-        }
+        showAddRuleDialog(true);
     }
 
     public void onAddCompanyRule(View view) {
         showAddRuleDialog(false);
+    }
+
+    /** 删除当前选中项，类型由选中行决定 */
+    public void onDeleteSelectedRule(View view) {
+        String type = this.currentSelectedType;
+        if (type == null || this.currentSelectedPosition == -1) {
+            Toast.makeText(this, "请先选择要删除的规则", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        deleteSelectedRule(type);
     }
 
     private void showAddRuleDialog(final boolean isAddressRule) {
@@ -288,6 +300,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
                 this.companyAdapter.notifyDataSetChanged();
             }
             applyRulesToDatabase();
+            resizeAllLists();
             return;
         }
         Toast.makeText(this, "规则不能为空", 0).show();
@@ -318,6 +331,7 @@ public class CorrectionRulesActivity extends AppCompatActivity {
             RadioButton radioButton = (RadioButton) convertView.findViewById(R.id.radioButton);
             textView.setText(item);
             radioButton.setChecked(position == this.selectedPosition);
+            convertView.setActivated(position == this.selectedPosition);
             return convertView;
         }
 

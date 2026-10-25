@@ -33,6 +33,12 @@ public class SettingsMenuActivity extends AppCompatActivity {
         });
         ListView listView = (ListView) findViewById(R.id.lv_settings);
         listView.setAdapter((ListAdapter) new SettingsAdapter());
+        listView.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                com.sidutech.express.util.ViewUtil.resizeListView((ListView) findViewById(R.id.lv_settings));
+            }
+        });
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sidutech.express.SettingsMenuActivity$$ExternalSyntheticLambda1
             @Override // android.widget.AdapterView.OnItemClickListener
             public final void onItemClick(AdapterView adapterView, View view, int i, long j) {

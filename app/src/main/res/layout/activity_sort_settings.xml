@@ -1,72 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  排序设置（重构）
+  · 标题区全幅 48dp（原来标题用 marginStart=40dp 硬推，视觉上「<」错位）
+  · 三个单选装进一张白卡 + 发丝分割线，不再裸排
+  · 说明改为淡金说明条；去掉「会员专属」字样
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:paddingStart="@dimen/page_margin"
-    android:paddingTop="0dp"
-    android:paddingEnd="@dimen/page_margin"
-    android:paddingBottom="@dimen/page_margin"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <RelativeLayout
-        android:background="@color/color_bg"
+    android:layout_height="match_parent"
+    android:background="@color/color_bg"
+    android:orientation="vertical">
+
+    <!-- 标题区 -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp">
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_2"
+        android:paddingEnd="@dimen/page_margin">
+
         <ImageButton
             android:id="@+id/btn_back"
-            android:background="@drawable/ripple_circle"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:scaleType="centerInside"
+            android:background="@drawable/ripple_circle"
             android:contentDescription="返回"
-            app:tint="@color/color_text_primary"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_back"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="16dp"/>
+            app:tint="@color/color_text_primary" />
+
         <TextView
-            style="@style/Widget.App.PageTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_3"
+            android:layout_weight="1"
             android:text="排序设置"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="40dp"/>
-    </RelativeLayout>
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_h2"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 分组标题 -->
     <TextView
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="待取件页面排序方式"/>
-    <RadioGroup
-        android:id="@+id/rg_sort_order"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp">
-        <RadioButton
-            android:textSize="14sp"
-            android:id="@+id/rb_default"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="默认（按日期倒序）"/>
-        <RadioButton
-            android:textSize="14sp"
-            android:id="@+id/rb_pickup_code_asc"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="取件码升序"/>
-        <RadioButton
-            android:textSize="14sp"
-            android:id="@+id/rb_pickup_code_desc"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="取件码降序"/>
-    </RadioGroup>
-    <TextView
-        android:textSize="12sp"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginTop="@dimen/space_1"
+        android:layout_marginBottom="@dimen/space_2"
+        android:text="待取件页排序方式"
         android:textColor="@color/color_text_tertiary"
+        android:textSize="@dimen/text_caption"
+        android:textStyle="bold" />
+
+    <!-- 选项卡片 -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="注：取件码排序为会员专属功能,设置完后会按照设置的顺序作为默认排序"/>
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:background="@drawable/bg_card_surface"
+        android:clipToOutline="true"
+        android:orientation="vertical">
+
+        <RadioGroup
+            android:id="@+id/rg_sort_order"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@null"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rb_default"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/tint_rule_radio"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_3"
+                android:text="默认（按日期倒序）"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_body_secondary" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_marginEnd="@dimen/space_3"
+                android:background="@color/color_divider" />
+
+            <RadioButton
+                android:id="@+id/rb_pickup_code_asc"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/tint_rule_radio"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_3"
+                android:text="取件码升序"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_body_secondary" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_marginEnd="@dimen/space_3"
+                android:background="@color/color_divider" />
+
+            <RadioButton
+                android:id="@+id/rb_pickup_code_desc"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/tint_rule_radio"
+                android:paddingStart="@dimen/space_3"
+                android:paddingEnd="@dimen/space_3"
+                android:text="取件码降序"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/text_body_secondary" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <!-- 说明条 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginTop="@dimen/space_3"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:background="@drawable/bg_info_card"
+        android:lineSpacingExtra="2dp"
+        android:paddingStart="@dimen/space_3"
+        android:paddingTop="10dp"
+        android:paddingEnd="@dimen/space_3"
+        android:paddingBottom="10dp"
+        android:text="设置后立即生效，并作为待取件页的默认排序。"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/text_caption" />
 </LinearLayout>

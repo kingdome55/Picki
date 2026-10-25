@@ -403,17 +403,13 @@ public class ExpressItemDao {
     }
 
     public boolean canSignMoreItems(int selectedCount) {
-        int todaySignedCount = getTodaySignedCount();
-        boolean z = todaySignedCount + selectedCount <= 3;
-        Log.d("ExpressItemDao", "今日已签收: " + todaySignedCount + ", 尝试签收: " + selectedCount + ", 是否允许: " + z);
-        return z;
+        // 会员体系已关闭：取消「每日 3 件」限制
+        return true;
     }
 
     public boolean canSignTotalItems(int selectedCount) {
-        int signedCount = getSignedCount();
-        boolean z = signedCount + selectedCount <= 50;
-        Log.d("ExpressItemDao", "已签收: " + signedCount + ", 尝试签收: " + selectedCount + ", 是否允许: " + z);
-        return z;
+        // 会员体系已关闭：取消「累计 50 件」限制
+        return true;
     }
 
     public int getSignedCount() {

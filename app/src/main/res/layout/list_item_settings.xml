@@ -1,25 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 设置菜单行：30dp 淡金图标底 + 标题 + 右箭头 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:minHeight="56dp"
-    android:paddingStart="@dimen/page_margin"
-    android:paddingTop="@dimen/space_2"
-    android:paddingEnd="@dimen/page_margin"
-    android:paddingBottom="@dimen/space_2"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <ImageView
-        android:id="@+id/iv_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:src="@drawable/ic_customize"
-        android:layout_marginEnd="16dp"/>
+    android:paddingStart="@dimen/space_3"
+    android:paddingEnd="@dimen/space_3">
+
+    <FrameLayout
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/bg_icon_tile">
+
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_customize"
+            app:tint="@color/color_brand_strong" />
+    </FrameLayout>
+
     <TextView
-        android:textSize="16sp"
-        android:textColor="@color/color_text_primary"
         android:id="@+id/tv_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"/>
+        android:layout_marginStart="@dimen/space_3"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body_secondary" />
+
+    <ImageView
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_chevron_right" />
 </LinearLayout>

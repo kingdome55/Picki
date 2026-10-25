@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 通用 WebView 页（协议 / 隐私 / FAQ / 桌面小组件）：标题区统一为 48dp 全幅 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <RelativeLayout
+    android:layout_height="match_parent"
+    android:background="@color/color_bg">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/space_2"
+        android:paddingEnd="@dimen/page_margin"
         android:background="@color/color_bg"
         android:layout_width="match_parent"
         android:layout_height="48dp">
@@ -14,20 +20,17 @@
             android:background="@drawable/ripple_circle"
             android:scaleType="centerInside"
             android:contentDescription="返回"
-            android:src="@drawable/ic_back"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/page_margin"/>
+            android:src="@drawable/ic_back"/>
         <TextView
             android:id="@+id/tvTitle"
             style="@style/Widget.App.PageTitle"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="60dp"
-            android:layout_marginEnd="@dimen/page_margin"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/space_3"
             android:ellipsize="end"
             android:maxLines="1"/>
-    </RelativeLayout>
+    </LinearLayout>
     <WebView
         android:id="@+id/webView"
         android:layout_width="match_parent"

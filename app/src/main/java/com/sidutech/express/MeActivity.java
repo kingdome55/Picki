@@ -532,7 +532,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
 
     /* JADX INFO: renamed from: lambda$initViews$14$com-sidutech-express-MeActivity, reason: not valid java name */
     /* synthetic */ void m233lambda$initViews$14$comsidutechexpressMeActivity(View view) {
-        if (LocalModeManager.isLocalMode(this)) {
+        if (false && LocalModeManager.isLocalMode(this)) {
             Toast.makeText(this, "请先关闭本地模式，开启会员后再开启本地模式", 0).show();
         } else if (TextUtils.isEmpty(UserIdUtil.getOpenId(this))) {
             Toast.makeText(this, "请先登录", 0).show();
@@ -548,7 +548,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
 
     /* JADX INFO: renamed from: lambda$initViews$16$com-sidutech-express-MeActivity, reason: not valid java name */
     /* synthetic */ void m235lambda$initViews$16$comsidutechexpressMeActivity(View view) {
-        if (LocalModeManager.isLocalMode(this)) {
+        if (false && LocalModeManager.isLocalMode(this)) {
             Toast.makeText(this, "请先关闭本地模式后检查更新", 0).show();
         } else {
             checkVersion();
@@ -557,7 +557,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
 
     /* JADX INFO: renamed from: lambda$initViews$17$com-sidutech-express-MeActivity, reason: not valid java name */
     /* synthetic */ void m236lambda$initViews$17$comsidutechexpressMeActivity(View view) {
-        if (LocalModeManager.isLocalMode(this)) {
+        if (false && LocalModeManager.isLocalMode(this)) {
             Toast.makeText(this, "请先关闭本地模式，添加组件完成后再开启本地模式", 0).show();
         } else {
             openWebView(Constant.WIDGET_URL, "桌面小部件");
@@ -848,18 +848,14 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
     }
 
     private void openXiaohongshuActivity() {
-        try {
-            startActivity(new Intent("android.intent.action.VIEW", Uri.parse("xhsdiscover://user/67d42105000000000e01f2fc")));
-        } catch (Exception unused) {
-            startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://www.xiaohongshu.com/user/profile/67d42105000000000e01f2fc?xsec_token=YBeoJWmgo8vVI3z6NJYw7WsPHveATMZB000b0h1HVPV7o%3D&xsec_source=app_share&xhsshare=CopyLink&shareRedId=OD1GNDU2ND42NzUyOTgwNjZIOThKN0xM&apptime=1763094313&share_id=13424eddd42c4794a06bc9ecd24f9022")));
-        }
-        startActivity(new Intent("android.intent.action.VIEW", Uri.parse("xhsdiscover://user/5cf4841700000000170367b0")));
+        // 原开发者小红书引流入口已下线，不再跳转
+        Toast.makeText(this, "该功能已下线", Toast.LENGTH_SHORT).show();
     }
 
     private void shareAppToFriend() {
         Intent intent = new Intent("android.intent.action.SEND");
         intent.setType("text/plain");
-        intent.putExtra("android.intent.extra.TEXT", "取取App，告别取快递翻短信\n\n从安卓应用市场搜索“取取”下载(华为，小米，荣耀，oppo，vivo，三星，应用宝)\n\n或者从以下链接下载：https://www.pgyer.com/qujiantixing");
+        intent.putExtra("android.intent.extra.TEXT", "取取 · 告别取快递翻短信\n\n待取件、取件码、身份码一站搞定，开箱即用、全部免费。");
         intent.putExtra("android.intent.extra.SUBJECT", "分享应用");
         startActivity(Intent.createChooser(intent, "分享到"));
     }
@@ -1281,7 +1277,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         Glide.with((FragmentActivity) this).load(avatar).circleCrop().into(this.iv_login);
         this.tvUsername.setText(this.username);
         this.tvLoginPrompt.setText("免费用户");
-        this.btnLogout.setVisibility(0);
+        this.btnLogout.setVisibility(8);
         this.btnBecomeSVip.setText("立即开通");
         if ("travel".equals(wxLoginRes.getPlanType())) {
             this.tvExpiration.setVisibility(8);
@@ -1328,7 +1324,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             String string2 = sharedPreferences.getString("end_date", "");
             String string3 = sharedPreferences.getString("secretKey", "");
             this.tvUsername.setText(this.username);
-            this.btnLogout.setVisibility(0);
+            this.btnLogout.setVisibility(8);
             this.btnBecomeSVip.setText("立即开通");
             if (!string.isEmpty()) {
                 Glide.with((FragmentActivity) this).load(string).circleCrop().into(this.iv_login);

@@ -382,11 +382,7 @@ public class SelfMarkManager {
     }
 
     private void handlePunchAction() {
-        if (!SessionManager.isLogIn(this.context.getSharedPreferences("config", 0))) {
-            this.context.startActivity(new Intent(this.context, (Class<?>) MeActivity.class));
-            Toast.makeText(this.context, "请先登录", 0).show();
-            return;
-        }
+        // 登录限制已取消：无需登录即可自助标记
         if (this.selectedDay == null) {
             Toast.makeText(this.context, "请先选择日期", 0).show();
             return;
@@ -736,8 +732,8 @@ public class SelfMarkManager {
         SharedPreferences sharedPreferences = this.context.getSharedPreferences("config", 0);
         String string = sharedPreferences.getString("openid", "");
         if (!SessionManager.isLogIn(sharedPreferences)) {
-            this.context.startActivity(new Intent(this.context, (Class<?>) MeActivity.class));
-            Toast.makeText(this.context, "请先登录", 0).show();
+            // 登录限制已取消：无账号时直接使用本地数据，不弹登录
+            Toast.makeText(this.context, "当前为本地模式，已使用本地记录", Toast.LENGTH_SHORT).show();
         } else {
             GetMarkTimeReq getMarkTimeReq = new GetMarkTimeReq();
             getMarkTimeReq.setUserId(string);

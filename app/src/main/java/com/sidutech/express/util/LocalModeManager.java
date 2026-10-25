@@ -55,25 +55,13 @@ public class LocalModeManager {
         context.getSharedPreferences(PREFS_NAME, 0).edit().putBoolean(KEY_LOCAL_MODE, enabled).apply();
     }
 
+    /** 本地模式已不再拦截任何功能，恒返回 false */
     public static boolean checkAndNotify(Context context) {
-        if (!isLocalMode(context)) {
-            return false;
-        }
-        Iterator<OnLocalModeListener> it = listeners.iterator();
-        while (it.hasNext()) {
-            it.next().onLocalModeBlocked();
-        }
-        return true;
+        return false;
     }
 
+    /** 本地模式已不再拦截任何功能，恒返回 false */
     public static boolean checkAndNotify() {
-        if (!isLocalMode()) {
-            return false;
-        }
-        Iterator<OnLocalModeListener> it = listeners.iterator();
-        while (it.hasNext()) {
-            it.next().onLocalModeBlocked();
-        }
-        return true;
+        return false;
     }
 }

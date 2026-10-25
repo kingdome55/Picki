@@ -15,12 +15,14 @@ public class Constant {
     public static String banner_300_150_code_id = "103670465";
     public static String banner_app_id = "5735536";
     public static String banner_code_id = "103738826";
-    public static String getmember = "https://sidutech.online/vip/express/getmember.html";
-    public static String memberAgreement = "https://sidutech.online/vip/express/memberagree.html";
-    public static String memberLevel = "https://sidutech.online/vip/express/memberLevel.html";
+    // 会员体系已关闭：相关远程页统一下线，避免残留原开发者域名
+    public static String getmember = "file:///android_asset/legal/agreement.html";
+    public static String memberAgreement = "file:///android_asset/legal/agreement.html";
+    public static String memberLevel = "file:///android_asset/legal/faq.html";
     public static Set<String> openIdSet = new HashSet();
     public static String policy = "file:///android_asset/legal/privacy.html";
     public static String root = "root";
     public static String secretKey = "12345";
-    public static String xiaohongshuActivity = "https://xhslink.com/m/8ObBsTqOT0j";
+    // 原开发者的小红书引流链接已失效，置空后相关入口不再跳转
+    public static String xiaohongshuActivity = "";
 }

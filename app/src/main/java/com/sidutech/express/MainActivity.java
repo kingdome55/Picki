@@ -784,7 +784,7 @@ public class MainActivity extends AppCompatActivity {
 
         /* JADX INFO: renamed from: lambda$onNotLoggedIn$1$com-sidutech-express-MainActivity$6, reason: not valid java name */
         /* synthetic */ void m218lambda$onNotLoggedIn$1$comsidutechexpressMainActivity$6() {
-            MainActivity.this.showLoginDialog();
+            // 登录限制已取消：不再弹登录框
         }
 
         @Override // com.sidutech.express.util.SignHelper.SignCallback

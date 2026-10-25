@@ -949,6 +949,7 @@
                 android:id="@+id/tvFeedback"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
+                android:visibility="gone"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
@@ -1119,6 +1120,7 @@
                 android:id="@+id/tvDeleteAccount"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
+                android:visibility="gone"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
@@ -1161,7 +1163,7 @@
         </LinearLayout>
 
 
-        <!-- 底部 -->
+        <!-- 账号体系已移除：退出登录入口永久隐藏 -->
         <TextView
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
@@ -1175,7 +1177,8 @@
             android:gravity="center"
             android:text="退出登录"
             android:textColor="@color/color_text_secondary"
-            android:textSize="@dimen/text_body_secondary" />
+            android:textSize="@dimen/text_body_secondary"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"

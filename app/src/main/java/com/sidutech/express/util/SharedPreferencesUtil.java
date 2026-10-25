@@ -284,10 +284,7 @@ public class SharedPreferencesUtil {
     }
 
     public static boolean checkRuleLimitLocally(Context context, boolean isAddressRule) {
-        if (UserInfoUtil.isValidVip(context)) {
-            return true;
-        }
-        return (isAddressRule ? getAddressRules(context) : getCompanyRules(context)).size() < 2;
+        return true;
     }
 
     public static void setShowSortButton(Context context, boolean show) {

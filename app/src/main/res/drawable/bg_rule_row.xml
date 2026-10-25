@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 规则行：选中时整行淡金高亮 + 单选钮变品牌色 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/color_brand_tint_strong">
+    <item>
+        <selector>
+            <item android:state_activated="true" android:drawable="@color/color_brand_tint" />
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</ripple>
