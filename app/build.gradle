@@ -23,6 +23,22 @@ if (hasNonAsciiPath) {
     logger.lifecycle("[takeit] 检测到非 ASCII 工程路径，构建目录重定向到 ${layout.buildDirectory.get().asFile}")
 }
 
+// ---------------------------------------------------------------------------
+// 签名配置外置（安全基线 P0）
+//
+// 口令不再写死在版本库里：优先读 keystore/keystore.properties（已 gitignore），
+// 文件缺失时回退到环境变量，方便 CI / 无密钥环境构建。
+// ---------------------------------------------------------------------------
+def keystorePropsFile = rootProject.file('keystore/keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def ksStoreFile = keystoreProps.getProperty('storeFile') ?: 'keystore/m0-release.jks'
+def ksStorePass = keystoreProps.getProperty('storePassword') ?: System.getenv('TAKEIT_STORE_PASS')
+def ksKeyAlias = keystoreProps.getProperty('keyAlias') ?: 'takeit'
+def ksKeyPass = keystoreProps.getProperty('keyPassword') ?: System.getenv('TAKEIT_KEY_PASS')
+
 android {
     namespace 'com.sidutech.express'
     compileSdk 35
@@ -37,15 +53,18 @@ android {
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         resConfigs "zh", "en"
+
+        // 后端域名集中管理（安全基线 P0）：迁移自有后端时只改这一行，代码零改动
+        buildConfigField "String", "API_HOST", "\"https://sidutech.online\""
     }
 
     signingConfigs {
-        // M0 阶段使用本机调试签名；正式签名需在拿到原 keystore 后替换（见 M0 报告"签名"章节）
+        // 口令来自 keystore/keystore.properties（不入库）或环境变量
         release {
-            storeFile file("$rootDir/keystore/m0-release.jks")
-            storePassword "takeit2026"
-            keyAlias "takeit"
-            keyPassword "takeit2026"
+            storeFile rootProject.file(ksStoreFile)
+            storePassword ksStorePass
+            keyAlias ksKeyAlias
+            keyPassword ksKeyPass
         }
     }
 
@@ -55,8 +74,9 @@ android {
             minifyEnabled false
         }
         release {
-            minifyEnabled false
-            shrinkResources false
+            // 安全基线 P0：必须开启混淆与资源裁剪，否则 APK 等同开源
+            minifyEnabled true
+            shrinkResources true
             signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

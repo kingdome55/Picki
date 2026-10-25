@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  资源裁剪保护名单（安全基线 P0）
+  这些资源只在运行时按 id / 字符串间接使用，静态分析追踪不到，
+  开启 shrinkResources 后必须显式保留，否则会「装完看起来正常，用到才崩」。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@layout/widget_express,@layout/item_widget_express,@drawable/widget_style_*,@mipmap/ic_shortcut_*,@xml/widget_info,@xml/shortcuts,@mipmap/ic_launcher,@mipmap/ic_launcher_round,@mipmap/ic_launcher_foreground,@drawable/ic_launcher_background" />

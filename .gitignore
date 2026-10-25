@@ -11,5 +11,7 @@ captures/
 *.aab
 keystore/*.jks
 keystore/*.keystore
+# 签名口令外置文件（安全基线 P0：口令不允许入库）
+keystore/keystore.properties
 *.log
 err*.txt

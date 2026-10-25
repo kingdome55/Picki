@@ -1,8 +1,14 @@
 package com.sidutech.express.util;
 
+import com.sidutech.express.BuildConfig;
+
 /* JADX INFO: loaded from: classes2.dex */
 public class URL {
-    public static String web = "https://sidutech.online";
+    /**
+     * 后端根域名来自 BuildConfig.API_HOST（见 app/build.gradle 的 buildConfigField）。
+     * 迁移自有后端时只改 build.gradle 一行，本文件无需改动。
+     */
+    public static String web = BuildConfig.API_HOST;
     public static String FEEDBACK = web + "/vip/api/feedback";
     public static String WECHAT_LOGIN = web + "/vip/api/wechat/login";
     public static String GET_PRICE_LIST = web + "/vip/api/price/rename";
