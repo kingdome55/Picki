@@ -121,6 +121,13 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
         setupBottomNav();
         applyEntryChrome();
         bindStats();
+        // 登录入口已关闭：点头像不再弹登录，改为一次说明性提示
+        findViewById(R.id.userInfoSection).setOnClickListener(new View.OnClickListener() {
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                Toast.makeText(MeActivity.this, "全部功能已免费开放，无需登录", Toast.LENGTH_SHORT).show();
+            }
+        });
         TextView footer = (TextView) findViewById(R.id.tv_footer_version);
         if (footer != null) {
             footer.setText("v" + getVersionName() + " · 用户协议 · 隐私政策");
@@ -167,7 +174,7 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
             TextView quota = (TextView) findViewById(R.id.tv_stat_quota);
             if (quota != null) {
                 int left = MonthlyQuotaDao.getInstance(this).getRemainingQuota();
-                quota.setText(left + " 次");
+                quota.setText(left < 0 ? "不限" : (left + " 次"));
             }
         } catch (Exception e) {
             Log.e("MeActivity", "读取剩余额度失败", e);

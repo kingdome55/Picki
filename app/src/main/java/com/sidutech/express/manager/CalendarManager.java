@@ -296,11 +296,7 @@ public class CalendarManager {
         if (day == null) {
             return;
         }
-        if (!SessionManager.isLogIn(this.context.getSharedPreferences("config", 0))) {
-            this.context.startActivity(new Intent(this.context, (Class<?>) MeActivity.class));
-            Toast.makeText(this.context, "请先登录", 0).show();
-            return;
-        }
+        // 登录限制已取消：直接查看当日快递
         String str = this.queryDateFormat.format(day.getCalendar().getTime());
         try {
             Map<String, List<ExpressItem>> map = this.expressData;

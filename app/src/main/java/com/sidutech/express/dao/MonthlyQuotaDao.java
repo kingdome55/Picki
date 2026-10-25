@@ -68,10 +68,18 @@ public class MonthlyQuotaDao {
     }
 
     public boolean canSignMore(int selectedCount) {
+        // 额度限制已取消
+        if (true) {
+            return true;
+        }
         return getRemainingQuota() >= selectedCount;
     }
 
     public int getRemainingQuota() {
+        // 额度限制已取消，返回 -1 表示不限（UI 层据此显示"不限"）
+        if (true) {
+            return -1;
+        }
         Cursor cursorRawQuery = null;
         try {
             cursorRawQuery = this.dbHelper.getReadableDatabase().rawQuery("SELECT total_quota, signed_count FROM monthly_quota WHERE user_id = ? AND year_month = ?", new String[]{getUserId(), getCurrentYearMonth()});

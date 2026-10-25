@@ -8,6 +8,10 @@ import java.time.format.DateTimeFormatter;
 /* JADX INFO: loaded from: classes2.dex */
 public class VipUtil {
     public static boolean isVipExpired(Context context) {
+        // 会员体系已关闭：不再判定过期（小组件全部风格免费可用）
+        if (true) {
+            return false;
+        }
         String string = context.getSharedPreferences("config", 0).getString("end_date", null);
         if (string == null) {
             return true;

@@ -730,10 +730,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void confirmSignSelected() {
-        if (!SessionManager.isLogIn(this.preferences)) {
-            showLoginDialog();
-            return;
-        }
+        // 登录限制已取消：未登录也可签收
         ArrayList arrayList = new ArrayList();
         Iterator<AddressGroup> it = this.addressGroups.iterator();
         while (it.hasNext()) {

@@ -28,14 +28,8 @@ public class SignHelper {
     }
 
     public static int checkSignEligibility(Context context, int signCount) {
-        boolean z = true;
-        if (!SessionManager.isLogIn(context.getSharedPreferences("config", 0))) {
-            return 1;
-        }
-        if (!UserInfoUtil.isValidVip(context) && !UserInfoUtil.isValidUltra(context)) {
-            z = false;
-        }
-        return (z || UserInfoUtil.isEndDateValid(context) || MonthlyQuotaDao.getInstance(context).canSignMore(signCount)) ? 0 : 2;
+        // 登录与额度限制已取消：0 = 可签收
+        return 0;
     }
 
     public static void signExpress(final Context context, final List<Long> itemIds, final SignCallback callback) {
@@ -98,14 +92,7 @@ public class SignHelper {
 
     static /* synthetic */ void lambda$signExpressFromWidget$1(Context context, long j) {
         try {
-            if (!SessionManager.isLogIn(context.getSharedPreferences("config", 0))) {
-                OutPutUtil.writeLogToFile(context, "SignHelper: 卡片签收失败 - 未登录, itemId: " + j);
-                return;
-            }
-            if (!(UserInfoUtil.isValidVip(context) || UserInfoUtil.isValidUltra(context))) {
-                OutPutUtil.writeLogToFile(context, "SignHelper: 卡片签收失败 - 非会员或会员已过期, itemId: " + j);
-                return;
-            }
+            // 登录与会员限制已取消：桌面小组件直接签收
             ExpressItemDao.getInstance(context).updateItemReceivedStatus(j, true);
             OutPutUtil.writeLogToFile(context, "SignHelper: 卡片签收成功, itemId: " + j);
             ExpressWidgetProvider.updateAllWidgets(context);

@@ -60,7 +60,8 @@ public class UserInfoUtil {
     }
 
     public static boolean isValidVip(Context context) {
-        return isVipUser(context) && isEndDateValid(context);
+        // 会员体系已关闭：所有功能免费开放
+        return true;
     }
 
     public static boolean isUltraVipUser(Context context) {
@@ -75,11 +76,8 @@ public class UserInfoUtil {
     }
 
     public static boolean isValidUltra(Context context) {
-        try {
-            return isUltraVipUser(context) && isEndDateValid(context);
-        } catch (Exception unused) {
-            return false;
-        }
+        // 会员体系已关闭：所有功能免费开放
+        return true;
     }
 
     public static boolean isPermanentMember(Context context) {
@@ -104,6 +102,10 @@ public class UserInfoUtil {
     }
 
     public static boolean isEndDateValid(Context context) {
+        // 会员体系已关闭：不再校验到期时间
+        if (true) {
+            return true;
+        }
         String strDecrypt;
         String string = context.getSharedPreferences(PREF_CONFIG, 0).getString("end_date", null);
         if (string != null && (strDecrypt = EncrUtil.decrypt(string, Constant.secretKey)) != null && !strDecrypt.isEmpty()) {
