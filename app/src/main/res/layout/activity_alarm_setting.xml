@@ -1,70 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:background="@color/color_bg"
-    android:padding="0dp"
+<!--
+  提醒设置（重构）
+  · 标题区全幅 48dp + 32dp 圆钮返回，标题垂直居中（原来返回键与标题不在一条基线上）
+  · 七天列表装进一张白卡（16dp 圆角），不再是"卡片里再套一张卡"
+  · 底部说明改为淡金说明条，点击可跳系统设置（代码里已绑定 btnBack 之外无新增 id）
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <androidx.cardview.widget.CardView
+    android:layout_height="match_parent"
+    android:background="@color/color_bg"
+    android:orientation="vertical">
+
+    <!-- 标题区 -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardBackgroundColor="@color/color_surface"
-        app:cardCornerRadius="@dimen/radius_card"
-        app:cardElevation="0dp"
-        app:cardUseCompatPadding="true">
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <RelativeLayout
-                android:background="@color/color_surface"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
-                <TextView
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/color_text_primary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="提醒设置"
-                    android:layout_alignParentStart="true"
-            android:layout_marginStart="40dp"/>
-                <ImageButton
-                    android:id="@+id/btnBack"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_back"
-                    android:scaleType="center"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"/>
-            </RelativeLayout>
-            <View
-                android:background="@color/color_divider"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="16dp"/>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_alarm_settings"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:scrollbars="none"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_2"
+        android:paddingEnd="@dimen/page_margin">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/ripple_circle"
+            android:contentDescription="返回"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_back"
+            app:tint="@color/color_text_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_3"
+            android:layout_weight="1"
+            android:text="提醒设置"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_h2"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 分组标题 -->
     <TextView
-        android:textSize="12sp"
-        android:textColor="@color/color_text_secondary"
-        android:gravity="center"
-        android:padding="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginTop="@dimen/space_1"
+        android:layout_marginBottom="@dimen/space_2"
+        android:text="每日提醒时间"
+        android:textColor="@color/color_text_tertiary"
+        android:textSize="@dimen/text_caption"
+        android:textStyle="bold" />
+
+    <!-- 七天列表 -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="请开启自启动权限：系统设置→应用管理→取取→自启动"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"/>
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:background="@drawable/bg_card_surface"
+        android:clipToOutline="true"
+        android:orientation="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_alarm_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:scrollbars="none" />
+    </LinearLayout>
+
+    <!-- 说明条 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginTop="@dimen/space_3"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:background="@drawable/bg_info_card"
+        android:lineSpacingExtra="2dp"
+        android:paddingStart="@dimen/space_3"
+        android:paddingTop="10dp"
+        android:paddingEnd="@dimen/space_3"
+        android:paddingBottom="10dp"
+        android:text="系统可能限制后台提醒。若收不到通知，请在「系统设置 → 应用管理 → 取取」中允许自启动与后台活动。"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/text_caption" />
 </LinearLayout>

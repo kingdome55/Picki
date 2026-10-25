@@ -1,24 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="horizontal"
-    android:background="?attr/selectableItemBackground"
-    android:paddingStart="@dimen/page_margin"
-    android:paddingTop="@dimen/space_2"
-    android:paddingEnd="@dimen/page_margin"
-    android:paddingBottom="@dimen/space_2"
+<!-- 站点排序行：序号 + 站点名 + 拖动手柄（56dp，与全站列表行同规格） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="56dp"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/space_4"
+    android:paddingEnd="@dimen/space_4">
+
     <TextView
-        android:textSize="16sp"
-        android:textColor="@color/primary"
+        android:id="@+id/tv_index"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:background="@drawable/bg_tag"
+        android:gravity="center"
+        android:textColor="@color/brand_700"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/tv_address"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"/>
+        android:layout_marginStart="@dimen/space_3"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body_secondary" />
+
     <ImageView
         android:id="@+id/iv_drag"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:contentDescription="拖动排序"
         android:src="@drawable/ic_drag_handle"
-        app:tint="@color/blue"/>
+        app:tint="@color/color_text_disabled" />
 </LinearLayout>

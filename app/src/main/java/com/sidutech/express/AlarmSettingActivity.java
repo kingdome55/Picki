@@ -243,6 +243,13 @@ public class AlarmSettingActivity extends AppCompatActivity {
     }
 
     private void checkBatteryOptimization(final Runnable nextStep) {
+        // 改为页内说明条提示，不再每次进入弹窗打断
+        if (true) {
+            if (nextStep != null) {
+                nextStep.run();
+            }
+            return;
+        }
         if (((PowerManager) getSystemService("power")).isIgnoringBatteryOptimizations(getPackageName())) {
             if (nextStep != null) {
                 nextStep.run();

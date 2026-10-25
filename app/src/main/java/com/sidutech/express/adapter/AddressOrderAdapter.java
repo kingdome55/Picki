@@ -32,6 +32,7 @@ public class AddressOrderAdapter extends RecyclerView.Adapter<AddressOrderAdapte
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.tvAddress.setText(this.addresses.get(position));
+        holder.tvIndex.setText(String.valueOf(position + 1));
         holder.ivDrag.setOnLongClickListener(new View.OnLongClickListener() { // from class: com.sidutech.express.adapter.AddressOrderAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnLongClickListener
             public final boolean onLongClick(View view) {
@@ -62,9 +63,11 @@ public class AddressOrderAdapter extends RecyclerView.Adapter<AddressOrderAdapte
     static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivDrag;
         TextView tvAddress;
+        TextView tvIndex;
 
         ViewHolder(View itemView) {
             super(itemView);
+            this.tvIndex = (TextView) itemView.findViewById(R.id.tv_index);
             this.tvAddress = (TextView) itemView.findViewById(R.id.tv_address);
             this.ivDrag = (ImageView) itemView.findViewById(R.id.iv_drag);
         }

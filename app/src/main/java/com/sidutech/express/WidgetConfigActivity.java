@@ -202,7 +202,8 @@ public class WidgetConfigActivity extends AppCompatActivity {
         } else {
             this.mPreviewQuote.setVisibility(8);
         }
-        this.mVipBadge.setVisibility(0);
+        // 会员体系已关闭：不再显示 VIP 徽标
+        this.mVipBadge.setVisibility(8);
     }
 
     private void trySetXingkaiFont(TextView textView) {

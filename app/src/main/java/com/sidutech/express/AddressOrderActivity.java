@@ -37,7 +37,7 @@ public class AddressOrderActivity extends AppCompatActivity implements AddressOr
         this.recyclerView = recyclerView;
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         loadAddresses();
-        ((Button) findViewById(R.id.btn_save_order)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda2
+        ((TextView) findViewById(R.id.btn_save_order)).setOnClickListener(new View.OnClickListener() { // from class: com.sidutech.express.AddressOrderActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 AddressOrderActivity.this.m115lambda$onCreate$0$comsidutechexpressAddressOrderActivity(view);
@@ -135,13 +135,19 @@ public class AddressOrderActivity extends AppCompatActivity implements AddressOr
         }).attachToRecyclerView(this.recyclerView);
     }
 
+    private boolean saving = false;
+
     private void saveOrder() {
+        if (this.saving) {
+            return;
+        }
+        this.saving = true;
         if (!UserInfoUtil.isValidVip(this) && !UserInfoUtil.isValidUltra(this)) {
             Toast.makeText(this, "只有会员才能自定义站点顺序，请开通会员", 0).show();
             return;
         }
         OrderUtil.saveAddressOrder(this, this.addressList);
-        Toast.makeText(this, "顺序已保存", 0).show();
+        Toast.makeText(this, "顺序已保存", Toast.LENGTH_SHORT).show();
         finish();
     }
 }
