@@ -343,11 +343,7 @@ public class SelfMarkManager {
         if (day == null) {
             return;
         }
-        if (!SessionManager.isLogIn(this.context.getSharedPreferences("config", 0))) {
-            this.context.startActivity(new Intent(this.context, (Class<?>) MeActivity.class));
-            Toast.makeText(this.context, "请先登录", 0).show();
-            return;
-        }
+        // 登录限制已取消
         this.selectedDay = day;
         setupCalendar();
         this.punchContainer.setVisibility(0);

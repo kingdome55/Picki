@@ -128,6 +128,19 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
                 Toast.makeText(MeActivity.this, "全部功能已免费开放，无需登录", Toast.LENGTH_SHORT).show();
             }
         });
+        // 无账号体系：退出登录、注销账户、反馈意见三个入口全部移除
+        View logout = findViewById(R.id.btnLogout);
+        if (logout != null) {
+            logout.setVisibility(View.GONE);
+        }
+        View deleteAccount = findViewById(R.id.tvDeleteAccount);
+        if (deleteAccount != null) {
+            deleteAccount.setVisibility(View.GONE);
+        }
+        View feedback = findViewById(R.id.tvFeedback);
+        if (feedback != null) {
+            feedback.setVisibility(View.GONE);
+        }
         TextView footer = (TextView) findViewById(R.id.tv_footer_version);
         if (footer != null) {
             footer.setText("v" + getVersionName() + " · 用户协议 · 隐私政策");
@@ -409,7 +422,8 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
 
     /* JADX INFO: renamed from: lambda$initViews$0$com-sidutech-express-MeActivity, reason: not valid java name */
     /* synthetic */ void m228lambda$initViews$0$comsidutechexpressMeActivity(SwitchCompat switchCompat, View view) {
-        if (!this.isLoggedIn) {
+        if (false && !this.isLoggedIn) {
+            // 登录限制已取消
             Toast.makeText(this, "请先登录后使用本地模式", 0).show();
             switchCompat.setChecked(false);
         } else {
@@ -419,7 +433,8 @@ public class MeActivity extends AppCompatActivity implements WeChatLoginManager.
 
     /* JADX INFO: renamed from: lambda$initViews$2$com-sidutech-express-MeActivity, reason: not valid java name */
     /* synthetic */ void m239lambda$initViews$2$comsidutechexpressMeActivity(final boolean[] zArr, final SwitchCompat switchCompat, CompoundButton compoundButton, boolean z) {
-        if (!this.isLoggedIn && z) {
+        if (false && !this.isLoggedIn && z) {
+            // 登录限制已取消
             Toast.makeText(this, "请先登录后使用本地模式", 0).show();
             zArr[0] = true;
             switchCompat.post(new Runnable() { // from class: com.sidutech.express.MeActivity$$ExternalSyntheticLambda33

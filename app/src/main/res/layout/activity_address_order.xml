@@ -39,7 +39,7 @@
         <TextView
             android:textSize="16sp"
             android:textColor="@color/brand_700"
-            android:background="@color/color_surface_alt"
+            android:background="@color/color_brand_tint"
             android:padding="12dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
             android:layout_weight="1"/>
         <Button
             android:textSize="16sp"
-            android:textColor="@color/color_surface"
+            android:textColor="@color/color_on_brand"
             android:id="@+id/btn_save_order"
             android:background="@drawable/button_primary_selector"
             android:padding="12dp"

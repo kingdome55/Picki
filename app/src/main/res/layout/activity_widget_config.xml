@@ -360,7 +360,7 @@
                 <TextView
                     android:textSize="9sp"
                     android:textStyle="bold"
-                    android:textColor="@color/color_surface"
+                    android:textColor="@color/color_on_brand"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="VIP"/>
@@ -368,9 +368,10 @@
         </FrameLayout>
         <Button
             android:textSize="16sp"
-            android:textColor="@color/color_surface"
+            android:textColor="@color/color_on_brand"
             android:id="@+id/btn_add_to_desktop"
-            android:background="@drawable/btn_blue_background"
+            android:background="@drawable/bg_button_primary"
+            android:textStyle="bold"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginLeft="20dp"

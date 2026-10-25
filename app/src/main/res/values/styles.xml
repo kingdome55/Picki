@@ -5,14 +5,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
-    <style name="Theme.MyApplication" parent="@style/Theme.AppCompat.Light.DarkActionBar">
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <item name="colorPrimary">#eec565</item>
-        <item name="colorPrimaryVariant">#eec565</item>
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
+    <!-- 旧主题不再自带一套配色：直接继承 AppTheme，全站弹窗/开关/控件统一 -->
+    <style name="Theme.MyApplication" parent="@style/AppTheme">
     </style>
     <style name="IOSDialogTheme" parent="@style/Theme.AppCompat.Light.Dialog.Alert">
         <item name="android:windowBackground">@android:color/transparent</item>

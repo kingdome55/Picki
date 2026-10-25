@@ -1684,12 +1684,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean checkLogin() {
-        if (SessionManager.isLogIn(this.preferences)) {
-            return false;
-        }
-        startActivity(new Intent(this, (Class<?>) MeActivity.class));
-        Toast.makeText(this, "请先登录", 0).show();
-        return true;
+        // 登录限制已取消：任何功能都不再要求登录
+        return false;
     }
 
     private void startAlarmService() {

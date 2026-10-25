@@ -180,7 +180,7 @@ public class ExpressItemAdapter extends RecyclerView.Adapter<ExpressItemAdapter.
         if (position < 0 || position >= this.items.size()) {
             return;
         }
-        if (!isVip() && getCurrentMonthDeleteCount() >= 3) {
+        if (false && !isVip() && getCurrentMonthDeleteCount() >= 3) { // 删除上限已取消
             ((Activity) this.context).runOnUiThread(new Runnable() { // from class: com.sidutech.express.adapter.ExpressItemAdapter$$ExternalSyntheticLambda5
                 @Override // java.lang.Runnable
                 public final void run() {

@@ -9,7 +9,7 @@ public class Constant {
     public static String BIZ_CALENDAR_COUNT = "calendar_count";
     public static String BIZ_SIGN_COUNT = "sign_count";
     public static String FAQ_URL = "file:///android_asset/legal/faq.html";
-    public static String WIDGET_URL = "file:///android_asset/legal/faq.html#widget";
+    public static String WIDGET_URL = "file:///android_asset/legal/widget.html";
     public static String agreement = "file:///android_asset/legal/agreement.html";
     public static String appId = "wx5d5eb59c2a434baf";
     public static String banner_300_150_code_id = "103670465";

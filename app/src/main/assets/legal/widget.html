@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌面小部件</title>
+<style>
+  :root{--bg:#F6F7FB;--surface:#FFF;--text:#141619;--sub:#5A5F66;--weak:#9AA0AA;
+        --gold:#EEC565;--line:#EDEEF1;--tint:rgba(238,197,101,.14)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 16px 32px;background:var(--bg);color:var(--text);
+       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+  .meta{font-size:12px;color:var(--weak);margin:0 0 14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:16px;margin-bottom:12px}
+  h2{font-size:15px;font-weight:700;margin:0 0 8px;padding-left:10px;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:5px;width:3px;height:14px;
+             border-radius:2px;background:var(--gold)}
+  p{margin:0 0 8px;color:var(--sub)}
+  p:last-child{margin-bottom:0}
+  strong{color:var(--text);font-weight:600}
+  ol,ul{margin:6px 0 0;padding-left:20px;color:var(--sub)}
+  li{margin-bottom:6px}
+  .tint{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:12px;
+        color:var(--sub);line-height:1.6}
+  .foot{font-size:12px;color:var(--weak);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<p class="meta">取取 · 桌面小部件说明</p>
+
+<div class="card">
+  <h2>一、怎么添加到桌面</h2>
+  <ol>
+    <li>长按桌面空白处</li>
+    <li>选择「小组件 / 服务卡片」</li>
+    <li>在列表里找到 <strong>取取</strong>，拖到桌面</li>
+  </ol>
+  <p style="margin-top:8px">也可以从「我的 → 桌面小部件」进入配置页，选好样式后点「添加到桌面」。</p>
+</div>
+
+<div class="card">
+  <h2>二、小部件显示什么</h2>
+  <p>默认显示<strong>待取件数量</strong>和最近的待取列表（驿站 + 取件码）。所有样式都可以免费用，不需要会员。</p>
+</div>
+
+<div class="card">
+  <h2>三、能不能直接在桌面签收</h2>
+  <p>可以。点小部件里的条目即可签收，签收结果会立刻同步到应用内的「已取」。</p>
+</div>
+
+<div class="card">
+  <h2>四、不刷新 / 显示为空</h2>
+  <p>小部件依赖后台刷新。请在系统设置里允许「取取」<strong>自启动</strong>与<strong>后台活动</strong>，并把电池策略设为「不限制」。</p>
+  <div class="tint">部分机型（小米、OPPO、vivo）需要额外开启「桌面快捷方式」权限，系统会在添加时给出提示。</div>
+</div>
+
+<p class="foot">取取 · 桌面就能看到取件码</p>
+</body>
+</html>
