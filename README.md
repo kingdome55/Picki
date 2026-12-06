@@ -37,8 +37,8 @@
 
 | 版本 | 说明 |
 |---|---|
-| `取取-1.3.8-harden.apk` | 加固版（R8 混淆 + 资源裁剪），推荐日常使用 |
-| `取取-1.3.8-release.apk` | 标准 release 版，体积较大 |
+| `Picki-1.3.8-harden.apk` | 加固版（R8 混淆 + 资源裁剪），推荐日常使用 |
+| `Picki-1.3.8-release.apk` | 标准 release 版，体积较大 |
 
 Android 8.0+（minSdk 26）。首次安装需允许「安装未知来源应用」。
 
