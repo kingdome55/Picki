@@ -1,10 +1,24 @@
 <div align="center">
 
+<img src="media/logo.png" alt="取取 logo" width="120">
+
 # 取取 · Picki
 
 > 一个直通各大平台取件码的 Android 工具，免去逐个打开 App 扫码的繁琐。
 
+[![Version](https://img.shields.io/badge/version-1.3.8-gold.svg)](https://github.com/kingdome55/Picki/releases)
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](https://www.android.com)
+[![License](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey.svg)](LICENSE)
+
 </div>
+
+## 预览 · Screenshots
+
+| 待取快递 | 取件码 | 身份码 |
+|:---:|:---:|:---:|
+| ![首页](media/home.png) | ![取件码](media/pickup.png) | ![身份码](media/identity.png) |
+
+> 截图来自设计稿预览（基于已落地的 Design Token），真机效果以此为准。
 
 ## 特性 · Features
 
@@ -19,7 +33,14 @@
 
 ## 安装 · Install
 
-当前请从源码构建安装，构建产物位于 `app/build/outputs/apk/release/`。
+从 [Releases](https://github.com/kingdome55/Picki/releases) 下载最新 APK 安装。
+
+| 版本 | 说明 |
+|---|---|
+| `取取-1.3.8-harden.apk` | 加固版（R8 混淆 + 资源裁剪），推荐日常使用 |
+| `取取-1.3.8-release.apk` | 标准 release 版，体积较大 |
+
+Android 8.0+（minSdk 26）。首次安装需允许「安装未知来源应用」。
 
 ## 快速开始 · Quick Start / Build from Source
 
@@ -37,6 +58,8 @@ cd Picki
 ./gradlew assembleRelease
 ```
 
+产物位于 `app/build/outputs/apk/release/`。
+
 ### 签名配置
 
 签名口令不入库。在 `keystore/keystore.properties` 中配置（该文件已被 `.gitignore` 忽略）：
@@ -53,11 +76,12 @@ keyPassword=your_key_password
 ## 项目结构 · Structure
 
 ```
-takeit/
+.
 ├── app/
 │   └── src/main/
 │       ├── java/           # 业务代码
 │       └── res/            # 资源与设计系统 token
+├── media/                  # README 用的 logo 与截图
 ├── keystore/               # 签名材料（口令外置）
 ├── tools/                  # 辅助脚本
 └── build.gradle            # 根构建脚本
@@ -83,8 +107,12 @@ takeit/
 
 个人项目，暂不接受外部贡献。欢迎提 issue 反馈问题。
 
+## 安全 · Security
+
+如发现安全问题，请通过 issue 私下反馈。详见 [SECURITY.md](SECURITY.md)。
+
 ## 许可 · License
 
 Copyright © 2026 kingdome55. All rights reserved.
 
-本项目仅供个人学习与研究使用。
+本项目仅供个人学习与研究使用。详见 [LICENSE](LICENSE)。
